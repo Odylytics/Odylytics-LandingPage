@@ -192,6 +192,20 @@ export const TEAM_PAGE = {
   lead: 'Odylytics was started by five co-founders across product, engineering, design and marketing, with advisors from four universities.',
 }
 
+/** Text tiles between the portraits on the co-founders grid, in order. */
+export const TEAM_NOTES = [
+  {
+    title: 'Student-founded',
+    meta: 'UTS × HCMUT · Ho Chi Minh City',
+    text: 'Five co-founders across product, engineering, design and marketing, building AI for flood response and accessibility while still at university.',
+  },
+  {
+    title: 'Research-grounded',
+    meta: 'Tested with the people affected',
+    text: 'We work with university labs and advisors to test ideas with the people affected, before we ship them.',
+  },
+]
+
 export const PARTNERS_PAGE = {
   label: 'Team · Partners',
   title: 'Built with universities.',

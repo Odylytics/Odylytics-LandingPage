@@ -156,7 +156,7 @@ export const DICTIONARY: Record<string, [string, string, string, string]> = {
 
   // Consent
   'Your privacy': ['Quyền riêng tư của bạn', 'Votre vie privée', '您的隐私', 'プライバシー'],
-  'We store your theme choice so the site looks the way you left it. With your permission we also measure visits with Vercel Analytics. Read the': ['Chúng tôi lưu lựa chọn giao diện để trang giữ nguyên như bạn đã chọn. Nếu bạn đồng ý, chúng tôi cũng đo lượt truy cập bằng Vercel Analytics. Xem', 'Nous enregistrons votre thème pour retrouver le site tel que vous l’avez laissé. Avec votre accord, nous mesurons aussi les visites avec Vercel Analytics. Lisez la', '我们会保存您的主题选择,让网站保持您设定的样子。经您同意,我们还会使用 Vercel Analytics 统计访问。请阅读', 'テーマ設定を保存して、前回の表示を再現します。ご同意いただければ Vercel Analytics で訪問数を計測します。詳細は'],
+  'We store your language choice so the site stays the way you left it. With your permission we also measure visits with Vercel Analytics. Read the': ['Chúng tôi lưu lựa chọn ngôn ngữ để trang giữ nguyên như bạn đã chọn. Nếu bạn đồng ý, chúng tôi cũng đo lượt truy cập bằng Vercel Analytics. Xem', 'Nous enregistrons votre langue pour retrouver le site tel que vous l’avez laissé. Avec votre accord, nous mesurons aussi les visites avec Vercel Analytics. Lisez la', '我们会保存您的语言选择,让网站保持您设定的样子。经您同意,我们还会使用 Vercel Analytics 统计访问。请阅读', '言語設定を保存して、前回の表示を再現します。ご同意いただければ Vercel Analytics で訪問数を計測します。詳細は'],
   'Accept all': ['Chấp nhận tất cả', 'Tout accepter', '全部接受', 'すべて許可'],
   'Reject non-essential': ['Từ chối không thiết yếu', 'Refuser les non essentiels', '拒绝非必要项', '必須以外を拒否'],
   Customise: ['Tùy chỉnh', 'Personnaliser', '自定义', 'カスタマイズ'],

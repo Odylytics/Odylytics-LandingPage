@@ -406,16 +406,58 @@ a.post-card:hover { transform: translateY(-3px); }
 
 /* ─── Team pages ────────────────────────────────────────────────────────── */
 
-.founders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.founder { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px 12px 28px; border-radius: 0; background: var(--surface); transition: transform 250ms var(--ease); }
-.founder:hover { transform: translateY(-3px); }
-.founder__photo { display: block; aspect-ratio: 1; overflow: hidden; margin-bottom: 14px; border-radius: 0; background: var(--surface-2); }
-.founder__photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-.founder__role { padding-inline: 14px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal-ink); }
-.founder__name { padding-inline: 14px; font-family: var(--font-sans); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; }
-.founder__bio { padding-inline: 14px; color: var(--text-2); font-size: 16px; }
-@media (max-width: 960px) { .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .founders { grid-template-columns: 1fr; } }
+/* Co-founders zigzag grid (after agentivium.ai/people): square tiles on a dark frame, the
+   2px gaps show the frame colour; wide tiles span two columns and take the row's height. */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; background: var(--bg); }
+.bento__cell { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--surface); }
+.bento__cell--wide { grid-column: span 2; aspect-ratio: auto; }
+.bento__fill { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2.6vw, 32px); color: var(--text); }
+
+.bento__value { font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 6.6vw, 92px); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bento__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.bento__label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+.bento__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--border-strong); color: var(--accent-ink); transition: background-color 200ms, color 200ms, border-color 200ms; }
+a.bento__fill { transition: background-color 250ms; }
+a.bento__fill:hover { background: var(--surface-2); }
+a.bento__fill:hover .bento__icon { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.bento__person { background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--surface-2); }
+.bento__person .bento__fill { justify-content: flex-end; }
+.bento__person img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 700ms var(--ease); }
+.bento__person .bento__fill::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(10 10 10 / 0.82), transparent); }
+.bento__person a.bento__fill:hover { background: none; }
+.bento__person a.bento__fill:hover img { transform: scale(1.04); }
+.bento__caption { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+.bento__name { font-family: var(--font-sans); font-weight: 500; font-size: 17px; letter-spacing: -0.01em; color: #F3F2EE; }
+.bento__role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
+
+.bento__deco svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bento__deco circle, .bento__deco rect { fill: none; stroke: color-mix(in srgb, var(--accent) 30%, transparent); stroke-width: 0.6; }
+.bento__deco rect { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
+.bento__deco::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+
+.bento__note { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
+.bento__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -0.03em; }
+.bento__meta { margin-top: 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.bento__text { margin-top: auto; padding-top: 28px; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) { .bento__person img { transition: none; } }
+:root[data-motion='reduce'] .bento__person a.bento__fill:hover img { transform: none; }
+
+/* Tablet: two columns; the rings drop out, wide tiles span the row, the rest stay square. */
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__deco { display: none; }
+  .bento__stat.bento__cell--wide { min-height: 200px; }
+  .bento__note { grid-column: span 1; }
+}
+/* Phone: one column; portraits go 4:5, number tiles shrink to a band. */
+@media (max-width: 560px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento__cell--wide, .bento__note { grid-column: auto; }
+  .bento__person { aspect-ratio: 4 / 5; }
+  .bento__stat { aspect-ratio: auto; min-height: 168px; }
+}
 
 .advisors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .advisor { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px; border-radius: 0; background: var(--surface); }
@@ -763,7 +805,6 @@ a.post-card:hover { transform: translateY(-3px); }
   .crewrow > li { flex: 0 0 46%; scroll-snap-align: start; }
 
   /* Cards and grids */
-  .founder { padding-bottom: 22px; }
   .milestone__body, .project, .solution__body, .stages li, .principles li, .partner, .advisor { padding-inline: 22px; }
   .project__meta div { grid-template-columns: 78px 1fr; }
   .facts > div { grid-template-columns: 110px minmax(0, 1fr); }
@@ -776,8 +817,6 @@ a.post-card:hover { transform: translateY(-3px); }
   .work__title { font-size: 28px; }
   .post-card__body { padding: 20px 20px 24px; }
   .post-card--large .post-card__body { padding: 20px 20px 24px; }
-  .founder__name { font-size: 22px; }
-
   /* Forms and login */
   .form { padding: 20px; }
   .login { padding-block: 40px 64px; }
