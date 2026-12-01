@@ -98,6 +98,8 @@ export type Post = {
   image?: string | null
   /** External article / announcement link. */
   href?: string | null
+  /** Link label when `href` is not an article, e.g. a product site. Defaults to 'Read article'. */
+  cta?: string
   source?: string
   featured?: boolean
 }
@@ -509,6 +511,17 @@ export const POST_CATEGORIES: ('All' | PostCategory)[] = ['All', 'Awards', 'Pres
 
 // TODO(content): drafts based on known wins. Add dates, cover photos and article links (`href`), and correct any detail.
 export const POSTS: Post[] = [
+  {
+    id: 'movago-ktc-business-hackathon',
+    title: 'Movago wins 1st place at KTC Business Hackathon 2026',
+    excerpt:
+      'Our AI freight invoice verification platform took first place at K-College’s hackathon. Movago reads PDF invoices and quotations, matches every charge against shipment records and approved rate cards, and flags errors and duplicate invoices with traceable evidence, so finance teams can pay faster and with confidence.',
+    category: 'Awards',
+    date: 'November 2026',
+    image: '/assets/news/movago-ktc-hackathon.jpg',
+    href: 'https://movago.odylytics.com',
+    cta: 'Try Movago',
+  },
   {
     id: 'quantum-scholarship',
     title: 'Our founder receives the Quantum scholarship',

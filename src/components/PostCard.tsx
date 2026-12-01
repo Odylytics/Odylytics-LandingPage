@@ -19,7 +19,7 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
         <p className="post-card__excerpt">{post.excerpt}</p>
         {post.href && (
           <span className="post-card__read">
-            Read article <ArrowUpRightIcon />
+            {post.cta ?? 'Read article'} <ArrowUpRightIcon />
           </span>
         )}
       </div>
