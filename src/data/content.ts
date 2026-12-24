@@ -351,15 +351,13 @@ export const ADVISORS: Advisor[] = [
 export const MEMBERS: TeamMember[] = []
 
 /** Shared rows, so the same degree or prize reads the same on every profile. */
-const AI_DEGREE: ProfileRow = { title: 'Bachelor of Artificial Intelligence', org: 'UTS and HCMUT', note: 'Second year' }
+const AI_DEGREE: ProfileRow = { title: 'Bachelor of Artificial Intelligence', org: 'UTS and HCMUT joint programme', note: '2025 – Present' }
 const DEANS_LIST: ProfileRow = { title: 'Dean’s List', org: 'University of Technology Sydney', note: '2026' }
 const MOMO_PRIZE: ProfileRow = { title: '2nd prize, MoMo Tech Contest', org: 'Innate team', note: '2026' }
 const KTC_PRIZE: ProfileRow = { title: '1st prize, KTC Business Hackathon', org: 'Movago team', note: '2026' }
-const AQUAGUARD_PRIZES: ProfileRow[] = [
-  { title: '1st prize, EPICS 8th Competition', org: 'AquaGuard team', note: '2026' },
-  { title: '2nd prize, Bach Khoa Innovation', org: 'AquaGuard team', note: '2026' },
-  { title: '1st prize, OISP Presentation Contest', org: 'AquaGuard team', note: '2025' },
-]
+const EPICS_PRIZE: ProfileRow = { title: '1st prize, EPICS 8th Competition', org: 'AquaGuard team', note: '2026' }
+const BACH_KHOA_PRIZE: ProfileRow = { title: '2nd prize, Bach Khoa Innovation', org: 'AquaGuard team', note: '2026' }
+const OISP_PRIZE: ProfileRow = { title: '1st prize, OISP Presentation Contest', org: 'AquaGuard team', note: '2025' }
 
 // TODO(content): Nguyễn Trường Sơn and Nguyễn Minh Quân (Marketing) still need an education row in `background`.
 export const TEAM: TeamMember[] = [
@@ -458,7 +456,7 @@ export const TEAM: TeamMember[] = [
       'Researches visual perception and GNSS-denied drone localisation',
     ],
     background: [{ title: 'Co-founder and Chief Technology Officer', org: 'Odylytics', note: '2026 – Present' }],
-    highlights: AQUAGUARD_PRIZES,
+    highlights: [EPICS_PRIZE, BACH_KHOA_PRIZE, OISP_PRIZE],
     links: {
       LinkedIn: 'https://www.linkedin.com/in/shynnguyen/',
       GitHub: 'https://github.com/shynnguyen1004',
@@ -480,7 +478,7 @@ export const TEAM: TeamMember[] = [
       'Prepares award entries and partner decks',
     ],
     background: [{ title: 'Co-founder and Head of Marketing', org: 'Odylytics', note: '2026 – Present' }],
-    highlights: [MOMO_PRIZE, ...AQUAGUARD_PRIZES],
+    highlights: [MOMO_PRIZE, EPICS_PRIZE, BACH_KHOA_PRIZE, OISP_PRIZE],
     links: {
       LinkedIn: 'https://www.linkedin.com/in/nguy%E1%BB%85n-qu%C3%A2n-25a33540a/',
       GitHub: 'https://github.com/Qu4n66',
@@ -502,7 +500,7 @@ export const TEAM: TeamMember[] = [
       'Manages deployment and infrastructure',
     ],
     background: [{ title: 'Co-founder, Software and DevOps Engineer', org: 'Odylytics', note: '2026 – Present' }, AI_DEGREE],
-    highlights: AQUAGUARD_PRIZES,
+    highlights: [EPICS_PRIZE, OISP_PRIZE],
     links: {
       LinkedIn: 'https://www.linkedin.com/in/kevintruong0511/',
       GitHub: 'https://github.com/kevintruong0511',
@@ -551,7 +549,8 @@ export const POSTS: Post[] = [
     body: [
       {
         text: [
-          'Odylytics has won 2nd prize at MoMo Tech Contest 2026, the student technology contest run by the Vietnamese e-wallet MoMo. 542 student teams entered. Five reached the final on 11 December, held in Ho Chi Minh City during MoMo TechDay, where each team presented its product and answered the judges.',
+          'Odylytics has won 2nd prize at MoMo Tech Contest 2026, the student technology contest run by the Vietnamese e-wallet MoMo. The prize comes with 30 million VND.',
+          '542 student teams entered. Five reached the final on 11 December, held in Ho Chi Minh City during MoMo TechDay, where each team presented its product and answered the judges.',
         ],
       },
       {
