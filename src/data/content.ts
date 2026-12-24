@@ -1,7 +1,7 @@
 export type NavItem = { label: string; href: string; description?: string }
 
 export type Solution = {
-  /** True while real copy is missing: the card shows an 'Updating soon' frame. */
+  /** True while there is nothing to show yet: the card says the solution is in early development. */
   soon?: boolean
   id: string
   name: string
@@ -126,19 +126,19 @@ export const SOLUTIONS: Solution[] = [
   {
     id: 'aquaguard',
     name: 'AquaGuard',
-    logo: '/assets/solutions/aquaguard.png',
+    logo: '/assets/solutions/aquaguard.webp',
     oneLiner: 'Real-time flood rescue coordination for victims, rescue teams and coordinators.',
     description:
       'Victims send SOS requests, rescue teams see them on a live flood map, and coordinators dispatch help from one shared view. Built for web and mobile and tested in Vietnam’s flood season.',
     category: 'Disaster response',
     flagship: true,
-    image: '/assets/gallery/epics-first-place.jpg',
+    image: '/assets/gallery/epics-first-place.webp',
   },
   {
     id: 'airguard',
     name: 'AirGuard',
-    logo: '/assets/solutions/airguard.png',
-    oneLiner: 'Accessible air-quality monitoring for healthier cities.',
+    logo: '/assets/solutions/airguard.webp',
+    oneLiner: 'Air-quality readings that anyone can understand.',
     soon: true,
     description: '',
     category: 'Environment',
@@ -147,18 +147,18 @@ export const SOLUTIONS: Solution[] = [
   {
     id: 'enablecode',
     name: 'EnableCode',
-    logo: '/assets/solutions/enablecode.png',
+    logo: '/assets/solutions/enablecode.webp',
     oneLiner: 'Hands-free, drag-and-drop coding for people with upper-limb disabilities.',
     description:
       'A webcam tracks the learner’s head, so gestures move the cursor and click blocks. Programs are assembled by drag and drop, which makes coding possible without a keyboard or mouse.',
     category: 'Inclusive education',
     flagship: true,
-    image: '/assets/gallery/fessior-devcamp-prometheus.jpg',
+    image: '/assets/gallery/fessior-devcamp-prometheus.webp',
   },
   {
     id: 'roomie',
     name: 'RooMie',
-    logo: '/assets/solutions/roomie.png',
+    logo: '/assets/solutions/roomie.webp',
     oneLiner: '',
     soon: true,
     description: '',
@@ -168,7 +168,7 @@ export const SOLUTIONS: Solution[] = [
   {
     id: 'includio',
     name: 'Includio',
-    logo: '/assets/solutions/includio.png',
+    logo: '/assets/solutions/includio.webp',
     oneLiner: 'AI interview practice for autistic candidates.',
     description:
       'Includio simulates job interviews with AI. It writes questions from the job description and the candidate’s profile, so candidates can practise as often as they like without a real HR interviewer.',
@@ -179,7 +179,7 @@ export const SOLUTIONS: Solution[] = [
   {
     id: 'innate',
     name: 'Innate',
-    logo: '/assets/solutions/innate.png',
+    logo: '/assets/solutions/innate.webp',
     oneLiner: 'Silent owner verification for digital wallets.',
     description:
       'Innate scores how a PIN is typed: how long each key is held, the pause between keys and where the finger lands. It flags bots and strangers who know the PIN, recommends the next check and gives the reason. The wallet keeps the final decision.',
@@ -196,12 +196,12 @@ export const SOLUTIONS: Solution[] = [
       'Movago matches each invoice against the shipment file and the approved rate card, recalculates the charges and shows every discrepancy with its sources. It never approves a payment; that stays with the finance team.',
     category: 'Logistics finance',
     flagship: false,
-    image: '/assets/news/movago-ktc-hackathon.jpg',
+    image: '/assets/news/movago-ktc-hackathon.webp',
   },
   {
     id: 'hearwork',
     name: 'HearWork',
-    logo: '/assets/solutions/hearwork.png',
+    logo: '/assets/solutions/hearwork.webp',
     oneLiner: '',
     soon: true,
     description: '',
@@ -230,7 +230,7 @@ export const RECOGNITION: RecognitionGroup[] = [
     items: [
       {
         type: 'AWARD', place: '1st', title: '1st Prize', issuer: 'KTC Business Hackathon', year: '2026',
-        issuerLogo: null, image: '/assets/news/movago-ktc-hackathon.jpg', href: null,
+        issuerLogo: null, image: '/assets/news/movago-ktc-hackathon.webp', href: null,
       },
     ],
   },
@@ -240,15 +240,15 @@ export const RECOGNITION: RecognitionGroup[] = [
     items: [
       {
         type: 'AWARD', place: '1st', title: '1st Prize', issuer: 'OISP Presentation Contest', year: '2025',
-        issuerLogo: null, image: '/assets/gallery/oisp-presentation-contest.jpg', href: null,
+        issuerLogo: null, image: '/assets/gallery/oisp-presentation-contest.webp', href: null,
       },
       {
         type: 'AWARD', place: '1st', title: '1st Prize', issuer: 'EPICS 8th Competition (ASU & Dow Vietnam)', year: '2026',
-        issuerLogo: null, image: '/assets/gallery/epics-first-place.jpg', href: null,
+        issuerLogo: null, image: '/assets/gallery/epics-first-place.webp', href: null,
       },
       {
         type: 'AWARD', place: '2nd', title: '2nd Prize', issuer: 'Bach Khoa Innovation', year: '2026',
-        issuerLogo: null, image: '/assets/gallery/bach-khoa-innovation.jpg', href: null,
+        issuerLogo: null, image: '/assets/gallery/bach-khoa-innovation.webp', href: null,
       },
     ],
   },
@@ -258,7 +258,7 @@ export const RECOGNITION: RecognitionGroup[] = [
     items: [
       {
         type: 'AWARD', place: '1st', title: '1st Prize', issuer: 'Fessior DevCamp 2026 Prometheus', year: '2026',
-        issuerLogo: null, image: '/assets/gallery/fessior-devcamp-prometheus.jpg', href: null,
+        issuerLogo: null, image: '/assets/gallery/fessior-devcamp-prometheus.webp', href: null,
       },
     ],
   },
@@ -267,30 +267,31 @@ export const RECOGNITION: RecognitionGroup[] = [
 // ─── 5. Partnerships ────────────────────────────────────────────────────────
 
 export const PARTNERS: Partner[] = [
-  { name: 'University of Technology Sydney', type: 'Academic', logo: '/assets/partners/uts.png' },
-  { name: 'Ho Chi Minh City University of Technology', type: 'Academic', logo: '/assets/partners/hcmut.png' },
-  { name: 'Arizona State University', type: 'Academic', logo: '/assets/partners/asu.png' },
-  { name: 'RMIT University', type: 'Academic', logo: '/assets/partners/rmit.png' },
-  { name: 'Sorbonne Université', type: 'Academic', logo: '/assets/partners/sorbonne.png' },
-  { name: 'Université Laval', type: 'Academic', logo: '/assets/partners/laval.png' },
-  { name: 'Dow', type: 'Corporate', logo: '/assets/partners/dow.png' },
-  { name: 'Leave a Nest', type: 'Corporate', logo: '/assets/partners/leave-a-nest.png' },
-  { name: 'TechPlanter', type: 'Accelerator', logo: '/assets/partners/techplanter.png' },
+  { name: 'University of Technology Sydney', type: 'Academic', logo: '/assets/partners/uts.webp' },
+  { name: 'Ho Chi Minh City University of Technology', type: 'Academic', logo: '/assets/partners/hcmut.webp' },
+  { name: 'Arizona State University', type: 'Academic', logo: '/assets/partners/asu.webp' },
+  { name: 'RMIT University', type: 'Academic', logo: '/assets/partners/rmit.webp' },
+  { name: 'Sorbonne Université', type: 'Academic', logo: '/assets/partners/sorbonne.webp' },
+  { name: 'Université Laval', type: 'Academic', logo: '/assets/partners/laval.webp' },
+  { name: 'Dow', type: 'Corporate', logo: '/assets/partners/dow.webp' },
+  { name: 'Leave a Nest', type: 'Corporate', logo: '/assets/partners/leave-a-nest.webp' },
+  { name: 'TechPlanter', type: 'Accelerator', logo: '/assets/partners/techplanter.webp' },
 ]
 
 export type ImpactStat = { value: number; suffix?: string; label: string }
 
 // TODO(content): confirm the figures and how each one is counted before shipping.
 export const IMPACT: ImpactStat[] = [
-  { value: 1000000, suffix: '+', label: 'Social media reached' },
+  { value: 1000000, suffix: '+', label: 'People reached on social media' },
   { value: 600, suffix: '+', label: 'Active users across platforms' },
-  { value: 5, suffix: '+', label: 'Organizations endorsed' },
+  { value: 5, suffix: '+', label: 'Organisations that endorse it' },
 ]
 
-export const IMPACT_NOTE = 'Results from AquaGuard, our flood rescue platform.'
+export const IMPACT_NOTE = 'Counted by our own team and rounded. Not independently audited.'
 
 // ─── 6. Testimonials ────────────────────────────────────────────────────────
 
+/** Say so in `role` when the person also advises Odylytics. */
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'ms-ni',
@@ -306,7 +307,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       'What makes AquaGuard unique is its community-centered approach. Citizens can report incidents, share real-time information, and connect with rescuers, building more resilient communities.',
     name: 'Dr. Vo Thanh Hang',
-    role: 'Lecturer, Faculty of Environment, HCMUT',
+    role: 'Lecturer, Faculty of Environment, HCMUT; product advisor to Odylytics',
     avatar: null,
     solution: 'AquaGuard',
   },
@@ -314,7 +315,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 'dinh-nguyen',
     quote: 'A highly valuable and practical solution that can significantly enhance flood rescue and emergency response, with strong potential well beyond Vietnam.',
     name: 'Prof. Dinh N. Nguyen',
-    role: 'Professor Emeritus, Laval University, Canada',
+    role: 'Professor Emeritus, Laval University, Canada; community advisor to Odylytics',
     avatar: null,
     solution: 'AquaGuard',
   },
@@ -347,7 +348,7 @@ export const ADVISORS: Advisor[] = [
   { name: 'MSc. Bui Xuan Giang', role: 'System Advisor', affiliation: 'Faculty of Computer Science and Engineering, HCMUT' },
 ]
 
-// TODO(content): add members here (same shape as TEAM) when they are ready; an empty group shows an 'Updating soon' frame.
+// TODO(content): add members here (same shape as TEAM) when they are ready; the section stays hidden while the list is empty.
 export const MEMBERS: TeamMember[] = []
 
 /** Shared rows, so the same degree or prize reads the same on every profile. */
@@ -366,8 +367,8 @@ export const TEAM: TeamMember[] = [
     slug: 'quan-ceo',
     role: 'Chief Executive Officer',
     shortRole: 'CEO',
-    bio: 'Leads Odylytics’ vision and strategy, building partnerships that bring our solutions to the communities that need them.',
-    photo: '/assets/team/quan-a.png',
+    bio: 'Sets the direction of Odylytics and builds the partnerships that turn prototypes into pilots.',
+    photo: '/assets/team/quan-a.webp',
     about:
       'Second-year Artificial Intelligence student at UTS and HCMUT, and Research Assistant at URA Research Group. His research looks at large language models and AI agents. Outside the lab he is an event coordinator, MC and student leader.',
     focus: [
@@ -408,10 +409,10 @@ export const TEAM: TeamMember[] = [
     slug: 'nghia-cpo',
     role: 'Chief Product Officer',
     shortRole: 'CPO',
-    bio: 'Designs accessible, human-centred experiences so every solution stays simple to use, even in a crisis.',
-    photo: '/assets/team/nghia.png',
+    bio: 'Decides what we build next and keeps each product simple enough to use under pressure.',
+    photo: '/assets/team/nghia.webp',
     about:
-      'Second-year Artificial Intelligence student at UTS and HCMUT who specialises in computer vision and robotics. He is tech lead on Movago and Innate, and believes innovation happens when careful research meets practical work.',
+      'Second-year Artificial Intelligence student at UTS and HCMUT who specialises in computer vision and robotics. He is tech lead on Movago and Innate.',
     focus: [
       'Owns the product roadmap across Odylytics solutions',
       'Runs user research with rescue teams and people with disabilities',
@@ -446,8 +447,8 @@ export const TEAM: TeamMember[] = [
     slug: 'son-cto',
     role: 'Chief Technology Officer',
     shortRole: 'CTO',
-    bio: 'Leads our technology and shared AI core, designing the models that turn sensor and community data into timely predictions.',
-    photo: '/assets/team/son.png',
+    bio: 'Runs engineering at Odylytics, from system architecture to the models behind our products.',
+    photo: '/assets/team/son.webp',
     about:
       'Leads engineering at Odylytics and builds across web, iOS and machine learning, with work on AquaGuard, EnableCode and Includio. Research interests are computer vision, robotics and AI-based localisation.',
     focus: [
@@ -468,8 +469,8 @@ export const TEAM: TeamMember[] = [
     slug: 'quan-marketing',
     role: 'Head of Marketing',
     shortRole: 'Marketing',
-    bio: 'Shapes how Odylytics reaches governments, partners and communities, and tells the stories behind our impact.',
-    photo: '/assets/team/quan-b.png',
+    bio: 'Runs communications at Odylytics: the brand, social channels, press and award entries.',
+    photo: '/assets/team/quan-b.webp',
     about:
       'Leads marketing at Odylytics and is part of the core team behind AquaGuard, whose content has reached more than one million people on social media.',
     focus: [
@@ -491,9 +492,9 @@ export const TEAM: TeamMember[] = [
     role: 'Software and DevOps Engineer',
     shortRole: 'Engineer',
     bio: 'Builds backend systems, researches algorithms and manages deployment for AquaGuard.',
-    photo: '/assets/team/khang.png',
+    photo: '/assets/team/khang.webp',
     about:
-      'Second-year Artificial Intelligence student at UTS and HCMUT. He works on AquaGuard, the web and iOS platform that issues flood alerts, shares live SOS locations and coordinates the nearest rescue teams. He enjoys applying new technology to make everyday work more efficient.',
+      'Second-year Artificial Intelligence student at UTS and HCMUT. He works on AquaGuard, the web and iOS platform that issues flood alerts, shares live SOS locations and coordinates the nearest rescue teams.',
     focus: [
       'Builds the backend for AquaGuard on web and iOS',
       'Researches the algorithms behind flood alerts and rescue dispatch',
@@ -514,13 +515,8 @@ export const TEAM: TeamMember[] = [
 // ─── 8. Contact + Footer ────────────────────────────────────────────────────
 
 export const CONTACT = {
-  eyebrow: 'Contact',
-  lead: "Let's build what matters.",
-  main: 'Together.',
-  subcopy: "Partnerships, pilots or press — we'd love to hear from you.",
-  // TODO(content): add the office address and phone number.
-  address: 'Updating soon',
-  phone: '',
+  // TODO(content): replace with the registered address.
+  address: 'Ho Chi Minh City, Vietnam',
   email: 'odylytics@gmail.com',
 }
 
@@ -617,22 +613,23 @@ export const POSTS: Post[] = [
       'Our AI freight invoice checker took first place at K-College’s hackathon. It matches every charge against shipment records and approved rate cards, and flags errors and duplicates with traceable evidence.',
     category: 'Awards',
     date: 'November 2026',
-    image: '/assets/news/movago-ktc-hackathon.jpg',
+    image: '/assets/news/movago-ktc-hackathon.webp',
     href: 'https://movago.odylytics.com',
     cta: 'Try Movago',
   },
   {
     id: 'quantum-scholarship',
-    title: 'Our founder receives the Quantum scholarship',
-    excerpt: 'The scholarship backs the next stage of Odylytics, from product research to bringing our solutions to more communities.',
+    title: 'Our co-founder receives a Quantum Leap Scholarship',
+    excerpt: 'Nguyễn Minh Quân was awarded 20 million VND at the 2026 U.S.–Vietnam Business and Real Estate Summit.',
     category: 'Milestones',
+    date: 'October 2026',
     featured: true,
     image: '/assets/news/quantum-scholarship.webp',
   },
   {
     id: 'thanh-nien-feature',
     title: 'Odylytics featured in Thanh Niên newspaper',
-    excerpt: 'Vietnam’s national daily tells the story of a student team building AI for floods and accessibility.',
+    excerpt: 'The newspaper reports on the flood warning and rescue system our team built for phones.',
     category: 'Press',
     source: 'Thanh Niên',
     image: '/assets/news/mentor-session-2.webp',
@@ -644,7 +641,7 @@ export const POSTS: Post[] = [
     excerpt: 'Our flood rescue coordination platform took first place in the 2025 presentation round.',
     category: 'Awards',
     date: '2025',
-    image: '/assets/gallery/oisp-presentation-contest.jpg',
+    image: '/assets/gallery/oisp-presentation-contest.webp',
   },
   {
     id: 'includio-rmit-adc-hackathon',
@@ -667,7 +664,7 @@ export const POSTS: Post[] = [
     title: 'AquaGuard takes 1st prize at the EPICS 8th Competition',
     excerpt: 'Judges recognised how the system connects victims, rescue teams and coordinators in real time.',
     category: 'Awards',
-    image: '/assets/gallery/epics-first-place.jpg',
+    image: '/assets/gallery/epics-first-place.webp',
   },
   {
     id: 'aquaguard-bach-khoa-second-prize',
@@ -675,7 +672,7 @@ export const POSTS: Post[] = [
     excerpt: 'A runner-up finish among innovation projects at Ho Chi Minh City University of Technology.',
     category: 'Awards',
     date: '2026',
-    image: '/assets/gallery/bach-khoa-innovation.jpg',
+    image: '/assets/gallery/bach-khoa-innovation.webp',
   },
   {
     id: 'enablecode-devcamp-first-prize',
@@ -683,12 +680,12 @@ export const POSTS: Post[] = [
     excerpt: 'Our hands-free coding platform for people with upper-limb disabilities won first place.',
     category: 'Awards',
     date: '2026',
-    image: '/assets/gallery/fessior-devcamp-prometheus.jpg',
+    image: '/assets/gallery/fessior-devcamp-prometheus.webp',
   },
   {
     id: 'team-wins',
-    title: 'Our team brings home six prizes in a year',
-    excerpt: 'A look back at the competitions, late nights and mentors behind this year’s results.',
+    title: 'Six prizes since 2025',
+    excerpt: 'First prizes at EPICS, Fessior DevCamp, KTC Business Hackathon and the OISP Presentation Contest, and second prizes at Bach Khoa Innovation and MoMo Tech Contest.',
     category: 'Milestones',
     image: '/assets/news/mentor-session-3.webp',
   },
@@ -700,11 +697,11 @@ export const POSTS: Post[] = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is Odylytics?',
-    a: 'Odylytics is an AI firm that designs, builds and ships digital solutions. We create innovation and drive digital transformation, from flood rescue to inclusive education.',
+    a: 'Odylytics is an AI firm started by five students in Ho Chi Minh City. We build software for flood rescue, accessibility and safer payments.',
   },
   {
     q: 'What solutions do you build?',
-    a: 'Eight so far: AquaGuard for flood rescue coordination, EnableCode for hands-free coding education, Includio for AI interview practice, Innate for wallet security, Movago for freight invoice checks, and AirGuard, RooMie and HearWork, which are on the way.',
+    a: 'Eight so far: AquaGuard for flood rescue coordination, EnableCode for hands-free coding education, Includio for AI interview practice, Innate for wallet security, Movago for freight invoice checks, and AirGuard, RooMie and HearWork, which are in early development.',
   },
   {
     q: 'What is AquaGuard?',
@@ -716,7 +713,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Who do you work with?',
-    a: 'Universities and companies that back innovation, including UTS, HCMUT, ASU, RMIT, Sorbonne Université, Université Laval, Dow, Leave a Nest and TechPlanter.',
+    a: 'Universities and companies, including UTS, HCMUT, ASU, RMIT, Sorbonne Université, Université Laval, Dow, Leave a Nest and TechPlanter.',
   },
   {
     q: 'How can we work together?',

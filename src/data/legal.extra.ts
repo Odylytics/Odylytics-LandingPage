@@ -1,12 +1,11 @@
-// Working drafts: have counsel review before publishing.
+// Working drafts: have counsel review before publishing. See docs/LEGAL_BASIS.md.
+import { EMAIL, UPDATED, VERSION } from './legal'
 import type { LegalDoc } from './legal'
-
-const UPDATED = '15 October 2026'
-const EMAIL = 'odylytics@gmail.com'
 
 export const ACCEPTABLE_USE: LegalDoc = {
   title: 'Acceptable Use Policy',
   updated: UPDATED,
+  version: VERSION,
   intro: `This policy sets out what you may and may not do when you use the Odylytics website, the member dashboard and any demo, prototype or pilot we give you access to (together, “our Services”). It applies to everyone who uses our Services, including visitors, members, partners and pilot participants. It sits alongside our Terms of Use and, for pilots, any written agreement we have signed with you.`,
   sections: [
     {
@@ -71,13 +70,14 @@ export const ACCEPTABLE_USE: LegalDoc = {
       heading: 'Harassment, discrimination and harm',
       body: [
         'Do not use our Services to harass, threaten, demean or discriminate against any person or group, including because of disability, neurodivergence, age, gender, ethnicity, nationality, religion or sexual orientation.',
-        'Do not use outputs from our tools to target, profile, surveil or exclude people. For example, outputs from an interview practice tool must not be used to screen, rank or reject real candidates, and outputs from a head-tracking tool must not be used to monitor people without their knowledge.',
+        'Do not use outputs from our tools to target, profile, surveil or exclude people. For example, outputs from an interview practice tool must not be used to screen, rank or reject real candidates, outputs from a head-tracking tool must not be used to monitor people without their knowledge, and a score from a wallet-security tool must not be used to judge a person for anything other than the payment being checked.',
       ],
     },
     {
       heading: 'Safety-related and AI tools',
       items: [
         'Do not rely on any of our tools, prototypes or pilots as your only source of information in an emergency. Contact local emergency services and follow instructions from public authorities.',
+        'If you publish an image, a voice or a video made or changed with AI that could be mistaken for a real person or event, label it clearly. Vietnamese law requires this.',
         'Do not present AI outputs as human work, official warnings, professional advice or guarantees of a result when they are not.',
         'Do not use our tools for decisions that have legal or similarly significant effects on a person, such as hiring, firing, medical treatment, benefits, credit or law enforcement, without meaningful review by a qualified person.',
         'Do not deliberately feed our tools misleading inputs in order to cause unsafe outputs or to test them outside an agreed pilot.',
@@ -121,6 +121,7 @@ export const ACCEPTABLE_USE: LegalDoc = {
 export const RESPONSIBLE_AI: LegalDoc = {
   title: 'Responsible AI Principles',
   updated: UPDATED,
+  version: VERSION,
   intro: `These principles describe how Odylytics approaches artificial intelligence in its solutions. We are a team of student founders, not a large laboratory, and we write them as commitments we intend to keep and as honest statements of what is not yet in place. They are not a certification, and they do not replace the laws that apply to us or the terms of any agreement we sign.`,
   sections: [
     {
@@ -137,8 +138,8 @@ export const RESPONSIBLE_AI: LegalDoc = {
     {
       heading: 'Scope',
       body: [
-        'These principles apply to the solutions we build and pilot, in particular AquaGuard, EnableCode and Includio, and to any AI feature we add to our website. Our upcoming solutions (AirGuard, RooMie and HearWork) will be held to the same principles before they are released.',
-        'Each product has an AI Transparency page that explains what it does in more detail.',
+        'These principles apply to the solutions we build and pilot, in particular AquaGuard, EnableCode, Includio, Innate and Movago, and to any AI feature we add to our website. AirGuard, RooMie and HearWork, which are in early development, will be held to the same principles before they are released.',
+        'The AI Transparency page explains what each product does in more detail.',
       ],
     },
     {
@@ -155,6 +156,13 @@ export const RESPONSIBLE_AI: LegalDoc = {
       body: [
         'AquaGuard supports the coordination of flood rescue. It is not an official warning system and does not replace emergency services, civil-protection bodies or public-authority instructions. Information it shows may be incomplete, late or wrong.',
         'We will not describe any of our tools as a substitute for official warnings or professional judgement. We ask pilot partners to keep their usual procedures in place alongside our tools, and to treat our tools as an additional input only.',
+      ],
+    },
+    {
+      heading: 'Payments and money',
+      body: [
+        'Innate and Movago work close to money, so neither has the last word. Innate gives a wallet a risk signal with a reason and recommends the next check; the wallet decides. Movago shows where an invoice and its documents disagree; the finance team decides whether to pay.',
+        'How a person types is data about their body and behaviour, and it can count as sensitive under Vietnamese law. We treat it that way: it is recorded only with clear consent, and the product itself never records the PIN, the amount, the recipient or a message.',
       ],
     },
     {
@@ -181,7 +189,7 @@ export const RESPONSIBLE_AI: LegalDoc = {
       heading: 'Evaluation and testing',
       body: [
         'We test our tools with team members and, in pilots, with partners before wider use, and we change them in response to what we find. Testing is limited by the size and resources of a student team.',
-        'We do not currently publish formal accuracy figures, independent evaluation reports or benchmark results for our products. If we publish a metric in future, we will say how it was measured, on what data and in what conditions.',
+        'When we publish a figure, such as how often Innate lets the owner of a wallet through, we say next to it what was tested, on what data and what we have not tested yet. We have no independent evaluation of any product.',
       ],
     },
     {
@@ -201,11 +209,19 @@ export const RESPONSIBLE_AI: LegalDoc = {
       ],
     },
     {
+      heading: 'Risk level under Vietnamese law',
+      body: [
+        'The Law on Artificial Intelligence (No. 134/2025/QH15), in force since 1 March 2026, sorts AI systems into high, medium and low risk. The provider classifies a system before putting it into service and, for medium and high risk, notifies the Ministry of Science and Technology.',
+        'We follow that order: a product is classified before it leaves testing, the classification is kept on file, and it is reviewed when the product changes. A product that would be high risk does not go into service until the extra duties for that level are met.',
+      ],
+    },
+    {
       heading: 'Incident handling and reporting problems',
       items: [
         `Anyone can report an AI-related error, unsafe output, bias concern or privacy concern to ${EMAIL} with the subject “AI report”.`,
         'We acknowledge reports within 5 business days where we can and look into them as a priority when there is a risk to safety or to a person’s rights.',
         'Where needed, we pause or limit a feature, fix it, tell affected pilot partners and record what we learned.',
+        'If a serious AI incident happens, for example one that harms a person’s life or health, we report it to the competent authority within the time the law sets: 72 hours for the most urgent cases and 5 working days for the others.',
         'If personal data is involved, we follow the steps in our Security Overview and the law.',
       ],
       after: ['We do not currently run a 24-hour incident service. Pilot partners should not depend on us for out-of-hours response unless a written agreement says otherwise.'],
@@ -227,14 +243,15 @@ export const RESPONSIBLE_AI: LegalDoc = {
 export const AI_TRANSPARENCY: LegalDoc = {
   title: 'AI Transparency',
   updated: UPDATED,
+  version: VERSION,
   intro: `This page explains which Odylytics products use artificial intelligence, what they use it for, what goes in and comes out, what we know about their limits and how to report an error. It is written for users, pilot partners and anyone who wants to understand our tools. It is deliberately specific about what we do not disclose, because we would rather say so than imply something we cannot support.`,
   sections: [
     {
       heading: 'The short version',
       items: [
-        'AquaGuard, EnableCode and Includio use AI or machine-learning techniques. This website does not make decisions about you by automated means.',
+        'AquaGuard, EnableCode, Includio, Innate and Movago use AI or machine-learning techniques. This website does not make decisions about you by automated means.',
         'A person is expected to review the output of each product before it is acted on.',
-        'AI outputs can be wrong. None of our products is an official warning system, a medical device or a hiring decision tool.',
+        'AI outputs can be wrong. None of our products is an official warning system, a medical device, a hiring decision tool or a payment approval system.',
         'We do not currently publish a list of the models, model providers or training datasets behind each product. The section “What we disclose and what we do not” explains where the line is.',
         `To report an error or concern, email ${EMAIL} with the subject “AI report”.`,
       ],
@@ -242,8 +259,8 @@ export const AI_TRANSPARENCY: LegalDoc = {
     {
       heading: 'What this page covers',
       body: [
-        'This page covers our current products: AquaGuard, EnableCode and Includio. AirGuard, RooMie and HearWork are upcoming and are not available. We will add them here before release if they use AI.',
-        'The products are prototypes or in pilot stage, so details change. The date at the top shows when this page was last revised. A pilot may have its own notice that adds to this one.',
+        'This page covers AquaGuard, EnableCode, Includio, Innate and Movago. AirGuard, RooMie and HearWork are in early development and are not available. We will add them here before release if they use AI.',
+        'The products are prototypes or in pilot stage, so details change. The date and version are shown on this page. A pilot or a public demo has its own notice that adds to this one.',
       ],
     },
     {
@@ -280,13 +297,44 @@ export const AI_TRANSPARENCY: LegalDoc = {
       ],
     },
     {
-      heading: 'What we disclose and what we do not',
-      body: ['We want to be clear about the limits of what we say here.'],
+      heading: 'Innate',
       items: [
-        'We disclose what each product is for, what kind of data goes in, what comes out, and where a human is expected to review it.',
-        'We do not currently publish the names of the models or model providers used, the architecture, the training data or the evaluation datasets for each product. Details of any third-party AI service used in a pilot are given in that pilot’s documentation or on request to pilot partners. Updating soon.',
-        'We make no statement on this page about the data on which any third-party model was trained, because we do not control that data and cannot verify it.',
-        'We do not use personal data collected through this website to train or fine-tune models. We do not make claims here about pilot data beyond what each pilot’s privacy notice or agreement says.',
+        'Purpose. Helping a digital wallet tell its owner from a stranger or a bot who knows the PIN.',
+        'How AI is used. Small machine-learning models and explicit rules score how a PIN is typed. No language model is involved.',
+        'Inputs. How long each key is held, the pauses between keys and where the finger lands. The product does not record the PIN, the amount, the recipient or a message. The public demo asks for consent first and keeps more, as its own notice explains.',
+        'Outputs. A risk score, the reason for it and a recommended next check, such as a one-time code.',
+        'Human review and choice. The wallet makes the final decision. A high score leads to another check, not to an automatic refusal.',
+        'Limits. It has been measured on public research data and simulated bots, not on our own users. It lets some strangers through and stops some owners. An injury, a new phone or a different grip can change how a person types.',
+      ],
+    },
+    {
+      heading: 'Movago',
+      items: [
+        'Purpose. Checking freight invoices before they are paid.',
+        'How AI is used. The product reads invoices and shipment documents and matches their lines. Charges are recalculated from the approved rate card.',
+        'Inputs. Invoices, shipment files and rate cards supplied by the company that uses it. They can contain names and contact details of staff and carriers.',
+        'Outputs. A list of differences and possible duplicates, each with a link to its source document.',
+        'Human review. The finance team decides what to pay. The product never approves a payment.',
+        'Limits. It can misread a document or miss an error, and it only knows the documents it is given. It is not an audit and not tax or accounting advice.',
+      ],
+    },
+    {
+      heading: 'What we disclose and what we do not',
+      body: [
+        'We want to be clear about the limits of what we say here.',
+      ],
+      items: [
+        'We disclose what each product is for, what kind of data goes in, what comes out, and where a person is expected to review it.',
+        'We do not publish the names of the models or model providers, the architecture or the training data for every product. Details of any third-party AI service used in a pilot are given in that pilot’s documents, and pilot partners can ask for them.',
+        'We make no statement on this page about the data on which a third-party model was trained, because we do not control that data and cannot verify it.',
+        'We do not use personal data collected through this website to train or fine-tune models. What happens to pilot or demo data is stated in the notice for that pilot or demo.',
+      ],
+    },
+    {
+      heading: 'AI on this website',
+      body: [
+        'The website has no chatbot and no feature that generates content for you. Parts of its code and texts were drafted with an AI assistant and checked by the team.',
+        'If we publish an image, a voice or a video that was made or changed with AI and could be mistaken for a real person or event, we label it, as Vietnamese law requires.',
       ],
     },
     {
@@ -325,6 +373,7 @@ export const AI_TRANSPARENCY: LegalDoc = {
 export const SECURITY: LegalDoc = {
   title: 'Security Overview',
   updated: UPDATED,
+  version: VERSION,
   intro: `This page describes how Odylytics approaches the security of its website and member dashboard, what we rely on third parties for, how we handle incidents and where our limits are. We are an early-stage student team. We describe what we do, not what a large company with a dedicated security department might do, and we do not claim certifications or audits we do not have.`,
   sections: [
     {
@@ -349,7 +398,7 @@ export const SECURITY: LegalDoc = {
       items: [
         'Encryption in transit. The whole Site is served over HTTPS.',
         'Passwords. Member passwords are stored only in hashed form by our sign-in provider. We cannot read them.',
-        'Database access rules. The member database is set up so that only signed-in members can change content. Public visitors can read only content that is published.',
+        'Database access rules. The member database is set up so that only people on the member list can change content, according to their role: editors write, administrators can also delete. A visitor, or an account that is not on the list, can only read published content.',
         'Minimal data. The Site collects little personal data, which reduces what could be exposed.',
         'Dependencies. We keep software dependencies reasonably up to date and review them when we make changes.',
         'Secrets. Keys that must stay private are kept out of the public source code and the built Site. The public database key used by the Site is designed to be public and relies on the database access rules for protection.',
@@ -364,7 +413,7 @@ export const SECURITY: LegalDoc = {
         'We review access and close accounts when a person leaves the team or stops collaborating with us.',
         'We ask members to use a strong, unique password and not to share their account.',
       ],
-      after: ['We do not currently enforce multi-factor authentication for every account. Updating soon.'],
+      after: ['We do not enforce multi-factor authentication for member accounts yet.'],
     },
     {
       heading: 'Third-party services',
@@ -398,8 +447,9 @@ export const SECURITY: LegalDoc = {
     {
       heading: 'Breach notification',
       body: [
-        'If a personal data breach is likely to put people’s rights at risk, we will notify the competent authority within the time the law sets, which is commonly 72 hours after we become aware of it, for example under Vietnamese data protection rules and the EU and UK GDPR.',
-        'If a breach is likely to result in a high risk to you, we will tell you without undue delay, saying what happened, what data is involved, what we are doing and what you can do. For pilot partners, the notification terms in the signed agreement apply, and we will tell them without undue delay.',
+        'If a personal data breach could harm someone’s life, health, honour, dignity or property, we report it to the competent authority within 72 hours of finding it, as Article 23 of the Vietnamese Law on Personal Data Protection requires. The EU and UK GDPR set the same time for breaches that put people at risk.',
+        'If a breach is likely to put you at high risk, we tell you without undue delay what happened, what data is involved, what we are doing and what you can do. For location or biometric data we do so within 72 hours. We keep a record of the breach for at least 5 years where the law asks for it.',
+        'For pilot partners, the notification terms in the signed agreement apply, and we tell them without undue delay.',
       ],
     },
     {
@@ -426,7 +476,8 @@ export const SECURITY: LegalDoc = {
 
 export const DISCLOSURE: LegalDoc = {
   title: 'Responsible Disclosure Policy',
-  updated: UPDATED,
+  updated: '15 October 2026',
+  version: '1.0',
   intro: `We want to hear about security weaknesses in our website and member dashboard so that we can fix them. This policy explains what you may test, how to report what you find, what you can expect from us, and the limits of what we can offer. It is written for good-faith security researchers and for anyone who comes across a problem by chance.`,
   sections: [
     {
@@ -523,6 +574,7 @@ export const DISCLOSURE: LegalDoc = {
 export const DATA_REQUESTS: LegalDoc = {
   title: 'Data Subject Requests',
   updated: UPDATED,
+  version: VERSION,
   intro: `This page explains how you can ask Odylytics to see, correct, delete, restrict or move the personal data we hold about you, or to stop using it. It sets out how to submit a request, how we confirm who you are, how fast we reply and what rules apply in particular regions. It supplements the rights described in our Privacy Policy.`,
   sections: [
     {
@@ -530,7 +582,7 @@ export const DATA_REQUESTS: LegalDoc = {
       items: [
         `Email ${EMAIL} with the subject “Data request” and tell us what you want.`,
         'We may ask you to confirm your identity so that we do not give your data to someone else.',
-        'We aim to reply within 30 days, or sooner where the law sets a shorter time.',
+        'We reply within 2 working days, and act within 10 to 20 days depending on the request.',
         'There is normally no fee.',
         'If you are not satisfied, you can complain to us and to your local data protection authority.',
       ],
@@ -567,12 +619,16 @@ export const DATA_REQUESTS: LegalDoc = {
     },
     {
       heading: 'Our response',
+      body: [
+        'We use the times set by Vietnamese law (Article 5 of Decree No. 356/2025/ND-CP) for everyone, wherever you live. They run from the day we receive a complete request.',
+      ],
       items: [
-        'We acknowledge your request within 5 business days where we can.',
-        'We aim to give a full reply within 30 days of receiving it and of confirming your identity.',
-        'If a request is complex or we have many requests, the law may let us extend the time. We will tell you before the first period ends and give the reason.',
-        'We provide data electronically, usually by email or secure link.',
-        'We do not charge a fee unless a request is clearly unfounded or excessive and the law lets us charge a reasonable fee or refuse.',
+        'First reply, with what happens next and anything we still need from you: 2 working days.',
+        'See, correct or receive your data: 10 days, or 15 days if a provider has to act too. One extension of up to 10 days.',
+        'Withdraw consent, restrict or object: 15 days, or 20 days if a provider has to act too. One extension of up to 15 days.',
+        'Delete your data: 20 days, or 30 days if a provider has to act too. One extension of up to 20 days.',
+        'If we need an extension, we tell you why before the first period ends.',
+        'We send data electronically, usually by email or secure link, and we do not charge a fee unless a request is clearly unfounded or excessive and the law allows it.',
       ],
     },
     {
@@ -590,21 +646,21 @@ export const DATA_REQUESTS: LegalDoc = {
     {
       heading: 'Vietnam',
       body: [
-        'Where Vietnamese law applies, including the Law on Personal Data Protection and Decree 13/2023/ND-CP (as amended, replaced or supplemented), you have the rights those laws give data subjects, including to be informed, to consent or refuse, to access, to withdraw consent, to delete, to restrict processing, to object, to request data, and to complain or seek remedies.',
-        'Some Vietnamese rules set shorter deadlines than 30 days for certain requests. We will meet the deadline that applies to your request. You may also complain to the competent authority for personal data protection in Vietnam.',
+        'Law No. 91/2025/QH15 on Personal Data Protection and Decree No. 356/2025/ND-CP apply from 1 January 2026 and replace Decree No. 13/2023/ND-CP. They give you the right to be informed; to agree, refuse and withdraw consent; to see, correct, receive and delete your data; to restrict or object to its use; to complain, report a breach, take legal action and claim compensation; and to ask for measures that protect your data.',
+        'You may also contact the specialised personal data protection body of the Ministry of Public Security. When you ask us to delete data, the law asks you to accept the consequences for you, for example that we can no longer answer an earlier enquiry. We tell you what they are before we delete.',
       ],
     },
     {
       heading: 'European Economic Area and United Kingdom',
       body: [
         'If the EU or UK GDPR applies, you have the rights of access, rectification, erasure, restriction, portability and objection, the right to withdraw consent, and the right not to be subject to solely automated decisions with significant effects.',
-        'We reply within one month, which can be extended by up to two further months for complex requests, and we will tell you if so. You can complain to your national supervisory authority, for example the data protection authority in your EU country or the Information Commissioner’s Office in the United Kingdom.',
+        'The GDPR allows us one month. Our own times above are shorter, and we keep to them. You can complain to your national supervisory authority, for example the data protection authority in your EU country or the Information Commissioner’s Office in the United Kingdom.',
       ],
     },
     {
       heading: 'Canada and Québec',
       body: [
-        'If Canadian privacy law applies, you can ask for access to and correction of your personal information, and withdraw consent subject to legal and contractual limits. We reply within 30 days, which the law may let us extend.',
+        'If Canadian privacy law applies, you can ask for access to and correction of your personal information, and withdraw consent subject to legal and contractual limits. Our own times above apply.',
         'If Québec law applies, you may also have rights such as data portability, and to be told about automated decisions. You can complain to the Office of the Privacy Commissioner of Canada or, for Québec, to the Commission d’accès à l’information.',
       ],
     },
@@ -612,19 +668,19 @@ export const DATA_REQUESTS: LegalDoc = {
       heading: 'California',
       body: [
         'If you are a California resident, you can ask us to tell you what personal information we collect, use, disclose and share, to give you a copy of it, to correct it, and to delete it. You can also opt out of the sale or sharing of personal information. We do not sell or share personal information for cross-context behavioural advertising, and we do not use or disclose sensitive personal information for purposes that would give you a right to limit it.',
-        'We will not treat you worse for using these rights. You can use an authorised agent, and we may ask for proof of their authority. We confirm receipt within 10 business days and aim to reply within 45 days, which the law lets us extend once.',
+        'We will not treat you worse for using these rights. You can use an authorised agent, and we may ask for proof of their authority. Our own times above are shorter than those California law allows, and we keep to them.',
       ],
     },
     {
       heading: 'Australia',
       body: [
-        'If Australian privacy law applies to us or to your request, you can ask for access to and correction of your personal information. We handle requests from Australia in the same way, whether or not the Privacy Act applies to us as a small organisation, and we aim to reply within 30 days. You can complain to us and, if you are not satisfied, to the Office of the Australian Information Commissioner.',
+        'If Australian privacy law applies to us or to your request, you can ask for access to and correction of your personal information. We handle requests from Australia in the same way, whether or not the Privacy Act applies to us as a small organisation. You can complain to us and, if you are not satisfied, to the Office of the Australian Information Commissioner.',
       ],
     },
     {
       heading: 'Appeals and complaints',
       body: [
-        `If we refuse your request or you are unhappy with our reply, email ${EMAIL} with the subject “Data request appeal”. Say what you disagree with. A different member of the team will review the decision where possible and reply within 30 days.`,
+        `If we refuse your request or you are unhappy with our reply, email ${EMAIL} with the subject “Data request appeal”. Say what you disagree with. A different member of the team will review the decision where possible and reply within 15 days.`,
         'You can also complain to the data protection authority where you live or work, or where you think a breach took place. We would appreciate the chance to put things right first, but you do not have to contact us before going to an authority.',
       ],
     },
@@ -638,6 +694,7 @@ export const DATA_REQUESTS: LegalDoc = {
 export const RETENTION: LegalDoc = {
   title: 'Data Retention Schedule',
   updated: UPDATED,
+  version: VERSION,
   intro: `This schedule shows what kinds of personal data Odylytics holds in connection with its website and member dashboard, why we hold each kind, and how long we keep it. It expands on the retention section of our Privacy Policy. Periods are maximums or targets for a small team, and may be shorter in practice.`,
   sections: [
     {
@@ -646,7 +703,7 @@ export const RETENTION: LegalDoc = {
         'We keep personal data only as long as we need it for the purpose we collected it for, and then delete or anonymise it.',
         'Enquiry emails are normally kept up to 24 months after the last message.',
         'Member accounts are deleted or anonymised within 90 days of closing.',
-        'Hosting request logs are kept for a short period, typically no more than 30 days.',
+        'Hosting request logs are kept by our host for the limited period set by its service.',
         `You can ask us to delete data sooner: ${EMAIL}.`,
       ],
     },
@@ -661,8 +718,10 @@ export const RETENTION: LegalDoc = {
       heading: 'Website and enquiries',
       items: [
         'Enquiry emails and attachments. Purpose: reading and answering partnership, pilot, press, recruitment and general messages. Retention: up to 24 months after the last message, or longer for a continuing partnership, contract or legal reason.',
+        'Applications to join us. Purpose: considering the application. Retention: deleted when the person is not selected, unless they agree that we keep it.',
         'Contact details from events and partners. Purpose: following up the conversation in which you gave them to us. Retention: up to 24 months after the last contact.',
         'Records of data requests and complaints. Purpose: showing that we dealt with them and handling later disputes. Retention: up to 3 years after the request is closed.',
+        'Records of a personal data breach. Purpose: showing what happened and what we did. Retention: at least 5 years after it is resolved where the law asks for it, otherwise up to 3 years.',
         'Records of content notices, misuse reports and security reports. Purpose: handling the report and keeping a record of the outcome. Retention: up to 3 years after closure, or longer if a claim is pending.',
       ],
     },
@@ -677,15 +736,15 @@ export const RETENTION: LegalDoc = {
     {
       heading: 'Technical and usage data',
       items: [
-        'Hosting request logs (IP address, browser, pages requested, timestamps). Purpose: delivering the Site, security and fault-finding. Retention: held by our hosting provider, typically no more than 30 days, unless needed for an incident.',
-        'Anonymous usage data from Vercel Web Analytics (page, referrer, approximate country or region, browser, operating system, device type). Purpose: understanding how the Site is used. Retention: aggregate form, for as long as it remains useful for trends. It does not directly identify you.',
-        'Theme and language preferences in your browser. Purpose: remembering your choices. Retention: on your device until you clear them. We do not receive them.',
+        'Hosting request logs (IP address, browser, pages requested, timestamps). Purpose: delivering the Site, security and fault-finding. Retention: held by Vercel for the limited period set by its service. We copy only the part needed to investigate an incident, and delete it when the incident is closed.',
+        'Visit counts from Vercel Web Analytics, only from visitors who agreed (page, referrer, approximate country or region, browser, operating system, device type). Purpose: understanding how the Site is used. Retention: aggregate form, for as long as it remains useful for trends. It does not directly identify you.',
+        'Theme, language, motion and cookie choices in your browser. Purpose: remembering your choices. Retention: on your device until you clear them. We do not receive them.',
       ],
     },
     {
       heading: 'Pilots and partner projects',
       body: [
-        'Personal data processed in a pilot or partner project is covered by the notice and agreement for that pilot, not by this schedule. As a default for pilot data we delete or return it within 30 days after the pilot ends or the partner asks, unless a longer period is agreed in writing or the law requires us to keep it. Updating soon: retention periods for each product.',
+        'Personal data processed in a pilot or partner project is covered by the notice and agreement for that pilot, not by this schedule. As a default for pilot data we delete or return it within 30 days after the pilot ends or the partner asks, unless a longer period is agreed in writing or the law requires us to keep it.',
       ],
     },
     {
@@ -722,14 +781,14 @@ export const RETENTION: LegalDoc = {
 export const SUBPROCESSORS: LegalDoc = {
   title: 'Subprocessors',
   updated: UPDATED,
-  intro: `Odylytics uses a small number of outside service providers to run its website and member dashboard. This page lists them by category, says what each is used for and what personal data it may handle, and explains how we tell you about changes. Where we have not yet confirmed a provider’s name or details, we say so. This page covers the website and member dashboard. Pilot deployments are covered by the documents for each pilot.`,
+  version: VERSION,
+  intro: `Odylytics uses a small number of outside service providers to run its website and member dashboard. This page lists them by category, says what each is used for and what personal data it may handle, and explains how we tell you about changes. This page covers the website and member dashboard. Pilot deployments are covered by the documents for each pilot.`,
   sections: [
     {
       heading: 'The short version',
       items: [
-        'We use a hosting and delivery provider, Supabase for member accounts and content, Vercel Web Analytics for anonymous visit counts, and email services.',
+        'We use Vercel for hosting and, with your consent, for visit counts; Google for our mailbox; and Supabase for member accounts and content.',
         'We do not use advertising networks, data brokers or social media widgets on the Site.',
-        'Some provider names and details are marked “updating soon” until we have confirmed them.',
         'We update this page when a provider is added or replaced and tell pilot partners ahead of time where we can.',
         `Questions: ${EMAIL}.`,
       ],
@@ -743,12 +802,14 @@ export const SUBPROCESSORS: LegalDoc = {
     {
       heading: 'Current providers',
       items: [
-        'Static hosting and content delivery. Provider: name updating soon. Purpose: serving the Site’s pages and files and recording standard request logs. Data: IP address, browser and device type, pages requested, timestamps. Location: updating soon.',
-        'Supabase. Purpose: member sign-in and the database for member-managed content such as news posts and testimonials. Data: member email address, hashed password, session data, content members create. Used only when a member signs in or the Site loads member-managed content. Location: updating soon.',
-        'Vercel Inc. (Vercel Web Analytics). Purpose: anonymous measurement of page visits. Data: page address, referrer, approximate country or region, browser, operating system and device type. It is designed to work without cookies. Location: United States and other regions where Vercel operates.',
-        'Email. The contact form does not send data to a server; it opens your own email app, so your email provider carries the message you write. Our enquiry mailbox is a Gmail address, so the message is stored with Google as our mailbox provider. Data: the content of your message and your email address.',
+        'Vercel Inc., hosting and delivery. Purpose: serving the Site’s pages and files and recording standard request logs. Data: IP address, browser and device type, pages requested, time. Location: United States and the other regions where Vercel operates.',
+        'Vercel Inc., Web Analytics. Purpose: counting page visits, only for visitors who agree. Data: page address, referrer, approximate country or region, browser, operating system and device type. It works without cookies. Location: as above.',
+        'Google, Gmail. Purpose: our enquiry mailbox. Data: the content of the messages you send us and your email address. Location: Google’s data centres in several countries. The contact form itself sends nothing to a server: it opens your own email app, so your email provider also carries the message.',
+        'Supabase, member sign-in and content database. Purpose: accounts for invited members and the posts and testimonials they manage. Data: member email address, role, hashed password, session data and the content members create. In use only once member sign-in is switched on; the region of the database is stated here from that day.',
       ],
-      after: ['Typefaces are hosted on our own servers, so no font provider receives your data.'],
+      after: [
+        'Typefaces are served from our own domain, so no font provider receives your data.',
+      ],
     },
     {
       heading: 'Not subprocessors',
@@ -791,6 +852,7 @@ export const SUBPROCESSORS: LegalDoc = {
 export const ACCESSIBILITY: LegalDoc = {
   title: 'Accessibility Statement',
   updated: UPDATED,
+  version: VERSION,
   intro: `Odylytics builds tools for people who are often underserved by standard technology, so we want our own website to be usable by as many people as possible. This statement explains the standard we aim for, what we have done, what we know does not work well yet and how to tell us about a barrier. We have not had the Site formally audited and do not claim conformance.`,
   sections: [
     {
@@ -813,9 +875,9 @@ export const ACCESSIBILITY: LegalDoc = {
       items: [
         'Structure. We use semantic page structure, headings and landmarks so assistive technology can navigate the pages.',
         'Keyboard. Navigation, menus, dialogs and carousels are designed to be usable by keyboard. Dialogs use the browser’s native dialog element and return focus when they close.',
-        'Motion. We respect the “reduce motion” setting in your device. When it is on, the animated hero background, logo loops, rotating words and smooth scrolling are turned off.',
-        'Themes. You can choose a light or dark theme from the navigation bar.',
-        'Language. The Site is available in English and Vietnamese, and the page language is set for assistive technology.',
+        'Motion. We respect the “reduce motion” setting in your device, and you can also turn motion down in the Site’s own settings menu. When it is reduced, the animated hero background, logo loops, rotating words and smooth scrolling are turned off.',
+        'Themes. The Site is dark by default. You can choose the light theme in the settings menu (the gear in the navigation bar).',
+        'Language. The interface is available in English, Vietnamese, French, Chinese and Japanese, and the page language is set for assistive technology.',
         'Text and layout. Text can be resized and the layout adjusts to phone, tablet and desktop widths.',
         'Decorative content. Purely decorative images and animated clones of logos are hidden from assistive technology.',
       ],
@@ -826,8 +888,8 @@ export const ACCESSIBILITY: LegalDoc = {
         'The animated hero background (a three-dimensional road scene) is decorative and needs a modern browser with WebGL. It is replaced by a simpler background when WebGL is unavailable. It does not carry information, but it may be distracting if motion is not reduced.',
         'Smooth scrolling is applied on the page. It is turned off under the reduce-motion setting, but some users may find it unfamiliar.',
         'The scrolling logo rows and the testimonial carousel move or scroll horizontally. They pause on hover and are static under the reduce-motion setting, but they do not yet have a visible pause control for every user.',
-        'Colour contrast has been considered in the design, but we have not tested every colour combination in both themes and in the background transition between them. Some text may fall short of AA contrast.',
-        'The legal pages and member pages are in English only.',
+        'Body and secondary text are chosen to reach AA contrast in both themes, but we have not tested every colour combination. Text placed over photos or the animated background may fall short.',
+        'The legal pages, long articles, research pages and member pages are in English only.',
         'Some images may lack complete text alternatives, particularly photographs and partner logos supplied by third parties.',
         'Content on external sites we link to, such as news articles, is outside our control.',
         'We have not tested the Site with the full range of screen readers, browsers and assistive technologies.',
@@ -837,7 +899,7 @@ export const ACCESSIBILITY: LegalDoc = {
     {
       heading: 'How we check',
       body: [
-        'We check pages as we build them, including by keyboard and with automated tools, and we review reports from users. We do not currently have a formal testing programme or a named accessibility specialist. We plan to commission an independent assessment when resources allow. Updating soon.',
+        'We check pages as we build them, including by keyboard and with automated tools, and we review reports from users. We do not currently have a formal testing programme or a named accessibility specialist. We plan to commission an independent assessment when resources allow.',
       ],
     },
     {
@@ -869,37 +931,31 @@ export const ACCESSIBILITY: LegalDoc = {
 export const LEGAL_NOTICE: LegalDoc = {
   title: 'Legal Notice',
   updated: UPDATED,
-  intro: `This notice identifies who operates the Odylytics website, how to contact us and which rules apply to the content. Some details of the legal entity are not yet available and are marked “updating soon”.`,
+  version: VERSION,
+  intro: `This notice identifies who operates the Odylytics website, how to contact us and which rules apply to the content. It also says which company details are still missing.`,
   sections: [
     {
       heading: 'The short version',
       items: [
         'Odylytics is a team of student founders based in Ho Chi Minh City, Vietnam.',
         `The best way to reach us is ${EMAIL}.`,
-        'Registered entity name, registration number and postal address: updating soon.',
+        'A registered company name, registration number and postal address are not listed yet.',
         'Vietnamese law applies, and courts in Ho Chi Minh City are the competent courts, as set out in the Terms of Use.',
       ],
     },
     {
       heading: 'Operator',
-      items: [
-        'Name: Odylytics.',
-        'Legal form and registered entity name: updating soon.',
-        'Registration number and registering authority: updating soon.',
-        'Tax identification number: updating soon.',
-        'Registered address: updating soon. Our team is based in Ho Chi Minh City, Vietnam.',
-        'Legal representative: updating soon.',
+      body: [
+        'The Site is operated by Odylytics, a team of student founders based in Ho Chi Minh City, Vietnam. The Team pages name the co-founders and their roles.',
+        'This notice does not yet list a registered company name, registration number, tax number, registered address or legal representative. We will publish them here as soon as they can be stated. Until then, please ask us by email who would sign an agreement with you before you enter into one.',
       ],
-      after: ['We will fill in these details as soon as they are confirmed.'],
     },
     {
       heading: 'Contact',
-      items: [
-        `Email: ${EMAIL}.`,
-        'Postal address: updating soon.',
-        'Telephone: updating soon. For fastest handling, please use email.',
+      body: [
+        `Email: ${EMAIL}. We do not publish a postal address or telephone number yet.`,
+        'Messages sent by email are treated as received on the next business day in Ho Chi Minh City, as set out in the Terms of Use.',
       ],
-      after: ['Messages sent by email are treated as received on the next business day in Ho Chi Minh City, as set out in the Terms of Use.'],
     },
     {
       heading: 'Responsibility for content',
@@ -907,6 +963,13 @@ export const LEGAL_NOTICE: LegalDoc = {
         'We take care to keep the content of the Site accurate and up to date, but it is provided for general information and may contain mistakes or be out of date. Statements about our products describe their intended behaviour, and some products are prototypes or in pilot stage. Nothing on the Site is an offer, a contract or professional advice.',
         'Content published by members through the dashboard is the responsibility of the member who published it, and we may remove it.',
         `If you find content that is wrong or that infringes your rights, tell us at ${EMAIL} with the subject “Content notice”. See the Terms of Use for how we handle notices.`,
+      ],
+    },
+    {
+      heading: 'Type of website',
+      body: [
+        'This Site presents Odylytics’ own activities, products and services. It does not sell anything, does not take payments and does not republish press articles: where the press has written about us, we describe the article in our own words and link to it.',
+        'If a competent Vietnamese authority asks us to block or remove unlawful content, we act within 24 hours of the request.',
       ],
     },
     {
@@ -942,6 +1005,7 @@ export const LEGAL_NOTICE: LegalDoc = {
 export const DPA: LegalDoc = {
   title: 'Data Processing Addendum Summary',
   updated: UPDATED,
+  version: VERSION,
   intro: `This page summarises the data protection terms that Odylytics offers to partners who take part in a pilot of one of its solutions and who share personal data with us for that purpose. It is a plain-language summary, not the agreement itself. A signed data processing addendum is provided on request for pilots. If this summary and the signed addendum differ, the signed addendum applies. It does not apply to the personal data of visitors to our website, which is covered by our Privacy Policy.`,
   sections: [
     {
@@ -957,14 +1021,14 @@ export const DPA: LegalDoc = {
     {
       heading: 'Roles of the parties',
       body: [
-        'In a pilot, the partner is normally the controller of personal data that the partner or its users put into the solution, and Odylytics is the processor. Each pilot agreement states the roles. Where Odylytics decides for its own purposes why and how data is used, for example website data, it acts as a controller and the Privacy Policy applies.',
+        'We only receive personal data for a pilot after a data processing agreement is signed, as Article 37 of the Vietnamese Law on Personal Data Protection requires. In a pilot, the partner is normally the controller of personal data that the partner or its users put into the solution, and Odylytics is the processor. Each pilot agreement states the roles. Where Odylytics decides for its own purposes why and how data is used, for example website data, it acts as a controller and the Privacy Policy applies.',
         'Where either party is a joint controller or both are independent controllers for part of the data, the agreement says so.',
       ],
     },
     {
       heading: 'Subject matter, duration and types of data',
       body: [
-        'The agreement describes, for each pilot, the purpose and duration of the processing, the categories of people whose data is processed (for example the partner’s staff, volunteers or participants) and the types of personal data. We ask partners not to put in data that the pilot does not need, in particular sensitive data. Updating soon: standard descriptions for each product.',
+        'The agreement describes, for each pilot, the purpose and duration of the processing, the categories of people whose data is processed (for example the partner’s staff, volunteers or participants) and the types of personal data. We ask partners not to put in data that the pilot does not need, in particular sensitive data.',
       ],
     },
     {
@@ -1002,7 +1066,7 @@ export const DPA: LegalDoc = {
       items: [
         'Data subject requests. If someone asks us directly about pilot data, we pass the request to the partner without answering it ourselves, unless told otherwise. We help the partner respond within the time the law sets.',
         'Impact assessments and consultations. We provide reasonable information to support the partner’s data protection impact assessments.',
-        'Security and breaches. We tell the partner without undue delay, and aim to do so within 72 hours, after becoming aware of a personal data breach affecting pilot data, and give the information we have to help the partner meet its own notification duties.',
+        'Security and breaches. We tell the partner without undue delay, and aim to do so within 72 hours, after becoming aware of a personal data breach affecting pilot data, and give the information we have so that the partner can report to the authority within its own 72 hours.',
       ],
     },
     {
@@ -1020,7 +1084,7 @@ export const DPA: LegalDoc = {
     {
       heading: 'International transfers',
       body: [
-        'Where pilot data is transferred outside Vietnam, the European Economic Area or the United Kingdom, we put in place the safeguards the law requires, for example standard contractual clauses, and complete any assessments or filings needed. The agreement states which transfer mechanism applies. We will tell the partner where pilot data will be processed. Updating soon.',
+        'Where pilot data is transferred outside Vietnam, the European Economic Area or the United Kingdom, we put in place the safeguards the law requires, for example standard contractual clauses, and complete any assessments or filings needed. The agreement states which transfer mechanism applies. We tell the partner where pilot data will be processed before the pilot starts.',
       ],
     },
     {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { inject } from '@vercel/analytics'
 import { Modal } from '../components/Modal'
-import { saveConsent, useConsent } from '../lib/consent'
+import { analyticsAllowed, saveConsent, useConsent } from '../lib/consent'
 import { useT } from '../lib/lang'
 
 let injected = false
@@ -17,7 +17,8 @@ export function Consent() {
   useEffect(() => {
     if (consent?.analytics && !injected) {
       injected = true
-      inject()
+      // Checked again for every visit, so taking the permission back works at once.
+      inject({ beforeSend: (event) => (analyticsAllowed() ? event : null) })
     }
   }, [consent])
 
@@ -42,7 +43,7 @@ export function Consent() {
         <aside className="consent" role="region" aria-label="Cookie preferences">
           <p className="consent__title">{t('Your privacy')}</p>
           <p className="consent__text">
-            {t('We store your language choice so the site stays the way you left it. With your permission we also measure visits with Vercel Analytics. Read the')} <a href="#/legal/cookies">{t('Cookie Policy')}</a>.
+            {t('We keep your theme, language and motion choices on your device. If you agree, we also count page visits with Vercel Analytics, without cookies. Read the')} <a href="#/legal/cookies">{t('Cookie Policy')}</a>.
           </p>
           <div className="consent__actions">
             <button type="button" className="btn btn--primary btn--sm" onClick={() => decide(true)}>
@@ -68,38 +69,38 @@ export function Consent() {
       <Modal open={settings} onClose={() => setSettings(false)} labelledBy="consent-title">
         <div className="consent-dialog">
           <h2 id="consent-title" className="h3">
-            Cookie settings
+            {t('Cookie settings')}
           </h2>
-          <p>Choose what this site may store or measure. You can change this at any time from the footer.</p>
+          <p>{t('Choose what this site may store or measure. You can change this at any time from the footer.')}</p>
           <ul className="consent-dialog__list">
             <li>
               <div>
-                <strong>Strictly necessary</strong>
-                <span>Remembers your language and member sign-in. Cannot be switched off.</span>
+                <strong>{t('Strictly necessary')}</strong>
+                <span>{t('Remembers your theme, language, motion and cookie choices, and member sign-in. Stays on your device.')}</span>
               </div>
-              <span className="switch is-on is-locked" aria-label="Always on" />
+              <span className="switch is-on is-locked" aria-label={t('Always on')} />
             </li>
             <li>
               <div>
-                <strong>Analytics</strong>
-                <span>Vercel Analytics counts page views without advertising profiles.</span>
+                <strong>{t('Analytics')}</strong>
+                <span>{t('Vercel Analytics counts which pages are read, from which country and on which kind of device. No cookies, no advertising.')}</span>
               </div>
-              <button type="button" role="switch" aria-checked={analytics} aria-label="Analytics" className={`switch${analytics ? ' is-on' : ''}`} onClick={() => setAnalytics((value) => !value)} />
+              <button type="button" role="switch" aria-checked={analytics} aria-label={t('Analytics')} className={`switch${analytics ? ' is-on' : ''}`} onClick={() => setAnalytics((value) => !value)} />
             </li>
             <li>
               <div>
-                <strong>Marketing</strong>
-                <span>We do not use marketing or advertising cookies.</span>
+                <strong>{t('Marketing')}</strong>
+                <span>{t('We do not use marketing or advertising cookies.')}</span>
               </div>
-              <span className="switch is-locked" aria-label="Not used" />
+              <span className="switch is-locked" aria-label={t('Not used')} />
             </li>
           </ul>
           <div className="consent-dialog__actions">
             <button type="button" className="btn btn--primary" onClick={() => decide(analytics)}>
-              Save choices
+              {t('Save choices')}
             </button>
             <button type="button" className="btn btn--outline" onClick={() => decide(true)}>
-              Accept all
+              {t('Accept all')}
             </button>
           </div>
         </div>

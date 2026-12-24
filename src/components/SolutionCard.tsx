@@ -1,7 +1,7 @@
 import type { Solution } from '../data/content'
 import { useBrandAssets } from '../hooks/useBrandAssets'
 
-/** One solution: logo, status, and either its summary or an 'Updating soon' line. */
+/** One solution: logo, status, and either its summary or a note that it is still in early development. */
 export function SolutionCard({ solution, status }: { solution: Solution; status?: string }) {
   const { solutionLogo } = useBrandAssets()
   return (
@@ -18,7 +18,7 @@ export function SolutionCard({ solution, status }: { solution: Solution; status?
         </div>
         {solution.category && <p className="solution__cat">{solution.category}</p>}
         {solution.oneLiner && <p className="solution__line">{solution.oneLiner}</p>}
-        {solution.description ? <p className="solution__text">{solution.description}</p> : <p className="solution__soon">Details updating soon.</p>}
+        {solution.description ? <p className="solution__text">{solution.description}</p> : <p className="solution__soon">In early development. We will publish the details once there is something to try.</p>}
       </div>
     </article>
   )

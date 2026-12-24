@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { LANGUAGES, setLang, useLang, useT } from '../lib/lang'
 import type { Lang } from '../lib/lang'
 import { setReduceMotion, useReducedMotion } from '../lib/motion'
+import { setTheme, useTheme } from '../lib/theme'
+import type { Theme } from '../lib/theme'
 import { CheckIcon, ChevronDownIcon, GearIcon } from './Icons'
 
 function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; text: string }[]; onChange: (value: T) => void }) {
@@ -36,7 +38,7 @@ function LanguageList() {
                 type="button"
                 className={item.id === lang ? 'is-active' : ''}
                 onClick={() => {
-                  setLang(item.id as Lang)
+                  void setLang(item.id as Lang)
                   setOpen(false)
                 }}
               >
@@ -52,13 +54,27 @@ function LanguageList() {
   )
 }
 
-/** Language and motion controls, in that order. Used inside the popover and in the mobile menu. */
+/** Theme, language and motion controls, in that order. Used inside the popover and in the mobile menu. */
 export function SettingsPanel() {
   const t = useT()
+  const theme = useTheme()
   const reduced = useReducedMotion()
 
   return (
     <div className="settings__panel">
+      <section className="settings__group" aria-label={t('Theme')}>
+        <h3 className="settings__label">{t('Theme')}</h3>
+        <Segmented<Theme>
+          label={t('Theme')}
+          value={theme}
+          onChange={setTheme}
+          options={[
+            { id: 'dark', text: t('Dark') },
+            { id: 'light', text: t('Light') },
+          ]}
+        />
+      </section>
+
       <section className="settings__group" aria-label={t('Language')}>
         <h3 className="settings__label">{t('Language')}</h3>
         <LanguageList />

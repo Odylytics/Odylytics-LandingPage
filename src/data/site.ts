@@ -1,6 +1,3 @@
-import type { LegalDoc } from './legal'
-import { COOKIES, PRIVACY, TERMS } from './legal'
-import { EXTRA_LEGAL } from './legal.extra'
 import type { NavItem } from './content'
 
 // ─── Navigation ─────────────────────────────────────────────────────────────
@@ -43,32 +40,32 @@ export const HOME_HERO = {
   title: ['AI that works', 'when it matters'],
   // The hero's last word is an orange rotator (English only); the first entry is the headline default.
   rotatingWords: ['matters', 'counts', 'adapts', 'protects'],
-  lead: 'Research-grounded products for climate resilience and accessibility.',
-  cue: 'Scroll to find out',
+  lead: 'We build AI for flood rescue, accessibility and safer payments.',
+  cue: 'Scroll',
 }
 
 export const HOME_PILLARS = [
   {
     index: '01',
     label: 'Product',
-    title: 'Solutions people use when it matters',
-    text: 'Eight solutions built on one shared AI core, from flood rescue coordination to inclusive education and safer payments.',
+    title: 'Eight solutions, five with a working version',
+    text: 'AquaGuard, EnableCode, Includio, Innate and Movago can be shown today. AirGuard, RooMie and HearWork are in early development.',
     href: '#/product/climate-tech',
     cta: 'Explore products',
   },
   {
     index: '02',
     label: 'Research',
-    title: 'Every product starts as a question',
-    text: 'We work with university labs and advisors to test ideas with the people affected, before we ship them.',
+    title: 'Tested with the people affected',
+    text: 'University labs and advisors help us check an idea before we build it, and the people who live with the problem try it before we ship.',
     href: '#/research',
     cta: 'Read our research',
   },
   {
     index: '03',
     label: 'Impact',
-    title: 'Evidence over promises',
-    text: 'Six prizes, a growing partner network and communities already using AquaGuard in flood season.',
+    title: 'Six prizes since 2025',
+    text: 'MoMo Tech Contest, KTC Business Hackathon, EPICS, Fessior DevCamp, Bach Khoa Innovation and the OISP Presentation Contest.',
     href: '#/blog',
     cta: 'Read the latest news',
   },
@@ -76,19 +73,19 @@ export const HOME_PILLARS = [
 
 export const HOME_BAND = {
   label: 'Impact',
-  title: 'Proof from the field.',
-  text: 'Our first platform, AquaGuard, connects flood victims, rescue teams and coordinators in one live view. The numbers come from that work.',
+  title: 'AquaGuard in numbers.',
+  text: 'AquaGuard, our first platform, puts flood victims, rescue teams and coordinators on one live map.',
 }
 
 export const HOME_CLOSING = {
-  title: 'Ready to build what matters?',
-  text: 'Partnerships, pilots, research collaborations or press: we would love to hear from you.',
+  title: 'Have a problem AI could help with?',
+  text: 'Tell us who is affected and what you have tried so far. We also answer partnership, research and press questions.',
 }
 
 export const HOME_WORK = {
   title: 'Work with Odylytics',
   text: 'Odylytics is a student-founded AI firm based in Ho Chi Minh City. Our team spans engineering, product design and marketing, and we collaborate with universities in Vietnam, Australia, the United States, France and Canada.',
-  image: '/assets/gallery/team-working.jpg',
+  image: '/assets/gallery/team-working.webp',
   cta: 'Meet the team',
 }
 
@@ -114,8 +111,8 @@ export const PRODUCT_GROUPS: Record<ProductGroupId, ProductGroup> = {
   'climate-tech': {
     id: 'climate-tech',
     label: 'Product · Climate-tech',
-    title: 'AI for flood response and the air we breathe.',
-    lead: 'Floods and air pollution hit hardest where information is slow. We build tools that turn community reports and sensor data into decisions people can act on.',
+    title: 'AI for flood response and air quality.',
+    lead: 'Floods and air pollution do the most harm where information arrives late. Our tools put community reports and sensor data in front of the people who have to act on them.',
     solutions: ['aquaguard', 'airguard'],
     status: { aquaguard: 'Pilot', airguard: 'Incoming' },
     problem: [
@@ -123,21 +120,21 @@ export const PRODUCT_GROUPS: Record<ProductGroupId, ProductGroup> = {
       { label: 'Our approach', title: 'One live map for everyone involved.', text: 'Victims send SOS requests, rescue teams see them on a live flood map and coordinators dispatch from the same view. It runs on web and mobile.' },
       { label: 'Evidence', title: 'Tested in Vietnam’s flood season.', text: 'AquaGuard has won 1st prize at the OISP Presentation Contest and the EPICS 8th Competition, and 2nd prize at Bach Khoa Innovation.' },
     ],
-    demo: { video: '/assets/products/aquaguard-demo.mp4', poster: '/assets/products/aquaguard-cover.jpg' },
+    demo: { video: '/assets/products/aquaguard-demo.mp4', poster: '/assets/products/aquaguard-cover.webp' },
   },
   accessibility: {
     id: 'accessibility',
     label: 'Product · Accessibility',
     title: 'Tools that open education and work to everyone.',
-    lead: 'Technology should adapt to people, not the other way round. We build assistive and inclusive tools with the communities who will use them.',
+    lead: 'Coding without a keyboard, and interview practice for autistic candidates. We build these tools with the people who will use them.',
     solutions: ['enablecode', 'includio', 'hearwork'],
     status: { enablecode: 'Prototype', includio: 'MVP', hearwork: 'Incoming' },
     problem: [
       { label: 'The problem', title: 'Standard tools assume standard bodies.', text: 'Keyboards, mice and interview rooms shut out people with upper-limb disabilities or autism before their skills are ever seen.' },
       { label: 'Our approach', title: 'Adapt the interface to the person.', text: 'EnableCode turns head movement into cursor control for drag-and-drop coding. Includio lets candidates rehearse interviews with AI as often as they like.' },
-      { label: 'Evidence', title: 'Recognised by judges and educators.', text: 'EnableCode won 1st prize at Fessior DevCamp 2026 Prometheus, and Includio reached a working MVP at the RMIT ADC Hackathon 2026.' },
+      { label: 'Evidence', title: 'One prize and one working MVP.', text: 'EnableCode won 1st prize at Fessior DevCamp 2026 Prometheus, and Includio reached a working MVP at the RMIT ADC Hackathon 2026.' },
     ],
-    demo: { video: '/assets/products/enablecode-demo.mp4', poster: '/assets/products/enablecode-cover.jpg' },
+    demo: { video: '/assets/products/enablecode-demo.mp4', poster: '/assets/products/enablecode-cover.webp' },
   },
   fintech: {
     id: 'fintech',
@@ -157,7 +154,7 @@ export const PRODUCT_GROUPS: Record<ProductGroupId, ProductGroup> = {
     id: 'incoming',
     label: 'Product · Incoming',
     title: 'What we are building next.',
-    lead: 'Three more solutions are in early development. We share them as they mature, and we only announce what we can stand behind.',
+    lead: 'Three more solutions are in early development. We publish the details once there is something to try.',
     solutions: ['airguard', 'roomie', 'hearwork'],
     status: { airguard: 'Exploring', roomie: 'Exploring', hearwork: 'Exploring' },
     problem: [],
@@ -175,7 +172,7 @@ export const INCOMING_STAGES = [
 export const RESEARCH_INTRO = {
   label: 'Research',
   title: 'Research at Odylytics.',
-  lead: 'Papers, datasets and open questions on AI for climate resilience and accessibility, shared as we go.',
+  lead: 'What we are studying, how far each project has got and what we have found so far.',
 }
 
 // TODO(content): confirm principles and areas with the founders and advisors.
@@ -203,7 +200,7 @@ export const PARTNER_NOTES: Record<string, string> = {
 
 export const TEAM_PAGE = {
   label: 'Team · Co-founders',
-  title: 'Five students. One shared core.',
+  title: 'Five co-founders, all students.',
   lead: 'Odylytics was started by five co-founders across product, engineering, design and marketing, with advisors from four universities.',
 }
 
@@ -217,14 +214,14 @@ export const TEAM_NOTES = [
   {
     title: 'Research-grounded',
     meta: 'Tested with the people affected',
-    text: 'We work with university labs and advisors to test ideas with the people affected, before we ship them.',
+    text: 'University labs and advisors help us check an idea before we build it, and the people who live with the problem try it before we ship.',
   },
 ]
 
 export const PARTNERS_PAGE = {
   label: 'Team · Partners',
   title: 'Built with universities.',
-  lead: 'Our partners give us advisors, testbeds, stages and funding. In return we bring working products and student energy.',
+  lead: 'Our partners give us advisors, places to test, stages and funding. We bring working products and the people who build them.',
 }
 
 export const RESOURCES_PAGE = {
@@ -243,7 +240,7 @@ export const RESOURCES_PAGE = {
     { source: 'Thanh Niên', title: 'Students build a flood-warning and rescue-support system on a mobile platform', href: 'https://www.vietnam.vn/en/sinh-vien-lam-he-thong-canh-bao-lu-ho-tro-cuu-ho-tren-nen-tang-di-dong' },
   ],
   facts: [
-    { k: 'Founded', v: 'Updating soon' },
+    // TODO(content): add a 'Founded' row once the date is confirmed.
     { k: 'Headquarters', v: 'Ho Chi Minh City, Vietnam' },
     { k: 'Co-founders', v: '5' },
     { k: 'Products', v: '8 (5 with a working version)' },
@@ -259,25 +256,26 @@ export const CONTACT_PURPOSES = ['Partnership', 'Pilot or product enquiry', 'Res
 
 export type LegalGroup = 'Core legal' | 'Your data' | 'AI and security' | 'Access and company'
 
-export type LegalEntry = { slug: string; title: string; summary: string; group: LegalGroup; doc: LegalDoc }
+/** Titles and summaries only. The text of each policy is in legal.docs.ts, so it stays out of the main bundle. */
+export type LegalEntry = { slug: string; title: string; summary: string; group: LegalGroup }
 
-const entry = (slug: string, title: string, summary: string, group: LegalGroup, doc: LegalDoc): LegalEntry => ({ slug, title, summary, group, doc })
+const entry = (slug: string, title: string, summary: string, group: LegalGroup): LegalEntry => ({ slug, title, summary, group })
 
 export const LEGAL_ENTRIES: LegalEntry[] = [
-  entry('terms', 'Terms of Use', 'The rules for using this website and our content.', 'Core legal', TERMS),
-  entry('privacy', 'Privacy Policy', 'What personal data we collect, why, and your rights.', 'Core legal', PRIVACY),
-  entry('cookies', 'Cookie Policy', 'What this site stores on your device and how to control it.', 'Core legal', COOKIES),
-  entry('acceptable-use', 'Acceptable Use Policy', 'What you may and may not do on our site and products.', 'Core legal', EXTRA_LEGAL['acceptable-use']),
-  entry('data-requests', 'Data requests', 'Access, correct or delete your data, and how long it takes.', 'Your data', EXTRA_LEGAL['data-requests']),
-  entry('retention', 'Data retention', 'How long we keep each kind of data.', 'Your data', EXTRA_LEGAL['retention']),
-  entry('subprocessors', 'Sub-processors', 'The services that process data on our behalf.', 'Your data', EXTRA_LEGAL['subprocessors']),
-  entry('dpa', 'Data Processing Addendum', 'Terms for partners whose data we process in pilots.', 'Your data', EXTRA_LEGAL['dpa']),
-  entry('responsible-ai', 'Responsible AI', 'The principles behind how we build and use AI.', 'AI and security', EXTRA_LEGAL['responsible-ai']),
-  entry('ai-transparency', 'AI transparency', 'Where AI is used in each product, and its limits.', 'AI and security', EXTRA_LEGAL['ai-transparency']),
-  entry('security', 'Security', 'How we protect data and respond to incidents.', 'AI and security', EXTRA_LEGAL['security']),
-  entry('disclosure', 'Responsible disclosure', 'How to report a vulnerability to us.', 'AI and security', EXTRA_LEGAL['disclosure']),
-  entry('accessibility', 'Accessibility statement', 'Our accessibility goals and known gaps.', 'Access and company', EXTRA_LEGAL['accessibility']),
-  entry('notice', 'Legal notice', 'Who operates this site and how to reach us.', 'Access and company', EXTRA_LEGAL['notice']),
+  entry('terms', 'Terms of Use', 'The rules for using this website and our content.', 'Core legal'),
+  entry('privacy', 'Privacy Policy', 'What personal data we collect, why, and your rights.', 'Core legal'),
+  entry('cookies', 'Cookie Policy', 'What this site stores on your device and how to control it.', 'Core legal'),
+  entry('acceptable-use', 'Acceptable Use Policy', 'What you may and may not do on our site and products.', 'Core legal'),
+  entry('data-requests', 'Data requests', 'Access, correct or delete your data, and how long it takes.', 'Your data'),
+  entry('retention', 'Data retention', 'How long we keep each kind of data.', 'Your data'),
+  entry('subprocessors', 'Sub-processors', 'The services that process data on our behalf.', 'Your data'),
+  entry('dpa', 'Data Processing Addendum', 'Terms for partners whose data we process in pilots.', 'Your data'),
+  entry('responsible-ai', 'Responsible AI', 'The principles behind how we build and use AI.', 'AI and security'),
+  entry('ai-transparency', 'AI transparency', 'Where AI is used in each product, and its limits.', 'AI and security'),
+  entry('security', 'Security', 'How we protect data and respond to incidents.', 'AI and security'),
+  entry('disclosure', 'Responsible disclosure', 'How to report a vulnerability to us.', 'AI and security'),
+  entry('accessibility', 'Accessibility statement', 'Our accessibility goals and known gaps.', 'Access and company'),
+  entry('notice', 'Legal notice', 'Who operates this site and how to reach us.', 'Access and company'),
 ]
 
 export const LEGAL_GROUPS: LegalGroup[] = ['Core legal', 'Your data', 'AI and security', 'Access and company']

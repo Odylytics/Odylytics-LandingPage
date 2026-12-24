@@ -50,6 +50,7 @@ function useAnimationLoop(
 
     let raf = 0
     let last: number | null = null
+    let visible = false
 
     const animate = (timestamp: number) => {
       const dt = last === null ? 0 : Math.max(0, timestamp - last) / 1000
@@ -63,11 +64,22 @@ function useAnimationLoop(
         offsetRef.current = ((next % seqWidth) + seqWidth) % seqWidth
         track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`
       }
-      raf = requestAnimationFrame(animate)
+      raf = visible ? requestAnimationFrame(animate) : 0
     }
 
-    raf = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(raf)
+    // The strip only moves while it is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !raf) {
+        last = null
+        raf = requestAnimationFrame(animate)
+      }
+    })
+    observer.observe(track.parentElement ?? track)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [trackRef, targetVelocity, seqWidth, isHovered, hoverSpeed, reduced])
 }
 

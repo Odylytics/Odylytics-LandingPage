@@ -1,36 +1,39 @@
 export type LegalSection = { heading: string; body?: string[]; items?: string[]; after?: string[] }
-export type LegalDoc = { title: string; updated: string; intro: string; sections: LegalSection[] }
+export type LegalDoc = { title: string; updated: string; version: string; intro: string; sections: LegalSection[] }
 
-const UPDATED = '14 October 2026'
-const EMAIL = 'odylytics@gmail.com'
+// Date and version of every policy revised in the December 2026 review.
+export const UPDATED = '24 December 2026'
+export const VERSION = '2.0'
+export const EMAIL = 'odylytics@gmail.com'
 
 // TODO(content): have these documents reviewed by a qualified lawyer before relying on them.
-// Before shipping, also add the registered legal entity name, registration number and postal address,
-// and confirm every operational promise below can really be kept: retention periods, the 30-day reply
-// window for data requests, the commitment not to train models on site data, and the 14-day notice
-// handling for content complaints.
+// docs/LEGAL_BASIS.md lists the law behind each promise and what in the code keeps it true.
+// The Legal Notice still needs the registered company details.
 
 export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
   updated: UPDATED,
+  version: VERSION,
   intro: `This policy explains, in plain language, what personal data Odylytics (“Odylytics”, “we”, “us”, “our”) collects when you use this website and the member dashboard (together, “the Site”), why we collect it, what we do with it, who we share it with, how long we keep it, how we protect it and the rights you have. We keep data collection to the minimum needed to run the Site and to reply to you, and we never sell personal data.`,
   sections: [
     {
       heading: 'The short version',
       items: [
-        'We collect very little: what you choose to email us, member account details if you are an invited member, basic technical and anonymous usage data, and two display preferences saved on your own device.',
+        'We collect very little: what you choose to email us, account details if you are an invited member, standard request logs and, only if you agree, anonymous visit counts. Your display choices stay on your own device.',
         'We do not sell your personal data, we do not run advertising, and we do not build advertising profiles.',
         'We do not use data collected through this Site to make decisions about you by automated means, and we do not use it to train machine-learning models.',
-        'A few trusted service providers help us host the Site and run member sign-in. They are listed below.',
-        `You can ask us at any time to see, correct, delete or move your data: ${EMAIL}.`,
+        'A few service providers help us host the Site, receive email and run member sign-in. They are named below.',
+        `You can ask us at any time to see, correct, delete or receive your data. We reply within 2 working days: ${EMAIL}.`,
       ],
-      after: ['The sections below give the full detail. If anything is unclear, ask us and we will explain.'],
+      after: [
+        'The sections below give the full detail. If anything is unclear, ask us and we will explain.',
+      ],
     },
     {
       heading: 'Who we are and what this policy covers',
       body: [
-        'Odylytics is a team of student founders in Ho Chi Minh City, Vietnam, that builds and ships digital solutions and works with universities, public bodies and companies. For the personal data described in this policy we act as the “controller” (the party that decides why and how the data is used).',
-        'This policy covers the public website, the contact form and the member dashboard. It does not cover our solutions (for example AquaGuard, EnableCode, AirGuard, Includio, RooMie and HearWork) or any pilot, demo or partner project. Each of those has, or will have, its own privacy notice that explains how it handles data, and that notice applies to the solution in addition to this one.',
+        'Odylytics is a team of student founders in Ho Chi Minh City, Vietnam, that builds digital products and works with universities, public bodies and companies. For the personal data described in this policy we are the controller: we decide why and how the data is used. The Legal Notice says who operates the Site.',
+        'This policy covers the public website, the contact form and the member dashboard. It does not cover our products (for example AquaGuard, EnableCode, Includio, Innate and Movago) or any pilot, demo or partner project. Each of those has its own notice, shown before it collects personal data, and that notice applies in addition to this one.',
         `You can reach us about anything in this policy at ${EMAIL}.`,
       ],
     },
@@ -40,39 +43,47 @@ export const PRIVACY: LegalDoc = {
         '“Personal data” means any information that identifies you or can reasonably be used to identify you, alone or combined with other information.',
         '“Processing” means anything we do with personal data: collecting, storing, using, sharing, deleting and so on.',
         '“Service provider” means a company that processes personal data on our behalf and under our instructions to help us run the Site.',
+        '“Sensitive personal data” means the kinds of data the law protects more strictly, such as health, biometric data, precise location, political or religious views, bank details and data that tracks what a person does online.',
         '“Member” means a person who has been invited to hold an account on the member dashboard.',
       ],
     },
     {
       heading: 'The data we collect',
-      body: ['We collect data in the following ways.'],
+      body: [
+        'We collect data in the following ways.',
+      ],
       items: [
         'Data you send us. The contact form does not send anything to a server. When you press send, your own email app opens with a message addressed to us, and we receive only what you decide to send: usually your name, email address, organisation and message, plus anything you add or attach. If you email us directly, the same applies.',
-        'Member account data. If you are an invited member, we process your email address, a securely hashed password (we cannot read your password), your sign-in sessions and the content you create or edit in the dashboard, such as news posts, testimonials, photos, links and the names or quotes they contain.',
-        'Technical data collected automatically. Our hosting provider records standard request information such as IP address, browser and device type, operating system, language, the pages requested, the referring page and timestamps. We use it to deliver the Site, keep it secure and diagnose faults.',
-        'Anonymous usage data. We use Vercel Web Analytics to understand which pages are visited and from which countries, browsers and devices. It records the page address, the referring page, the approximate country or region, the browser, operating system and device type, and counts unique visitors with a short-lived value derived from technical data that cannot be turned back into your identity. It does not use cookies and we do not use it to follow you across other websites.',
-        'Preferences stored on your device. We save your chosen language in your browser. It stays on your device and is not sent to us.',
-        'Information from you at events or through partners. If we meet you at an event, competition or through a partner organisation and you give us your contact details, we use them only to follow up on that conversation.',
+        'Member account data. If you are an invited member, we process your email address, your role, a securely hashed password (we cannot read your password), your sign-in sessions and the content you create or edit in the dashboard, such as news posts, testimonials, photos, links and the names or quotes they contain.',
+        'Technical data recorded by our host. Our hosting provider records standard request information such as IP address, browser and device type, operating system, language, the pages requested, the referring page and the time. It is needed to deliver the Site, keep it secure and find faults.',
+        'Visit counts, only if you agree. If you accept analytics, Vercel Web Analytics records the page address, the referring page, the approximate country or region, the browser, operating system and device type, and counts unique visitors with a short-lived value that is not used to identify you. It does not use cookies and does not follow you across other websites. Nothing is counted before you agree.',
+        'Choices kept on your device. Your theme, language, motion and cookie choices are saved in your browser. They stay there and are not sent to us.',
+        'Information from you at events or through partners. If we meet you at an event, a competition or through a partner organisation and you give us your contact details, we use them only to follow up on that conversation.',
       ],
       after: [
-        'We do not ask for payment details, government identification numbers, health data, biometric data, precise location or other sensitive categories of data through this Site, and we ask that you do not send them to us. If you send sensitive data by mistake, tell us and we will delete it.',
+        'We do not ask for payment details, identity numbers, health data, biometric data, precise location or other sensitive personal data through this Site, and we ask that you do not send them to us. If you send sensitive data by mistake, tell us and we will delete it.',
+        'Vietnamese rules also list data that tracks a person’s online behaviour as sensitive. The visit counts are not meant to identify anyone, but we treat them with the same care: they are off until you turn them on.',
         'Providing data is voluntary. If you do not want to provide it, you can still read the whole public Site; we simply will not be able to reply to you or open a member account.',
       ],
     },
     {
       heading: 'Why we use your data and our legal bases',
-      body: ['We use personal data only for specific purposes and only where we have a legal basis for doing so.'],
+      body: [
+        'We use personal data only for the purposes below. Vietnamese law works with consent and with a short list of cases that do not need it (Articles 9 and 19 of the Law on Personal Data Protection). Where the EU or UK GDPR applies to you, the matching basis is in brackets.',
+      ],
       items: [
-        'To read and reply to partnership, pilot, press, recruitment and general enquiries. Basis: your consent when you contact us, and our legitimate interest in running and growing the organisation.',
-        'To create and run member accounts, authenticate members and let them manage Site content. Basis: performance of our arrangement with the member and our legitimate interest in keeping the Site accurate and secure.',
-        'To host and deliver the Site, keep it secure, detect and prevent abuse, and find and fix errors. Basis: our legitimate interest in a safe, working website.',
-        'To measure how the Site is used in aggregate and improve its content and speed. Basis: our legitimate interest in understanding and improving the Site, balanced against your interests; the analytics we use is designed to be privacy-preserving.',
-        'To remember your language. Basis: it is a setting you choose and is stored only on your device.',
-        'To keep records, enforce our terms, establish or defend legal claims and meet legal obligations that apply to us. Basis: legal obligation and our legitimate interest in protecting our rights.',
+        'To read and answer what you send us. Basis: your consent, given by writing to us for that purpose (GDPR: steps taken at your request, or our legitimate interest in answering).',
+        'To create and run member accounts and let members manage Site content. Basis: our agreement with the member (GDPR: contract).',
+        'To deliver the Site and protect it and its visitors against abuse, attacks and faults. Basis: what is necessary to protect legitimate rights and interests against such harm (GDPR: legitimate interest).',
+        'To count visits and improve the content and speed of the Site. Basis: your consent, which is optional and off by default.',
+        'To remember your display choices. Basis: you make the choice, and it stays on your device.',
+        'To show people on the Site, such as team members, advisers and people we quote. Basis: their consent or our agreement with them.',
+        'To keep records the law asks for, and to establish or defend legal claims. Basis: legal duty and the protection of legitimate rights.',
       ],
       after: [
-        'We do not use personal data collected through the Site for advertising, we do not build advertising profiles, and we do not sell, rent or trade personal data.',
-        'If we want to use your data for a new purpose that is not compatible with the ones above, we will tell you first and, where the law requires, ask for your consent.',
+        'We do not use personal data collected through the Site for advertising, and we do not sell, rent or trade it.',
+        'If you apply to join us, we ask only for what we need to consider your application. If you do not join, we delete it, unless you agree that we keep it.',
+        'If we want to use your data for a new purpose, we tell you first and ask for your consent where the law requires it.',
       ],
     },
     {
@@ -85,7 +96,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: 'Cookies, local storage and analytics',
       body: [
-        'The Site does not use advertising or tracking cookies. It stores a small number of settings in your browser’s local storage and, for members, a sign-in session. Our analytics tool is designed not to use cookies.',
+        'The Site does not use advertising or tracking cookies. It keeps a few settings in your browser’s storage and, for members, a sign-in session. Analytics stays off until you accept it in the banner or in Cookie settings, and you can turn it off again there.',
         'Exactly what is stored, why, for how long and how to control it is set out in our Cookie Policy, which forms part of this policy.',
       ],
     },
@@ -93,12 +104,12 @@ export const PRIVACY: LegalDoc = {
       heading: 'Who we share data with',
       body: ['We share personal data only where needed and only with the following categories of recipients:'],
       items: [
-        'Vercel Inc., which hosts and delivers the Site, keeps request logs and provides Vercel Web Analytics.',
-        'Supabase, which provides member sign-in and stores member-managed content in a database.',
-        'Your own email provider and ours, which carry the messages you send us.',
+        'Vercel Inc., which hosts and delivers the Site, keeps request logs and, if you agree, provides Vercel Web Analytics.',
+        'Supabase, which provides member sign-in and the database for content that members manage. It receives data only once member sign-in is in use.',
+        'Google, whose Gmail service holds our mailbox, and your own email provider. Both carry the messages you send us.',
         'Professional advisers such as lawyers, accountants and insurers, under duties of confidentiality.',
         'Public authorities, courts and law-enforcement bodies where we are legally required to disclose data or need to do so to protect our rights, our members, our users or the public.',
-        'A successor organisation, if Odylytics or the project is reorganised, merged, transferred or wound up, in which case the same protections in this policy will continue to apply to your data or you will be told of any change.',
+        'A successor organisation, if Odylytics is reorganised, merged, transferred or wound up. The protections in this policy continue to apply, and you are told before anything changes.',
         'Anyone else you ask us to share your data with, or where you have given your consent.',
       ],
       after: [
@@ -108,18 +119,20 @@ export const PRIVACY: LegalDoc = {
     {
       heading: 'International transfers',
       body: [
-        'Our providers operate data centres and support teams in several countries, so your data may be processed outside Vietnam and outside your own country, including in the United States and the European Union.',
-        'Where we transfer personal data internationally we rely on the safeguards the law requires, such as contractual protections between us and the provider, the provider’s own transfer mechanisms, and, where Vietnamese law requires, the assessments and filings needed for transfers of personal data outside Vietnam. You can ask us for details of the safeguards we use.',
+        'Our providers run their services mainly outside Vietnam, including in the United States and the European Union. When you open the Site or write to us, your data is therefore processed outside Vietnam and possibly outside your own country.',
+        'We limit what is transferred to the data described in this policy, use providers that publish data protection terms, and do not ask for sensitive data through the Site. Vietnamese law requires an impact assessment file for certain transfers (Article 20 of the Law on Personal Data Protection), and we prepare and file it where that duty applies to us. You can ask us which provider holds your data and where.',
       ],
     },
     {
       heading: 'How long we keep data',
       items: [
         'Enquiry emails: kept for as long as needed to answer you and keep a record of the conversation, normally up to 24 months after the last message, unless a longer period is needed for a continuing partnership, a contract or a legal reason.',
+        'Applications to join us: deleted when you are not selected, unless you agree that we keep them.',
         'Member accounts and member-created content: kept while the account is active. When an account is closed we delete or anonymise its personal data within 90 days, except content already published as part of the public Site, which we may keep with your name removed on request, and records we must keep by law.',
-        'Hosting request logs: kept by our hosting provider for a short period, typically no more than 30 days, unless needed to investigate abuse or a security incident.',
-        'Analytics data: kept in aggregate form for as long as it remains useful for understanding trends, and contains no information that identifies you directly.',
-        'Browser preferences: remain on your device until you clear them.',
+        'Hosting request logs: kept by Vercel for the limited period set by its service. We do not copy them, except the part needed to investigate abuse or a security incident.',
+        'Visit counts, if you agreed to them: kept in aggregate form for as long as they are useful for understanding trends. They contain nothing that identifies you directly.',
+        'Choices saved in your browser: stay on your device until you clear them.',
+        'Records of a personal data breach: at least 5 years where the law asks for it.',
         'Backups: deleted data may remain in encrypted backups for a limited time until they are overwritten in the normal cycle.',
       ],
       after: ['When we no longer need personal data we delete it or irreversibly anonymise it.'],
@@ -132,37 +145,42 @@ export const PRIVACY: LegalDoc = {
       items: [
         'Encrypted connections (HTTPS) on the whole Site.',
         'Passwords stored only in hashed form by our sign-in provider.',
-        'Database access rules that allow only authenticated members to change content.',
+        'Database access rules that let only invited members with the right role change content, and only administrators delete it.',
         'Limiting which team members can read enquiry emails and member data, on a need-to-know basis.',
         'Keeping software dependencies up to date and reviewing access when team members change.',
       ],
       after: [
-        'No system is completely secure and we cannot guarantee absolute security. If a personal data breach occurs that is likely to harm you, we will investigate promptly, take steps to contain it and notify you and the competent authorities as the law requires. You help protect your data by using a strong, unique password and keeping it confidential.',
+        'No system is completely secure and we cannot guarantee absolute security. If a personal data breach could harm someone’s life, health, honour, dignity or property, we report it to the competent authority within 72 hours of finding it, as Vietnamese law requires. If it is likely to put you at high risk, we also tell you without undue delay what happened, what data is involved and what you can do.',
+        'You help protect your data by using a strong, unique password and keeping it confidential.',
       ],
     },
     {
       heading: 'Your rights',
-      body: ['Depending on where you live and the law that applies, you can ask us to:'],
+      body: [
+        'You can ask us to:',
+      ],
       items: [
-        'confirm whether we hold personal data about you and give you a copy, with information about how we use it;',
+        'tell you whether we hold personal data about you, what we do with it, and give you a copy;',
         'correct data that is inaccurate or incomplete;',
-        'delete your data, or restrict or object to how we use it;',
-        'stop using your data where we rely on legitimate interest, and withdraw consent you gave us at any time, without affecting what we did before you withdrew it;',
-        'provide the data you gave us in a structured, commonly used format and, where possible, send it to another organisation;',
-        'not be subject to a decision based solely on automated processing that significantly affects you;',
-        'lodge a complaint with the data protection authority in your country.',
+        'delete your data;',
+        'restrict how we use it, or stop a use you object to;',
+        'withdraw consent you gave us, without affecting what we did before;',
+        'give you the data you gave us in a commonly used format and, where possible, send it to another organisation;',
+        'have a person look at any decision made about you only by automated means (we do not make such decisions through this Site).',
       ],
       after: [
-        `To use any of these rights email ${EMAIL} and tell us what you want. We may need to confirm your identity first, and we aim to reply within 30 days (or sooner where the law sets a shorter time). We do not charge a fee unless a request is clearly unfounded or excessive, in which case the law may allow us to charge a reasonable fee or refuse.`,
-        'Where Vietnamese law applies, including the Law on Personal Data Protection and Decree 13/2023/ND-CP on personal data protection (as amended, replaced or supplemented), you also have the rights those laws give data subjects, including the right to be informed, to consent or refuse, to access, to withdraw consent, to delete, to restrict processing, to object, to request data and to complain, and we will respond within the time those laws set.',
-        'If you are in the European Economic Area or the United Kingdom, you can complain to your local supervisory authority. We would appreciate the chance to resolve your concern first.',
-        'We may refuse or limit a request where the law allows, for example where it would reveal another person’s data, where we must keep the data by law, or where we need it to establish or defend legal claims. We will explain our reasons.',
+        `To use any of these rights, email ${EMAIL} and tell us what you want. We may need to confirm your identity first. We do not charge a fee unless a request is clearly unfounded or excessive and the law allows it.`,
+        'We reply within 2 working days to confirm your request and explain the next steps. We then act within 10 days on requests to see, correct or receive data, within 15 days on requests to withdraw consent, restrict or object, and within 20 days on requests to delete. If a provider has to act too, those times are 15, 20 and 30 days. If a request is complex we may extend the time once, by no more than 10, 15 or 20 days in the same order, and we tell you why. These are the times set by Vietnamese law, and we use them for everyone.',
+        'In Vietnam, Law No. 91/2025/QH15 on Personal Data Protection and Decree No. 356/2025/ND-CP apply from 1 January 2026. Besides the rights above, they let you complain, report a breach, take legal action and claim compensation, and ask for measures that protect your data. The competent authority is the specialised personal data protection body of the Ministry of Public Security.',
+        'If you are in the European Economic Area or the United Kingdom, you can complain to your local supervisory authority. Elsewhere, you can contact the data protection authority of your country. We would appreciate the chance to resolve your concern first, but you do not have to come to us before you go to them.',
+        'We may refuse or limit a request where the law allows, for example where it would reveal another person’s data, where we must keep the data by law, or where we need it to establish or defend legal claims. We explain our reasons.',
       ],
     },
     {
       heading: 'Consent and withdrawing it',
       body: [
-        'Where we rely on your consent, you give it by a clear action, such as sending us an email or accepting a prompt. You can withdraw consent at any time by emailing us or, for browser settings, by clearing them. Withdrawing consent does not make earlier processing unlawful.',
+        'Where we rely on your consent, you give it by a clear action, such as writing to us or accepting analytics. We ask for each purpose separately. Optional choices are off by default, and we never treat silence or continued browsing as consent. Refusing does not limit what you can read.',
+        'You can withdraw consent at any time: for analytics, through Cookie settings at the foot of every page; for anything else, by email. Withdrawing consent does not make earlier processing unlawful.',
       ],
     },
     {
@@ -175,7 +193,8 @@ export const PRIVACY: LegalDoc = {
     {
       heading: 'Children',
       body: [
-        'This Site is aimed at partners, institutions, students and the general public. It is not directed at children under 16, and we do not knowingly collect their personal data. If you believe a child has sent us personal data, contact us and we will delete it. Where a parent or guardian’s consent is required by law, we will not process the data without it.',
+        'This Site is written for partners, institutions, students and the general public. It is not directed at children under 16, and we do not knowingly collect their personal data. If you believe a child has sent us personal data, contact us and we will delete it.',
+        'Under Vietnamese law a parent or other legal representative acts for a child. We do not publish information about a child’s private life without the consent of the legal representative and, from the age of 7, of the child as well.',
       ],
     },
     {
@@ -187,7 +206,8 @@ export const PRIVACY: LegalDoc = {
     {
       heading: 'Changes to this policy',
       body: [
-        'We may update this policy when our practices, our providers or the law change. The date at the top shows when it was last revised. If a change is significant we will highlight it on the Site before it takes effect, and where the law requires your consent to a change we will ask for it.',
+        'We may update this policy when our practices, our providers or the law change. The date and version are shown on this page. If a change is significant we highlight it on the Site, and where the law requires your consent to a change we ask for it.',
+        'Version 2.0 replaces version 1.0 of 14 October 2026. It refers to the data protection law in force since 1 January 2026, sets shorter reply times, states that visits are counted only with consent, and names every provider and everything kept on your device.',
       ],
     },
     {
@@ -203,6 +223,7 @@ export const PRIVACY: LegalDoc = {
 export const TERMS: LegalDoc = {
   title: 'Terms of Use',
   updated: UPDATED,
+  version: VERSION,
   intro: `These terms govern your access to and use of the Odylytics website and member dashboard (together, “the Site”). They are a legal agreement between you and Odylytics (“Odylytics”, “we”, “us”, “our”). By using the Site you confirm that you have read, understood and agree to them, together with our Privacy Policy and Cookie Policy. If you do not agree, please do not use the Site.`,
   sections: [
     {
@@ -210,12 +231,13 @@ export const TERMS: LegalDoc = {
       body: [
         'You accept these terms by browsing the Site, by sending us a message through it, by creating or using a member account, or by using any part of it in any other way. If you use the Site on behalf of an organisation, you confirm that you are authorised to bind that organisation, and “you” then includes the organisation.',
         'These terms apply to the Site only. Our solutions, pilots, demos and partner projects may be offered under separate agreements, which apply to those offerings in addition to these terms.',
+        'Accepting these terms is not consent to the use of your personal data. Where we need that consent we ask for it separately, and refusing it does not stop you from reading the public Site.',
       ],
     },
     {
       heading: 'About the Site and who we are',
       body: [
-        'Odylytics is a team of student founders in Ho Chi Minh City, Vietnam. The Site presents Odylytics, our digital solutions, our team, our partners, our prizes, our impact figures and our news.',
+        'Odylytics is a team of student founders in Ho Chi Minh City, Vietnam. The Site presents our products, research, team, partners, prizes and news. The Legal Notice says who operates it.',
         `Contact: ${EMAIL}.`,
       ],
     },
@@ -280,6 +302,7 @@ export const TERMS: LegalDoc = {
       heading: 'Content that members publish',
       items: [
         'Members may create and edit content such as news posts, testimonials, photos and links. You must have the right to publish everything you add, and you must have obtained the consent of anyone you quote or show, including consent to publish their name and image.',
+        'If an image, a voice or a video was made or changed with AI and could be mistaken for a real person or event, label it clearly when you publish it.',
         'Content must be accurate, lawful and not misleading. Testimonials must be real, attributed with permission and must not be altered in a way that changes their meaning. Press and prize claims must be true and credited to the right organisation.',
         'You keep whatever rights you already have in your content. By publishing it on the Site you grant Odylytics a non-exclusive, worldwide, royalty-free, sublicensable licence to host, store, display, reproduce, adapt for formatting and promote it as part of the Site, our social channels and our materials, for as long as it remains on the Site and for a reasonable period afterwards to complete removal from backups and caches.',
         'We may review, edit, unpublish or delete any content at any time, without notice, and we are not obliged to monitor content.',
@@ -289,7 +312,7 @@ export const TERMS: LegalDoc = {
     {
       heading: 'Intellectual property',
       body: [
-        'The Site’s design, text, graphics, photographs we took or commissioned, software, layout, the Odylytics name and logo, and the names and logos of our solutions (AquaGuard, EnableCode, AirGuard, Includio, RooMie and HearWork) belong to Odylytics, its team or its licensors and are protected by intellectual property laws in Vietnam and around the world. All rights not expressly granted are reserved.',
+        'The Site’s design, text, graphics, photographs we took or commissioned, software, layout, the Odylytics name and logo, and the names and logos of our solutions (AquaGuard, EnableCode, Includio, Innate, Movago, AirGuard, RooMie and HearWork) belong to Odylytics, its team or its licensors and are protected by intellectual property laws in Vietnam and around the world. All rights not expressly granted are reserved.',
         'Names, logos and marks of partners, universities, competition organisers and news publishers belong to their respective owners. They appear on the Site only to identify those organisations and the facts stated, and do not imply any endorsement, sponsorship or partnership beyond what is expressly said.',
         'Open-source software used to build the Site remains under its own licences.',
         'You may view the Site, and share links to it. You may quote short extracts with clear attribution and a link back. Any other use of our materials, including any commercial use of our names, logos, branding or photographs, needs our prior written permission.',
@@ -325,6 +348,13 @@ export const TERMS: LegalDoc = {
       ],
     },
     {
+      heading: 'Finance and security solutions',
+      body: [
+        'Innate and Movago are prototypes. Innate estimates how likely it is that the person typing a PIN is the owner of the wallet, and Movago points out differences between an invoice and its supporting documents. Neither moves, approves or blocks a payment. The wallet or the finance team that uses them makes that decision and is responsible for it.',
+        'Neither is a payment, banking, credit, audit, tax or insurance service, and neither guarantees that fraud or an error will be found. Figures published about them come from the tests described next to the figure and are not a promise for another setting.',
+      ],
+    },
+    {
       heading: 'AI-related content and accessibility solutions',
       body: [
         'Some of our solutions use artificial intelligence, for example to generate questions, simulate conversations or follow head movement. AI outputs can be wrong, incomplete or biased. They are practice and support tools, not guarantees of any result such as a job offer, an exam result or a safety outcome, and they are not a substitute for qualified human advice.',
@@ -353,36 +383,39 @@ export const TERMS: LegalDoc = {
       heading: 'Reporting content and takedown requests',
       body: [
         `If you believe content on the Site infringes your rights, is inaccurate or should not be published, email ${EMAIL} with the subject “Content notice” and include: your name and contact details; the exact page and the content concerned; why you believe it should be changed or removed (and, for an intellectual-property claim, proof that you own or are authorised to act for the owner of the right); and a statement that the information you give is accurate.`,
-        'We will review the notice promptly, normally within 14 days, and may remove or change the content, ask for more information or tell you why we are not acting. We may keep a record of notices and our responses.',
+        'When a competent Vietnamese authority asks us to block or remove unlawful content, we act within 24 hours of the request.',
+        'We will review any other notice promptly, normally within 14 days, and may remove or change the content, ask for more information or tell you why we are not acting. We may keep a record of notices and our responses.',
       ],
     },
     {
       heading: 'Disclaimer of warranties',
       body: [
-        'To the fullest extent the law allows, the Site and everything on it is provided “as is” and “as available”, without warranties of any kind, whether express, implied or statutory, including any warranty of accuracy, completeness, reliability, availability, merchantability, fitness for a particular purpose, non-infringement or quiet enjoyment.',
-        'We do not warrant that the Site will be uninterrupted, timely, secure or error-free, that defects will be corrected, that it is free of viruses or other harmful components, or that your use of it will meet your needs. Any content you rely on is at your own risk.',
-        'Some places do not allow certain disclaimers. In those places these disclaimers apply only as far as the law permits.',
+        'The public Site is free and is provided “as is” and “as available”. To the extent the law allows, we give no warranty, express or implied, that it is accurate, complete, always available, free of errors or harmful components, or suited to a particular purpose.',
+        'Information on the Site is general. Check it before you rely on it for a decision that matters.',
+        'This section does not remove any responsibility or guarantee that the law does not let us remove.',
       ],
     },
     {
       heading: 'Limitation of liability',
       body: [
-        'To the fullest extent the law allows, Odylytics, its founders, team members, advisers, volunteers and licensors are not liable to you for any indirect, incidental, special, consequential, exemplary or punitive loss, or for any loss of profit, revenue, business, opportunity, data or goodwill, arising out of or in connection with the Site or these terms, however caused and on any legal theory, even if we were told it might happen.',
-        'To the fullest extent the law allows, our total liability to you for all claims arising out of or relating to the Site or these terms will not exceed the greater of the amount you paid us to use the Site in the 12 months before the claim (which for most visitors is nothing) and one million Vietnamese dong (VND 1,000,000).',
-        'Nothing in these terms limits or excludes liability that cannot be limited or excluded by law, including liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for any right you have as a consumer under mandatory law.',
+        'We are responsible for loss we cause where the law makes us responsible. Nothing in these terms excludes or limits that responsibility, in particular for death or personal injury, for intentional or grossly negligent acts, for fraud, for breaches of personal data law, or for any right you have as a consumer.',
+        'Within those limits, we are not responsible for loss that we did not cause: for example loss that comes from using the Site against these terms, from treating general information as professional advice, from other people’s websites or services, from your own equipment, or from events outside our control.',
+        'If you use the Site for an organisation or in the course of business, then to the extent the law allows we are also not liable for indirect or consequential loss or for loss of profit, revenue, business, data or goodwill, and our total liability for all claims about the Site is limited to one million Vietnamese dong (VND 1,000,000). A signed agreement for a pilot or project sets its own limits.',
       ],
     },
     {
-      heading: 'Indemnity',
+      heading: 'Compensation if you break these terms',
       body: [
-        'To the extent the law allows, you agree to defend, compensate and hold harmless Odylytics, its founders, team members and licensors from any claim, loss, liability, damage and reasonable cost (including reasonable legal fees) arising out of your breach of these terms, your misuse of the Site or your account, or content you publish or send in breach of these terms or someone else’s rights.',
+        'If you break these terms or the law and this causes us a loss, or leads someone else to make a claim against us, you compensate that loss as the law provides.',
+        'If you act for an organisation, the organisation also agrees to defend and compensate Odylytics, its founders, team members and licensors for claims by others, including reasonable legal fees, that result from its breach of these terms, its misuse of the Site or an account, or content it publishes in breach of someone else’s rights.',
       ],
     },
     {
       heading: 'Suspension and termination',
       body: [
-        'We may change, suspend, restrict or discontinue all or part of the Site, or your access to it, at any time and without liability, including if we believe you have breached these terms. You may stop using the Site at any time.',
-        'Sections that by their nature should continue after termination will continue, including those on intellectual property, feedback, disclaimers, limitation of liability, indemnity, governing law and disputes.',
+        'The public Site is free, so we may change, suspend or end all or part of it. We may restrict access at once if we reasonably believe that these terms or the law have been broken or that people or systems are at risk. Where a member is affected, we give notice and a reason when we can.',
+        'You may stop using the Site at any time, and a member may ask us to close their account at any time, at no cost.',
+        'Sections that by their nature should continue after termination will continue, including those on intellectual property, feedback, disclaimers, limitation of liability, compensation, governing law and disputes.',
       ],
     },
     {
@@ -402,7 +435,7 @@ export const TERMS: LegalDoc = {
       body: [
         'These terms, and any dispute or claim connected with them or the Site (including non-contractual disputes), are governed by the laws of the Socialist Republic of Vietnam, without regard to conflict-of-law rules.',
         `If a dispute arises, please first email us at ${EMAIL} with the details. We will try in good faith to resolve it by discussion within 30 days of your notice. If that fails, either side may bring the dispute to the competent courts of Ho Chi Minh City, Vietnam, which will have jurisdiction, without affecting any mandatory consumer rights you have in the place where you live.`,
-        'To the extent the law allows, any claim you bring must be brought within one year after the cause of action arose, otherwise it is permanently barred.',
+        'Claims can be brought within the time limits set by law. We do not shorten them.',
       ],
     },
     {
@@ -411,17 +444,18 @@ export const TERMS: LegalDoc = {
         'Entire agreement. These terms, with the Privacy Policy and the Cookie Policy, are the whole agreement between you and Odylytics about the Site and replace any earlier understanding about it.',
         'Severability. If any part of these terms is found unenforceable, the rest stays in effect and the unenforceable part will be replaced by an enforceable one that comes closest to its intent.',
         'No waiver. Our failure or delay to enforce a term is not a waiver of it or of any other term.',
-        'Assignment. You may not transfer your rights or obligations under these terms without our written consent. We may transfer ours to a successor of the project or to any person who takes over our business or assets.',
-        'No third-party rights. Only you and Odylytics (and the persons we expressly protect in the limitation of liability and indemnity sections) can enforce these terms.',
+        'Assignment. You may not transfer your rights or obligations under these terms without our written consent. We may transfer ours to an organisation that takes over the Site. We tell members before that happens, and it does not reduce your rights.',
+        'No third-party rights. Only you and Odylytics (and the persons we expressly protect in the limitation of liability and compensation sections) can enforce these terms.',
         'Relationship. Nothing in these terms makes you our partner, agent, employee or representative.',
-        'Language. We may provide a Vietnamese translation of parts of the Site for convenience. If the translation and the English text differ, the English text prevails, except where the law requires otherwise.',
+        'Language. We may provide a Vietnamese translation of parts of the Site for convenience. If the translation and the English text differ, the English text prevails, except where the law requires otherwise. If you are a consumer, unclear wording is read in your favour.',
         'Headings. Headings are for convenience only and do not affect interpretation.',
       ],
     },
     {
       heading: 'Changes to these terms',
       body: [
-        'We may update these terms from time to time, for example when the Site, our practices or the law change. The date at the top shows the latest revision. If a change is significant we will highlight it on the Site before it takes effect. Using the Site after a change means you accept the updated terms; if you do not accept them, you must stop using the Site.',
+        'We may update these terms when the Site, our practices or the law change. The date and version are shown on this page, and we highlight a significant change on the Site. A change applies from the day it is published, not to anything that happened before. If you do not agree with it, you can stop using the Site or ask us to close your account, at no cost.',
+        'Version 2.0 replaces version 1.0 of 14 October 2026. It adds a section on our finance and security products, limits the liability cap to organisations, and removes the one-year limit on claims.',
       ],
     },
     {
@@ -434,6 +468,7 @@ export const TERMS: LegalDoc = {
 export const COOKIES: LegalDoc = {
   title: 'Cookie Policy',
   updated: UPDATED,
+  version: VERSION,
   intro: 'This policy explains what information the Odylytics website stores in your browser, what we measure about visits, what third-party requests the Site makes, why, and how you can control them. It forms part of our Privacy Policy.',
   sections: [
     {
@@ -447,35 +482,42 @@ export const COOKIES: LegalDoc = {
       heading: 'The short version',
       items: [
         'We do not use advertising, marketing or cross-site tracking cookies.',
-        'We store your language on your device, and a sign-in session if you are a member.',
-        'We measure visits with Vercel Web Analytics, which is designed to work without cookies and without following you across websites.',
+        'We keep your theme, language, motion and cookie choices on your device, and a sign-in session if you are a member.',
+        'We count visits with Vercel Web Analytics only if you agree. It is off until you turn it on, and refusing is as easy as accepting.',
+        'You can change your choice at any time through Cookie settings at the foot of every page.',
       ],
     },
     {
       heading: 'What this Site stores on your device',
-      body: ['The Site stores the following items in your browser:'],
+      body: [
+        'The Site stores the following items in your browser. None of them is a cookie, and none is sent to us with your page requests.',
+      ],
       items: [
-        'odylytics-lang (local storage): your chosen language. Kept until you clear it. A preference only; it is never sent to us.',
-        'Member session (local storage): only if you sign in as a member. Our sign-in provider, Supabase, stores a session token so you stay signed in, and it is removed when you sign out or the session expires.',
+        'odylytics-theme (local storage): the dark or light theme, once you choose one. Kept until you clear it.',
+        'odylytics-lang (local storage): your chosen language. Kept until you clear it.',
+        'odylytics-motion (local storage): whether you asked for reduced motion. Kept until you clear it.',
+        'odylytics-consent (local storage): whether you accepted analytics, and when, so that we do not ask on every visit. Kept until you clear it or change your choice.',
+        'odylytics-reload (session storage): the time of the last automatic reload after a site update, so that a page cannot reload in a loop. Gone when you close the tab.',
+        'odylytics-member (local storage): only for members who sign in. It holds the session issued by our sign-in provider, Supabase, and is removed when you sign out.',
       ],
       after: [
-        'These items only remember choices you make or keep you signed in. They are strictly necessary for features you ask for, so they do not need a consent banner under most laws. You can remove them at any time (see below).',
+        'These items remember choices you make, keep the page working or keep you signed in. They are needed for features you ask for, so they do not depend on your consent. You can remove them at any time (see below).',
       ],
     },
     {
       heading: 'How we measure visits',
       body: [
-        'We use Vercel Web Analytics to understand, in aggregate, which pages are visited, where visitors come from and which browsers and devices are used, so we can improve the Site. It records the page address, the referring page, the approximate country or region, the browser, the operating system and the device type.',
-        'It is designed to count unique visitors without cookies and without storing a persistent identifier on your device or building a profile of you across other websites. We do not use it for advertising and we do not combine it with data that identifies you.',
-        'Because it works without cookies or any identifier stored on your device, it does not need a cookie banner under most laws. The legal basis and your rights are explained in the Privacy Policy, including your right to object.',
+        'If you agree, we use Vercel Web Analytics to learn which pages are read, where visitors come from and which browsers and devices are used. It records the page address, the referring page, the approximate country or region, the browser, the operating system and the device type.',
+        'It counts unique visitors without cookies, without keeping an identifier on your device and without following you across other websites. We do not use it for advertising and we do not combine it with data that identifies you.',
+        'The analytics script is not loaded until you accept it. If you change your mind, it stops sending visits at once and is not loaded on your next visit.',
       ],
     },
     {
       heading: 'Third-party requests the Site makes',
       items: [
-        'Fonts: the typefaces (Geist and Geist Mono) are hosted on our own servers, so your browser does not contact a font provider.',
-        'Vercel: our hosting provider serves the pages, records standard request logs and provides Web Analytics.',
-        'Supabase: contacted only when a member signs in or when the Site loads member-managed content such as news posts and testimonials.',
+        'Fonts: the typefaces are served from our own domain, so your browser does not contact a font provider.',
+        'Vercel: our hosting provider serves the pages and records standard request logs. Analytics requests are made only if you agreed to them.',
+        'Supabase: contacted when a member signs in and, once members manage content, when a page loads news posts or testimonials. A visitor’s request carries no account data.',
         'LinkedIn, news websites and partner sites: opened only when you click a link. They are governed by their own cookie and privacy policies, and may set their own cookies once you visit them.',
       ],
       after: ['We do not embed social-media widgets, advertising networks, tag managers or video players that would set tracking cookies from this Site.'],
@@ -483,13 +525,15 @@ export const COOKIES: LegalDoc = {
     {
       heading: 'Our approach to consent',
       body: [
-        'Because the Site uses only strictly necessary storage and cookie-free analytics, it does not show a cookie banner. If we ever add any non-essential cookie or tracking technology, we will update this policy first and, where the law requires, ask for your consent before it is used, and make it as easy to refuse as to accept.',
+        'On your first visit a banner asks whether we may count your visit. “Accept all” and “Reject non-essential” sit side by side, nothing optional is ticked in advance, and nothing optional runs until you answer. If you ignore the banner, we treat that as no.',
+        'If we ever add another optional technology, we update this policy first and ask for your consent to it separately.',
       ],
     },
     {
       heading: 'How to control or remove stored data',
       items: [
-        'Clear the Site’s stored data in your browser settings, under site data or cookies and site data. This resets your language and signs you out.',
+        'Open Cookie settings at the foot of any page to turn analytics on or off.',
+        'Clear the Site’s stored data in your browser settings, under site data or cookies and site data. This resets your choices, signs you out and shows the banner again.',
         'Block or restrict third-party requests and trackers with your browser’s privacy settings or an extension. The Site continues to work.',
         'Use a private or incognito window; most browsers delete stored data when it is closed.',
         'If you are a member, sign out when you use a shared device.',
@@ -498,7 +542,10 @@ export const COOKIES: LegalDoc = {
     },
     {
       heading: 'Changes to this policy',
-      body: ['We may update this policy when the Site, our providers or the law change. The date at the top shows when it was last revised. We will highlight significant changes on the Site.'],
+      body: [
+        'We may update this policy when the Site, our providers or the law change. The date and version are shown on this page, and we highlight significant changes on the Site.',
+        'Version 2.0 replaces version 1.0 of 14 October 2026. It lists every item kept on your device and describes the consent banner.',
+      ],
     },
     {
       heading: 'Contact',

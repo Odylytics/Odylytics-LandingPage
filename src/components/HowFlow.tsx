@@ -1,8 +1,11 @@
+import { useBrandAssets } from '../hooks/useBrandAssets'
+
 const INPUTS = ['SOS report', 'Sensor data', 'Webcam']
 const OUTPUTS = ['Rescue map', 'Coding', 'Interview']
 
 /** Phone version of the circuit diagram: inputs, one core, outputs, stacked so the labels stay readable. */
 export function HowFlow() {
+  const { symbol } = useBrandAssets()
   return (
     <div className="flow" role="img" aria-label="Community reports, sensor data and webcam input flow through the Odylytics AI core into a rescue map, coding tools and interview practice.">
       <ul className="flow__row">
@@ -15,10 +18,7 @@ export function HowFlow() {
       </ul>
       <span className="flow__wire" />
       <div className="flow__core">
-        <span className="flow__logo" aria-hidden="true">
-          <img src="/assets/brand/odylytics-symbol-dark.svg" alt="" width="28" height="28" className="flow__symbol" />
-          <img src="/assets/brand/odylytics-symbol.svg" alt="" width="28" height="28" className="flow__symbol flow__symbol--light" />
-        </span>
+        <img src={symbol} alt="" width="28" height="28" />
         AI core
       </div>
       <span className="flow__wire" />

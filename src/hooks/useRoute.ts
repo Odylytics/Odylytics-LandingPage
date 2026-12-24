@@ -14,7 +14,7 @@ export function isUnknownPath() {
   return path !== '/' && path !== '/index.html'
 }
 
-function getRoute(): Route {
+export function currentRoute(): Route {
   if (isUnknownPath()) return '/404'
   const hash = window.location.hash
   if (hash.startsWith('#/')) return hash.slice(1).replace(/\/+$/, '') || '/'
@@ -23,7 +23,7 @@ function getRoute(): Route {
 
 /** Tiny hash router: `#/product/climate-tech`, `#/legal/privacy`, … The home page is `/`; unknown routes render NotFound. */
 export function useRoute(): Route {
-  const route = useSyncExternalStore(subscribe, getRoute, () => '/')
+  const route = useSyncExternalStore(subscribe, currentRoute, () => '/')
 
   useEffect(() => {
     window.scrollTo(0, 0)

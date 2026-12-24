@@ -1,5 +1,6 @@
 import { Contours } from '../components/Contours'
 import { CountUp } from '../components/CountUp'
+import { DemoVideo } from '../components/DemoVideo'
 import { Hero } from '../components/Hero'
 import { HeroArt } from '../components/HeroArt'
 import { HowFlow } from '../components/HowFlow'
@@ -11,21 +12,14 @@ import { Testimonials } from '../components/Testimonials'
 import { IMPACT, IMPACT_NOTE, POSTS, RECOGNITION, TEAM } from '../data/content'
 import { HOME_BAND, HOME_CLOSING, HOME_PILLARS, HOME_WORK, PRODUCT_GROUPS } from '../data/site'
 import { postsStore } from '../lib/stores'
-import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
 import { useT } from '../lib/lang'
 
 export function Home() {
   const t = useT()
-  const reducedMotion = usePrefersReducedMotion()
   const stored = postsStore.useItems()
   const posts = (postsStore.isSeeded() ? POSTS : stored).slice(0, 3)
   const prizes = RECOGNITION.flatMap((group) => group.items.map((item) => ({ ...item, product: group.solutionName })))
   const productGroups = [PRODUCT_GROUPS['climate-tech'], PRODUCT_GROUPS.accessibility, PRODUCT_GROUPS.fintech]
-
-  // React renders `muted` unreliably as an attribute; the property is what browsers obey.
-  const mutedVideo = (el: HTMLVideoElement | null) => {
-    if (el) el.muted = true
-  }
 
   return (
     <>
@@ -40,7 +34,7 @@ export function Home() {
 
       <section className="section">
         <div className="container">
-          <SectionHead label="What we do" title="One AI firm, three ways we create value." />
+          <SectionHead label="What we do" title="Products, research and results." />
           <ol className="pillars">
             {HOME_PILLARS.map((pillar) => (
               <li key={pillar.label} className="pillar" data-reveal>
@@ -90,8 +84,8 @@ export function Home() {
         <div className="container how">
           <div className="how__copy" data-reveal>
             <Label>{t('How it works')}</Label>
-            <h2 className="sechead__title">{t('Many inputs. One shared AI core.')}</h2>
-            <p>{t('Community reports, sensor readings and webcam signals all flow through the same foundation, so every new product launches faster and learns from the others.')}</p>
+            <h2 className="sechead__title">{t('From a signal to something you can use.')}</h2>
+            <p>{t('Our products start from different signals: an SOS report, a sensor reading, a webcam image. Each one comes out as something practical, such as a rescue map, a line of code or a practice interview. People make the final decision.')}</p>
           </div>
           <div className="how__art" data-reveal>
             <HeroArt />
@@ -102,7 +96,7 @@ export function Home() {
 
       <section id="product" className="section section--tight">
         <div className="container">
-          <SectionHead label="Product" title="Solutions built on one shared AI core." action={{ href: '#/product/incoming', text: 'See what is incoming' }} />
+          <SectionHead label="Product" title="What we have built so far." action={{ href: '#/product/incoming', text: 'See what is incoming' }} />
           <div className="productgrid">
             {productGroups.map((group) => (
               <a key={group.id} className="productcard" href={`#/product/${group.id}`} data-reveal>
@@ -111,16 +105,7 @@ export function Home() {
                 {group.demo && (
                   <div className="productcard__media">
                     {group.demo.video ? (
-                      <video
-                        ref={mutedVideo}
-                        src={group.demo.video}
-                        poster={group.demo.poster}
-                        autoPlay={!reducedMotion}
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                      />
+                      <DemoVideo src={group.demo.video} poster={group.demo.poster} />
                     ) : (
                       <img src={group.demo.poster} alt="" loading="lazy" />
                     )}
@@ -141,7 +126,7 @@ export function Home() {
 
       <section className="section">
         <div className="container">
-          <SectionHead label="Recognition" title="Our work, in public." action={{ href: '#/blog', text: 'All news' }} />
+          <SectionHead label="Recognition" title="Prizes so far." action={{ href: '#/blog', text: 'All news' }} />
           <ul className="prizes">
             {prizes.map((prize) => (
               <li key={`${prize.issuer}-${prize.year}`} className="prize" data-reveal>
@@ -165,14 +150,14 @@ export function Home() {
 
       <section className="section section--surface">
         <div className="container">
-          <SectionHead label="Testimonials" title="People on the ground already believe in AquaGuard." />
+          <SectionHead label="Testimonials" title="What people say about AquaGuard." />
           <Testimonials limit={3} />
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <SectionHead label="Team" title="Five co-founders, one mission." action={{ href: '#/team/co-founders', text: 'Meet the team' }} />
+          <SectionHead label="Team" title="Meet the co-founders." action={{ href: '#/team/co-founders', text: 'Meet the team' }} />
           <ul className="crewrow">
             {TEAM.map((member) => (
               <li key={member.slug} data-reveal>
@@ -205,7 +190,7 @@ export function Home() {
           </div>
           <div className="work__body" data-reveal>
             <h2 className="work__title">{t(HOME_WORK.title)}</h2>
-            <p>{HOME_WORK.text}</p>
+            <p>{t(HOME_WORK.text)}</p>
             <a className="btn btn--outline" href="#/team/co-founders">
               {t(HOME_WORK.cta)}
             </a>
@@ -224,7 +209,7 @@ export function Home() {
             </a>
           </div>
           <div className="closing__photo">
-            <img src="/assets/gallery/closing-team.jpg" alt="The Odylytics team with their EPICS, OISP and Bach Khoa Innovation prizes" loading="lazy" />
+            <img src="/assets/gallery/closing-team.webp" alt="The Odylytics team with their EPICS, OISP and Bach Khoa Innovation prizes" loading="lazy" />
           </div>
         </div>
       </section>

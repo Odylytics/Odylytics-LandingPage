@@ -1,3 +1,5 @@
+import { useBrandAssets } from '../hooks/useBrandAssets'
+
 const INPUTS = [
   { y: 96, label: 'SOS REPORT', tag: 'IN' },
   { y: 240, label: 'SENSOR DATA', tag: 'IN' },
@@ -14,6 +16,7 @@ const RIGHT = ['M350 222H372V96H400', 'M350 240H400', 'M350 258H372V384H400']
 
 /** Inputs flow through one shared core into three kinds of output: the Odylytics idea as a circuit diagram. */
 export function HeroArt() {
+  const { symbol } = useBrandAssets()
   return (
     <svg className="heroart" viewBox="0 0 600 480" role="img" aria-label="Diagram: community reports, sensor data and webcam input flow through the Odylytics AI core into a rescue map, coding tools and interview practice.">
       <defs>
@@ -50,8 +53,7 @@ export function HeroArt() {
       ))}
 
       <g transform="translate(250 180)">
-        <image href="/assets/brand/odylytics-symbol-dark.svg" x="14" y="20" width="72" height="72" className="heroart__symbol" />
-        <image href="/assets/brand/odylytics-symbol.svg" x="14" y="20" width="72" height="72" className="heroart__symbol heroart__symbol--light" />
+        <image href={symbol} x="14" y="20" width="72" height="72" />
         <text x="50" y="116" textAnchor="middle" className="heroart__text heroart__text--core">
           AI CORE
         </text>

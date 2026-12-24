@@ -1,28 +1,40 @@
 import { useState } from 'react'
-import { CiteBlock, EntryCard, EntryRow, ExampleList, StageBar } from '../components/ResearchBits'
+import { CiteBlock, EntryCard, EntryRow, StageBar } from '../components/ResearchBits'
 import { Label, PageHead, SectionHead } from '../components/Section'
-import { AREAS, FIELDS, RESEARCH_SORTS, findResearch, ENTRIES, EXAMPLE_ENTRY, EXAMPLE_ONGOING, areaOf, entryBySlug, formatDate, ongoingEntries, publishedEntries } from '../data/research'
-import type { EntryKind } from '../data/research'
+import { AREAS, FIELDS, RESEARCH_SORTS, findResearch, ENTRIES, areaOf, entryBySlug, formatDate, ongoingEntries, publishedEntries } from '../data/research'
+import type { EntryKind, ResearchArea } from '../data/research'
 import { RESEARCH_INTRO, RESEARCH_PRINCIPLES } from '../data/site'
 import { NotFound } from './NotFound'
 
-function EmptyPublications({ compact = false }: { compact?: boolean }) {
+function EmptyPublications() {
   return (
+    <div className="callout">
+      <Label>Publications</Label>
+      <h2>Nothing published here yet.</h2>
+      <p>Finished work will be listed here with its PDF, code and data where our partners allow it. Until then, see what we are working on.</p>
+      <a className="link-arrow" href="#/research/ongoing">
+        Ongoing research <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  )
+}
+
+/** One research area. Links to its entries when there are any. */
+function AreaCard({ area }: { area: ResearchArea }) {
+  const entries = ENTRIES.filter((entry) => entry.area === area.id)
+  const body = (
     <>
-      <ExampleList>
-        <EntryRow entry={EXAMPLE_ENTRY} example />
-        <EntryRow entry={{ ...EXAMPLE_ENTRY, title: 'A second entry looks like this', kind: 'Dataset', area: 'sensing', date: '2025-11' }} example />
-      </ExampleList>
-      {compact ? (
-        <p className="muted">The first papers are on their way. Each one will appear here with its PDF, code and data whenever our partners allow it.</p>
-      ) : (
-        <div className="callout">
-          <Label>Publications</Label>
-          <h2>The first papers are on their way.</h2>
-          <p>We have not published a paper yet. Each one will appear here with its PDF, code and data whenever our partners allow it.</p>
-        </div>
-      )}
+      <h3>{area.label}</h3>
+      <p>{area.text}</p>
+      {entries.length > 0 && <span className="area__prod">{`${entries.length} ${entries.length === 1 ? 'project' : 'projects'}`}</span>}
     </>
+  )
+  if (entries.length === 0) return <div className="area">{body}</div>
+  const page = entries.some((entry) => entry.status === 'Published') ? 'publications' : 'ongoing'
+  return (
+    <a className="area" href={`#/research/${page}?area=${area.id}`} data-reveal>
+      {body}
+    </a>
   )
 }
 
@@ -50,34 +62,27 @@ export function ResearchOverview() {
         <div className="container">
           <SectionHead label="Areas" title="Where we are looking." />
           <ul className="areas">
-            {AREAS.map((area) => {
-              const count = ENTRIES.filter((entry) => entry.area === area.id).length
-              return (
-                <li key={area.id}>
-                  <a className="area" href={`#/research/publications?area=${area.id}`} data-reveal>
-                    <h3>{area.label}</h3>
-                    <p>{area.text}</p>
-                    <span className="area__prod">{count === 0 ? 'No entries yet' : `${count} ${count === 1 ? 'entry' : 'entries'}`}</span>
-                  </a>
-                </li>
-              )
-            })}
+            {AREAS.map((area) => (
+              <li key={area.id}>
+                <AreaCard area={area} />
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
       <section className="section section--tight">
         <div className="container">
-          <SectionHead label="Latest" title="New from our research." action={{ href: '#/research/publications', text: 'All publications' }} />
-          {published.length ? (
-            <div className="elist">
-              {published.slice(0, 6).map((entry) => (
-                <EntryRow key={entry.slug} entry={entry} />
-              ))}
-            </div>
+          {published.length > 0 ? (
+            <SectionHead label="Latest" title="New from our research." action={{ href: '#/research/publications', text: 'All publications' }} />
           ) : (
-            <EmptyPublications compact />
+            <SectionHead label="Ongoing" title="What we are working on now." action={{ href: '#/research/ongoing', text: 'All ongoing research' }} />
           )}
+          <div className="elist">
+            {(published.length > 0 ? published : ongoingEntries()).slice(0, 6).map((entry) => (
+              <EntryRow key={entry.slug} entry={entry} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -174,16 +179,11 @@ export function ResearchOngoing() {
               <button type="button" className="btn btn--outline btn--sm" onClick={reset}>Clear filters</button>
             </div>
           ) : (
-            <>
-              <ExampleList>
-                <EntryRow entry={EXAMPLE_ONGOING} example />
-              </ExampleList>
-              <div className="callout">
-                <Label>Ongoing</Label>
-                <h2>Nothing in progress is public yet.</h2>
-                <p>Open questions will be listed here as soon as we can share them, each with the stage it has reached.</p>
-              </div>
-            </>
+            <div className="callout">
+              <Label>Ongoing</Label>
+              <h2>Nothing in progress is public yet.</h2>
+              <p>Open questions will be listed here once we can share them, each with the stage it has reached.</p>
+            </div>
           )}
         </div>
       </section>
@@ -259,8 +259,6 @@ export function ResearchArticle({ slug }: { slug: string }) {
   const area = areaOf(entry.area)
   const related = ENTRIES.filter((item) => item.area === entry.area && item.slug !== entry.slug).slice(0, 3)
   const sections = entry.sections ?? []
-  const soon = <p className="profile__soon">Updating soon.</p>
-  const named = (heading: string) => sections.find((item) => item.heading === heading)
 
   return (
     <article className="section article">
@@ -326,24 +324,24 @@ export function ResearchArticle({ slug }: { slug: string }) {
                 <p className="profile__about">{entry.question}</p>
               </section>
             )}
-            {['Overview', 'Method', 'Findings'].map((heading) => (
-              <section key={heading} className="profile__sec">
-                <h2 className="profile__h">{heading}</h2>
-                {named(heading) ? <div className="profile__text">{named(heading)?.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>)}</div> : soon}
+            {sections.map((item) => (
+              <section key={item.heading} className="profile__sec">
+                <h2 className="profile__h">{item.heading}</h2>
+                <div className="profile__text">
+                  {item.body.map((paragraph) => (
+                    <p key={paragraph} className="profile__about">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </section>
             ))}
-            {sections
-              .filter((item) => !['Overview', 'Method', 'Findings'].includes(item.heading))
-              .map((item) => (
-                <section key={item.heading} className="profile__sec">
-                  <h2 className="profile__h">{item.heading}</h2>
-                  <div className="profile__text">{item.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>)}</div>
-                </section>
-              ))}
-            <section className="profile__sec">
-              <h2 className="profile__h">Cite</h2>
-              {entry.status === 'Published' ? <CiteBlock entry={entry} /> : <p className="profile__soon">A citation appears here once the work is published.</p>}
-            </section>
+            {entry.status === 'Published' && (
+              <section className="profile__sec">
+                <h2 className="profile__h">Cite</h2>
+                <CiteBlock entry={entry} />
+              </section>
+            )}
           </div>
         </div>
 

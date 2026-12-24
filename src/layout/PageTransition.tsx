@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { currentRoute } from '../hooks/useRoute'
 import { prefersReducedMotion } from '../lib/motion'
+import { preloadPage } from '../pages/chunks'
 
 type Phase = 'idle' | 'cover' | 'glitch' | 'reveal'
 
@@ -23,7 +25,6 @@ function buildFrames(): { text: string; glitch: boolean }[] {
 }
 
 const section = (route: string) => route.split('/')[1] ?? ''
-const currentRoute = () => (window.location.hash.startsWith('#/') ? window.location.hash.slice(1).replace(/\/+$/, '') || '/' : '/')
 
 /**
  * Full-screen cut between major sections (Home, Product, Research, Team, Blog…): the screen goes black,
@@ -48,6 +49,7 @@ export function PageTransition() {
 
       event.preventDefault()
       busy.current = true
+      void preloadPage(route)
       setFrame({ text: WORD, glitch: false })
       setPhase('cover')
 

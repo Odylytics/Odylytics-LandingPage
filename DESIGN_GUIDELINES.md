@@ -1,6 +1,6 @@
 # Odylytics — Design Guidelines (v4)
 
-Direction: an AI-firm site in the spirit of Anthropic, Factory and Cursor. Calm warm-white pages, large sans headlines, serif body text, bracketed full-orange mono labels like [ PARTNERSHIPS ], one dark panel per page for contrast. Black and white first; purple and orange only as accents taken from the Odylytics logo. No italics anywhere, no gradients, no glow. The one shadow exception: media frames (product demo reels, photos) carry the soft `--shadow-media` ambient shadow so they lift off the surface.
+Direction: an AI-firm site in the spirit of Anthropic, Factory and Cursor. Near-black pages (a warm light theme is available in the settings), large sans headlines, serif body text, bracketed full-orange mono labels like [ PARTNERSHIPS ], one dark panel per page for contrast. Black and white first; purple and orange only as accents taken from the Odylytics logo. No italics anywhere, no gradients, no glow. The one shadow exception: media frames (product demo reels, photos) carry the soft `--shadow-media` ambient shadow so they lift off the surface.
 
 ## Type
 
@@ -14,13 +14,13 @@ Never use `font-style: italic`. Emphasis in headlines is an underline (`<u>`, pu
 
 ## Colour (semantic tokens only)
 
-One fixed look, no theme switching: the base palette is light, and the home route's zone morph (`--zone-mix`) paints the top dark and scrubs to light through the product band. `.scope-dark` forces the dark tokens (footer, impact band, closing panel).
+Dark is the default and looks the same from the top of a page to the bottom: the background never changes while scrolling. Visitors can choose the light theme in the settings menu, which sets `<html data-theme="light">`. `.scope-dark` keeps the footer and the closing panels dark in both. Text tokens keep a contrast of at least 4.5:1 on `--bg` and `--surface` in both themes; check that again when changing one.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg` | `#F3F2EE` | `#141413` |
-| `--surface` (cards) | `#FFFFFF` | `#1F1E1D` |
-| `--text` / `--text-2` / `--text-3` | `#141413` / `#55534D` / `#7E7B74` | `#F3F2EE` / `#B7B4AD` / `#8A8780` |
+| `--bg` | `#F3F2EE` | `#0B0A0E` |
+| `--surface` (cards) | `#FFFFFF` | `#141318` |
+| `--text` / `--text-2` / `--text-3` | `#141413` / `#55534D` / `#6B6861` | `#FAFAFA` / `#A5A2AA` / `#8A8690` |
 | `--accent` (purple, action) | `#AE0BFF` | same |
 | `--signal` (orange, markers, highlights) | `#FF8C00` | same |
 

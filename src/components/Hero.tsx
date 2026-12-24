@@ -5,6 +5,7 @@ import { HOME_HERO } from '../data/site'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
 import { useRotatingWord } from '../hooks/useRotatingWord'
 import { useLang, useT } from '../lib/lang'
+import { useTheme } from '../lib/theme'
 
 const Hyperspeed = lazy(() => import('./Hyperspeed'))
 
@@ -81,8 +82,18 @@ export function Hero() {
   const t = useT()
   const reducedMotion = usePrefersReducedMotion()
   const [webgl] = useState(supportsWebgl)
-  // The hero sits at zone-mix 0 — the dark end of the home background morph —
-  // so the road always renders in its dark styling (see useZoneFade / index.css).
+  // The road is the heaviest script on the site, so it waits until the headline is on screen.
+  const [road, setRoad] = useState(false)
+  useEffect(() => {
+    const show = () => setRoad(true)
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(show, { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(show, 300)
+    return () => clearTimeout(id)
+  }, [])
+  const dark = useTheme() === 'dark'
   const ref = useRef<HTMLElement>(null)
   const boost = useRef(0)
   const label = t(HOME_HERO.eyebrow)
@@ -166,9 +177,9 @@ export function Hero() {
       <div className="hero__stage">
         {webgl ? (
           <Suspense fallback={null}>
-            <Hyperspeed
+            {road && <Hyperspeed
               className="hero__road"
-              theme="dark"
+              theme={dark ? 'dark' : 'light'}
               curve="gentle"
               curvature={0.55}
               speed={reducedMotion ? 0 : 1.05}
@@ -192,9 +203,9 @@ export function Hero() {
               poleColors={POLE_COLORS}
               interactive={!reducedMotion}
               boostRef={boost}
-              roadColor="#0E0E0D"
-              lineColor="#2d2d2d"
-            />
+              roadColor={dark ? '#0E0E0D' : undefined}
+              lineColor={dark ? '#2d2d2d' : undefined}
+            />}
           </Suspense>
         ) : (
           <div className="aurora" aria-hidden="true" />

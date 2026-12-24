@@ -70,7 +70,12 @@ export function EntryCard({ entry, project = false }: { entry: ResearchEntry; pr
           <span>{entry.kind}</span>
           {!project && entry.date && <span>{formatDate(entry.date)}</span>}
         </p>
-        {project && <p className="ecard__identity"><span>{entry.code ?? 'Unassigned'}</span><span>{formatDate(entry.date) || 'Date not set'}</span></p>}
+        {project && (entry.code || entry.date) && (
+          <p className="ecard__identity">
+            {entry.code && <span>{entry.code}</span>}
+            {entry.date && <span>{formatDate(entry.date)}</span>}
+          </p>
+        )}
         <h3 className="ecard__title">{entry.title}</h3>
         <p className="ecard__text">{project ? entry.question : entry.summary}</p>
         {entry.fields?.length ? <ul className="research-tags" aria-label="AI fields">{entry.fields.map((field) => <li key={field}>{fieldLabel(field)}</li>)}</ul> : null}
@@ -83,12 +88,12 @@ export function EntryCard({ entry, project = false }: { entry: ResearchEntry; pr
   )
 }
 
-/** One line of the research list: date, subject, title. */
-export function EntryRow({ entry, example = false }: { entry: ResearchEntry; example?: boolean }) {
+/** One line of the research list: date (or code while undated), subject, title. */
+export function EntryRow({ entry }: { entry: ResearchEntry }) {
   const area = areaOf(entry.area)
-  const inner = (
-    <>
-      <span className="erow__date">{formatDate(entry.date) || '—'}</span>
+  return (
+    <a className="erow" href={`#/research/${entry.slug}`} data-reveal>
+      <span className="erow__date">{formatDate(entry.date) || entry.code}</span>
       <span className="erow__area">{area?.short}</span>
       <span className="erow__main">
         <span className="erow__title">{entry.title}</span>
@@ -98,26 +103,7 @@ export function EntryRow({ entry, example = false }: { entry: ResearchEntry; exa
       <span className="erow__arrow" aria-hidden="true">
         <ArrowUpRightIcon />
       </span>
-    </>
-  )
-  return example ? (
-    <div className="erow erow--example" aria-hidden="true">
-      {inner}
-    </div>
-  ) : (
-    <a className="erow" href={`#/research/${entry.slug}`} data-reveal>
-      {inner}
     </a>
-  )
-}
-
-/** Greyed-out sample of a published entry, so the format is visible before the first real one is added. */
-export function ExampleList({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="example">
-      <p className="example__tag">[ Example format ]</p>
-      {children}
-    </div>
   )
 }
 
