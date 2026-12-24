@@ -1,120 +1,110 @@
-import { ArrowUpRightIcon, LinkedInIcon } from '../components/Icons'
+import type { ReactNode } from 'react'
+import { ArrowUpRightIcon } from '../components/Icons'
 import { Label } from '../components/Section'
 import { TEAM } from '../data/content'
+import type { ProfileLinkLabel, ProfileRow } from '../data/content'
+import { useT } from '../lib/lang'
 import { NotFound } from './NotFound'
 
-const LINK_SLOTS = ['LinkedIn', 'Portfolio', 'GitHub', 'Facebook', 'Email (HCMUT)', 'Email (UTS)']
+const LINK_ORDER: ProfileLinkLabel[] = ['LinkedIn', 'GitHub', 'Portfolio', 'Facebook', 'Email']
 
-function Soon() {
-  return <p className="profile__soon">Updating soon.</p>
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT()
+  return (
+    <section className="member__sec">
+      <h2 className="member__h">{t(title)}</h2>
+      {children}
+    </section>
+  )
 }
 
-/** One member's page. Every member gets the same sections in the same order; missing ones read 'Updating soon'. */
+function Rows({ rows }: { rows: ProfileRow[] }) {
+  return (
+    <ul className="member__rows">
+      {rows.map((row) => (
+        <li key={`${row.title}-${row.org}`}>
+          <strong>{row.title}</strong>
+          <span>{row.org}</span>
+          {row.note && <span className="member__note">{row.note}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** One member's page: the same four sections, in the same order, for everyone. */
 export function TeamProfile({ slug }: { slug: string }) {
-  const member = TEAM.find((item) => item.slug === slug)
-  if (!member) return <NotFound />
-  const previous = TEAM[(TEAM.indexOf(member) - 1 + TEAM.length) % TEAM.length]
-  const next = TEAM[(TEAM.indexOf(member) + 1) % TEAM.length]
-  const href = (label: string) => (label === 'LinkedIn' ? member.linkedin : member.links?.find((link) => link.label === label)?.href) ?? null
-  const links = LINK_SLOTS.map((label) => ({ label, href: href(label) }))
+  const t = useT()
+  const index = TEAM.findIndex((item) => item.slug === slug)
+  if (index < 0) return <NotFound />
+  const member = TEAM[index]
+  const previous = TEAM[(index - 1 + TEAM.length) % TEAM.length]
+  const next = TEAM[(index + 1) % TEAM.length]
 
   return (
-    <section className="section profile-page">
-      <div className="container profile">
-        <a className="link-arrow link-arrow--back" href="#/team/co-founders">
-          <span aria-hidden="true">←</span> All co-founders
+    <section className="section section--tight">
+      <div className="container">
+        <a className="link-arrow link-arrow--back member__back" href="#/team/co-founders">
+          <span aria-hidden="true">←</span> {t('All co-founders')}
         </a>
 
-        <div className="profile__layout">
-          <div className="profile__photo">{member.photo && <img src={member.photo} alt={`Portrait of ${member.name}`} />}</div>
-          <header className="profile__head">
-            <Label>{member.role}</Label>
-            <h1 className="profile__name">{member.name}</h1>
-            <p className="profile__bio">{member.bio}</p>
-            <ul className="profile__links" aria-label="Links">
-              {links.map((link) => (
-                <li key={link.label}>
-                  {link.href ? (
-                    <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
-                      {link.label === 'LinkedIn' && <LinkedInIcon />}
-                      {link.label}
-                      <ArrowUpRightIcon />
-                    </a>
-                  ) : (
-                    <span className="is-off" aria-disabled="true">
-                      {link.label === 'LinkedIn' && <LinkedInIcon />}
-                      {link.label}
-                    </span>
-                  )}
-                </li>
-              ))}
+        <div className="member">
+          <aside className="member__side">
+            <div className="member__photo">{member.photo && <img src={member.photo} alt={`Portrait of ${member.name}`} />}</div>
+            <ul className="member__links" aria-label="Links">
+              {LINK_ORDER.map((label) => {
+                const href = member.links[label]
+                return (
+                  href && (
+                    <li key={label}>
+                      <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+                        {label}
+                        <ArrowUpRightIcon />
+                      </a>
+                    </li>
+                  )
+                )
+              })}
             </ul>
-          </header>
-        </div>
+          </aside>
 
-        <div className="profile__main">
-            <section className="profile__sec">
-              <h2 className="profile__h">About</h2>
-              {member.about?.length ? (
-                <div className="profile__about">
-                  {member.about.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
-                  {member.quote && <blockquote className="profile__quote">{member.quote}</blockquote>}
-                </div>
-              ) : (
-                <Soon />
-              )}
-            </section>
-
-            <section className="profile__sec">
-              <h2 className="profile__h">What they own</h2>
-              <ul className="profile__list">
-                {member.responsibilities.map((duty) => (
-                  <li key={duty}>{duty}</li>
+          <div>
+            <header className="member__head">
+              <Label>{member.role}</Label>
+              <h1 className="member__name">{member.name}</h1>
+              <p className="member__bio">{member.bio}</p>
+            </header>
+            <Section title="About">
+              <p className="member__about">{member.about}</p>
+            </Section>
+            <Section title="Focus">
+              <ul className="member__rows member__rows--focus">
+                {member.focus.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            </section>
-
-            <section className="profile__sec">
-              <h2 className="profile__h">Background</h2>
-              {member.background?.length ? (
-                <ul className="profile__rows">
-                  {member.background.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong>
-                      <span>{item.org}</span>
-                      {item.note && <span className="profile__note">{item.note}</span>}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <Soon />
-              )}
-            </section>
-
-            <section className="profile__sec">
-              <h2 className="profile__h">Highlights</h2>
-              {member.highlights?.length ? (
-                <ul className="profile__list">
-                  {member.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              ) : (
-                <Soon />
-              )}
-            </section>
+            </Section>
+            <Section title="Background">
+              <Rows rows={member.background} />
+            </Section>
+            <Section title="Highlights">
+              <Rows rows={member.highlights} />
+            </Section>
+          </div>
         </div>
 
-        <nav className="profile__navigation" aria-label="Co-founder profiles">
-          <a className="profile__neighbor" href={`#/team/${previous.slug}`} rel="prev">
-            <span>Previous</span>
-            <strong><span aria-hidden="true">←</span> {previous.name}, {previous.shortRole}</strong>
+        <nav className="member__nav" aria-label="Co-founder profiles">
+          <a href={`#/team/${previous.slug}`} rel="prev">
+            <span>{previous.role}</span>
+            <strong>
+              <span aria-hidden="true">←</span> {previous.name}
+            </strong>
           </a>
-          <a className="profile__neighbor profile__neighbor--next" href={`#/team/${next.slug}`} rel="next">
-            <span>Next</span>
-            <strong>{next.name}, {next.shortRole} <span aria-hidden="true">→</span></strong>
+          <a href={`#/team/${next.slug}`} rel="next">
+            <span>{next.role}</span>
+            <strong>
+              {next.name} <span aria-hidden="true">→</span>
+            </strong>
           </a>
         </nav>
       </div>

@@ -20,8 +20,7 @@ export function Home() {
   const stored = postsStore.useItems()
   const posts = (postsStore.isSeeded() ? POSTS : stored).slice(0, 3)
   const prizes = RECOGNITION.flatMap((group) => group.items.map((item) => ({ ...item, product: group.solutionName })))
-  const climate = PRODUCT_GROUPS['climate-tech']
-  const access = PRODUCT_GROUPS.accessibility
+  const productGroups = [PRODUCT_GROUPS['climate-tech'], PRODUCT_GROUPS.accessibility, PRODUCT_GROUPS.fintech]
 
   // React renders `muted` unreliably as an attribute; the property is what browsers obey.
   const mutedVideo = (el: HTMLVideoElement | null) => {
@@ -105,22 +104,26 @@ export function Home() {
         <div className="container">
           <SectionHead label="Product" title="Solutions built on one shared AI core." action={{ href: '#/product/incoming', text: 'See what is incoming' }} />
           <div className="productgrid">
-            {[climate, access].map((group) => (
+            {productGroups.map((group) => (
               <a key={group.id} className="productcard" href={`#/product/${group.id}`} data-reveal>
                 <p className="productcard__label">{t(group.label.replace('Product · ', ''))}</p>
                 <h3 className="productcard__title">{t(group.title)}</h3>
                 {group.demo && (
                   <div className="productcard__media">
-                    <video
-                      ref={mutedVideo}
-                      src={group.demo.video}
-                      poster={group.demo.poster}
-                      autoPlay={!reducedMotion}
-                      loop
-                      muted
-                      playsInline
-                      preload="metadata"
-                    />
+                    {group.demo.video ? (
+                      <video
+                        ref={mutedVideo}
+                        src={group.demo.video}
+                        poster={group.demo.poster}
+                        autoPlay={!reducedMotion}
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img src={group.demo.poster} alt="" loading="lazy" />
+                    )}
                   </div>
                 )}
                 <span className="link-arrow">

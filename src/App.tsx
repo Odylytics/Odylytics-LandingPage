@@ -10,7 +10,7 @@ import { useReveal } from './hooks/useReveal'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useZoneFade } from './hooks/useZoneFade'
 import { Admin } from './pages/Admin'
-import { Blog } from './pages/Blog'
+import { Blog, BlogPost } from './pages/Blog'
 import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
 import { Legal, LegalHub } from './pages/Legal'
@@ -30,6 +30,8 @@ function Page({ route: fullRoute }: { route: string }) {
       return <Product id="climate-tech" />
     case '/product/accessibility':
       return <Product id="accessibility" />
+    case '/product/fintech':
+      return <Product id="fintech" />
     case '/product/incoming':
       return <Product id="incoming" />
     case '/research':
@@ -58,6 +60,8 @@ function Page({ route: fullRoute }: { route: string }) {
   }
   const article = /^\/research\/([a-z0-9-]+)$/.exec(route)
   if (article) return <ResearchArticle slug={article[1]} />
+  const post = /^\/blog\/([a-z0-9-]+)$/.exec(route)
+  if (post) return <BlogPost id={post[1]} />
   const profile = /^\/team\/([a-z0-9-]+)$/.exec(route)
   if (profile) return <TeamProfile slug={profile[1]} />
   const legal = /^\/legal\/([a-z0-9-]+)$/.exec(route)

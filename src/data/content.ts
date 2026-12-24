@@ -61,28 +61,35 @@ export type Advisor = {
   affiliation: string
 }
 
+/** One line in a profile list: what, where, when. */
+export type ProfileRow = { title: string; org: string; note?: string }
+
+export type ProfileLinkLabel = 'LinkedIn' | 'GitHub' | 'Portfolio' | 'Facebook' | 'Email'
+
+/**
+ * Every profile page has the same four sections (About, Focus, Background, Highlights), so keep each
+ * field to the length noted here. If something does not fit, link to the member's portfolio instead.
+ */
 export type TeamMember = {
   name: string
   role: string
+  /** One sentence, about 20 words. */
   bio: string
   photo: string | null
-  linkedin: string | null
   /** URL slug of the member's own profile page: #/team/<slug>. */
   slug: string
   /** One-word title shown under the portrait, e.g. 'CEO'. */
   shortRole: string
-  /** Concrete day-to-day responsibilities. */
-  responsibilities: string[]
-  /** First-person or third-person paragraph for the profile page; the page shows 'Updating soon' while missing. */
-  about?: string[]
-  /** A line set apart under the about text. */
-  quote?: string
-  /** Education and past roles, newest first. */
-  background?: { title: string; org: string; note?: string }[]
-  /** Achievements worth listing on the profile. */
-  highlights?: string[]
-  /** Extra links such as portfolio, GitHub or email (LinkedIn comes from `linkedin`). */
-  links?: { label: string; href: string }[]
+  /** One paragraph, two or three short sentences. */
+  about: string
+  /** Exactly three responsibilities, one line each, verb first, no full stop. */
+  focus: [string, string, string]
+  /** Up to four rows: the Odylytics role first, then other roles newest first, then education. */
+  background: ProfileRow[]
+  /** Up to four rows: papers and talks first, then prizes. */
+  highlights: ProfileRow[]
+  /** Shown in a fixed order; leave out what does not exist. */
+  links: Partial<Record<ProfileLinkLabel, string>>
 }
 
 export type PostCategory = 'Awards' | 'Press' | 'Milestones' | 'Product'
@@ -102,6 +109,8 @@ export type Post = {
   cta?: string
   source?: string
   featured?: boolean
+  /** Full article. When set, the card opens the post's own page (#/blog/<id>) and `href` becomes the button there. */
+  body?: { heading?: string; text: string[] }[]
 }
 
 export const BRAND = {
@@ -168,6 +177,28 @@ export const SOLUTIONS: Solution[] = [
     image: '/assets/news/includio-rmit-hackathon.webp',
   },
   {
+    id: 'innate',
+    name: 'Innate',
+    logo: '/assets/solutions/innate.png',
+    oneLiner: 'Silent owner verification for digital wallets.',
+    description:
+      'Innate scores how a PIN is typed: how long each key is held, the pause between keys and where the finger lands. It flags bots and strangers who know the PIN, recommends the next check and gives the reason. The wallet keeps the final decision.',
+    category: 'Digital security',
+    flagship: false,
+    image: '/assets/news/innate-home.webp',
+  },
+  {
+    id: 'movago',
+    name: 'Movago',
+    logo: null,
+    oneLiner: 'Freight invoices checked line by line before they are paid.',
+    description:
+      'Movago matches each invoice against the shipment file and the approved rate card, recalculates the charges and shows every discrepancy with its sources. It never approves a payment; that stays with the finance team.',
+    category: 'Logistics finance',
+    flagship: false,
+    image: '/assets/news/movago-ktc-hackathon.jpg',
+  },
+  {
     id: 'hearwork',
     name: 'HearWork',
     logo: '/assets/solutions/hearwork.png',
@@ -183,6 +214,26 @@ export const SOLUTIONS: Solution[] = [
 
 // TODO(content): press links (`href`) and issuer logos.
 export const RECOGNITION: RecognitionGroup[] = [
+  {
+    solutionId: 'innate',
+    solutionName: 'Innate',
+    items: [
+      {
+        type: 'AWARD', place: '2nd', title: '2nd Prize', issuer: 'MoMo Tech Contest', year: '2026',
+        issuerLogo: null, image: '/assets/news/innate-momo-tech-contest.webp', href: 'https://techday.momo.vn/',
+      },
+    ],
+  },
+  {
+    solutionId: 'movago',
+    solutionName: 'Movago',
+    items: [
+      {
+        type: 'AWARD', place: '1st', title: '1st Prize', issuer: 'KTC Business Hackathon', year: '2026',
+        issuerLogo: null, image: '/assets/news/movago-ktc-hackathon.jpg', href: null,
+      },
+    ],
+  },
   {
     solutionId: 'aquaguard',
     solutionName: 'AquaGuard',
@@ -299,7 +350,16 @@ export const ADVISORS: Advisor[] = [
 // TODO(content): add members here (same shape as TEAM) when they are ready; an empty group shows an 'Updating soon' frame.
 export const MEMBERS: TeamMember[] = []
 
-// TODO(content): confirm roles, bios and responsibilities.
+/** Shared rows, so the same degree or prize reads the same on every profile. */
+const AI_DEGREE: ProfileRow = { title: 'Bachelor of Artificial Intelligence', org: 'UTS and HCMUT joint programme', note: '2025 – Present' }
+const DEANS_LIST: ProfileRow = { title: 'Dean’s List', org: 'University of Technology Sydney', note: '2026' }
+const MOMO_PRIZE: ProfileRow = { title: '2nd prize, MoMo Tech Contest', org: 'Innate team', note: '2026' }
+const KTC_PRIZE: ProfileRow = { title: '1st prize, KTC Business Hackathon', org: 'Movago team', note: '2026' }
+const EPICS_PRIZE: ProfileRow = { title: '1st prize, EPICS 8th Competition', org: 'AquaGuard team', note: '2026' }
+const BACH_KHOA_PRIZE: ProfileRow = { title: '2nd prize, Bach Khoa Innovation', org: 'AquaGuard team', note: '2026' }
+const OISP_PRIZE: ProfileRow = { title: '1st prize, OISP Presentation Contest', org: 'AquaGuard team', note: '2025' }
+
+// TODO(content): Nguyễn Trường Sơn and Nguyễn Minh Quân (Marketing) still need an education row in `background`.
 export const TEAM: TeamMember[] = [
   {
     name: 'Nguyễn Minh Quân',
@@ -308,114 +368,78 @@ export const TEAM: TeamMember[] = [
     shortRole: 'CEO',
     bio: 'Leads Odylytics’ vision and strategy, building partnerships that bring our solutions to the communities that need them.',
     photo: '/assets/team/quan-a.png',
-    linkedin: 'https://www.linkedin.com/in/ngminhquan/',
-    responsibilities: [
-      'Sets Odylytics’ vision, strategy and roadmap, translating long-term ambition into clear priorities and quarterly goals for the whole team.',
-      'Acts as product owner for AquaGuard, AirGuard, Includio and EnableCode, defining scope, prioritising the roadmap and guiding each product from concept to release.',
-      'Manages stakeholders across universities, governments, partners and sponsors, building the relationships that bring our solutions to the communities that need them.',
-      'Meets venture capital investors and leads fundraising, investor relations and the financial narrative behind Odylytics’ growth.',
-      'Builds and runs the brand and communications strategy, keeping the identity, messaging and public presence consistent across every channel.',
-      'Represents Odylytics in the press and in external relations, speaking for the company with partners, media and the wider ecosystem.',
+    about:
+      'Second-year Artificial Intelligence student at UTS and HCMUT, and Research Assistant at URA Research Group. His research looks at large language models and AI agents. Outside the lab he is an event coordinator, MC and student leader.',
+    focus: [
+      'Sets the company’s vision, strategy and quarterly priorities',
+      'Leads product direction for AquaGuard, Movago and Innate',
+      'Builds partnerships, fundraising and press relations',
     ],
-    about: [
-      'Second-year Artificial Intelligence student at UTS and HCMUT in Ho Chi Minh City, and Chief Executive Officer of Odylytics. He leads the development of AquaGuard, AirGuard, EnableCode and Includio, using technology to support emergency management and rescue coordination.',
-      'Beyond technology he is an event coordinator, MC and student leader who believes meaningful impact starts with taking the first step.',
-    ],
-    quote: 'The secret of getting ahead is getting started.',
     background: [
-      { title: 'Bachelor of Artificial Intelligence', org: 'University of Technology Sydney (UTS) and Ho Chi Minh City University of Technology (HCMUT)', note: 'Second year' },
-      { title: 'Chief Executive Officer', org: 'Odylytics', note: 'Present' },
-      { title: 'Venture Analyst', org: 'B71 (NUS Enterprise)', note: '2026' },
-      { title: 'Research Assistant', org: 'URA Research Group', note: '2026' },
-      { title: 'Vice President, BODs', org: 'HCMUT International Student Connection', note: '2026' },
-      { title: 'Vice President, BODs', org: 'HCMUT Green Innovation', note: '2025' },
-      { title: 'President', org: 'LSTS Student Council', note: '2024 – 2025' },
-      { title: 'ASEAN Youth Ambassador and MC', org: 'Student leadership and events', note: '2024 – 2025' },
+      { title: 'Co-founder and Chief Executive Officer', org: 'Odylytics', note: '2026 – Present' },
+      { title: 'Research Assistant', org: 'URA Research Group, HCMUT', note: '2026 – Present' },
+      { title: 'Venture Analyst Intern', org: 'B71 (NUS Enterprise)', note: '2026' },
+      AI_DEGREE,
     ],
     highlights: [
-      'Research Presenter — B-rank international conference, Japan: Paper accepted for oral presentation, written as a first-year student.',
-      'Ongoing Research — Q1 publication: A paper currently in progress alongside four further research publications.',
-      'Research Focus — Poisoned RAG, Agentic AI, Motion Detection, Early Action Recognition, Explainable AI for Finance and FinNLP.',
+      {
+        title: 'Leveraging 3D Skeleton Motion for Early Action Anticipation via Spatio-Temporal Causal Modeling',
+        org: 'IEEE KSE, accepted for oral presentation',
+        note: '2026',
+      },
+      {
+        title: 'Consumer Electronics Physiological Data as a Foundation for Physics-Informed Neural Networks',
+        org: 'IEEE ICLT, accepted for oral presentation',
+        note: '2026',
+      },
+      MOMO_PRIZE,
+      DEANS_LIST,
     ],
-    links: [
-      { label: 'Portfolio', href: 'https://quannguyen.odylytics.com/' },
-      { label: 'GitHub', href: 'https://github.com/minhquan-maker' },
-      { label: 'Facebook', href: 'https://www.facebook.com/mquan2512/' },
-      { label: 'Email (HCMUT)', href: 'mailto:quan.nguyenalex2512@hcmut.edu.vn' },
-      { label: 'Email (UTS)', href: 'mailto:MinhQuan.Nguyen-2@student.uts.edu.au' },
-    ],
+    links: {
+      LinkedIn: 'https://www.linkedin.com/in/ngminhquan/',
+      GitHub: 'https://github.com/minhquan-maker',
+      Portfolio: 'https://quannguyen.odylytics.com/',
+      Facebook: 'https://www.facebook.com/mquan2512/',
+      Email: 'mailto:MinhQuan.Nguyen-2@student.uts.edu.au',
+    },
   },
   {
-    name: 'Tran Tuan Nghia',
+    name: 'Trần Tuấn Nghĩa',
     slug: 'nghia-cpo',
     role: 'Chief Product Officer',
     shortRole: 'CPO',
     bio: 'Designs accessible, human-centred experiences so every solution stays simple to use, even in a crisis.',
     photo: '/assets/team/nghia.png',
-    linkedin: 'https://www.linkedin.com/in/tuannghia2457/',
-    responsibilities: [
-      'Owns the product roadmap across every Odylytics solution',
+    about:
+      'Second-year Artificial Intelligence student at UTS and HCMUT who specialises in computer vision and robotics. He is tech lead on Movago and Innate, and believes innovation happens when careful research meets practical work.',
+    focus: [
+      'Owns the product roadmap across Odylytics solutions',
       'Runs user research with rescue teams and people with disabilities',
       'Leads interface design and the Odylytics design system',
     ],
-    about: [
-      'Second-year Artificial Intelligence student at the University of Technology Sydney (UTS) and Ho Chi Minh City University of Technology (HCMUT), Chief Product Officer (CPO) and Co-Founder of Odylytics, and Computer Vision Intern at Individual Systems.',
-      'He specializes in Computer Vision, Robotics, and Artificial Intelligence, with a focus on developing intelligent systems that solve real-world problems.',
-      'Beyond research, he is a software developer, technology entrepreneur, and hackathon enthusiast who believes that meaningful innovation emerges when rigorous research meets practical implementation.',
-    ],
-    quote: 'Turning research into technology that makes a difference.',
     background: [
-      {
-        title: 'Bachelor of Artificial Intelligence',
-        org: 'University of Technology Sydney (UTS) and Ho Chi Minh City University of Technology (HCMUT)',
-        note: 'Second year · GPA: 6.9/7.0',
-      },
-      {
-        title: 'Chief Product Officer',
-        org: 'Odylytics',
-        note: '2026 – Present',
-      },
-      {
-        title: 'Computer Vision Intern',
-        org: 'Individual Systems',
-        note: '2026 – Present',
-      },
-      {
-        title: 'Class President',
-        org: '',
-        note: '2025 – Present',
-      },
-      {
-        title: 'Web Developer',
-        org: 'Best Start English Center',
-        note: '2025 – 2026',
-      },
-      {
-        title: 'Teaching Assistant',
-        org: 'Best Start English Center',
-        note: '2025 – 2026',
-      },
-      {
-        title: 'Software Development Intern',
-        org: 'SDE Technology',
-        note: '2024',
-      },
-      {
-        title: 'Advanced Physics Student',
-        org: 'VNU-HCM High School for the Gifted',
-        note: '2022 – 2025',
-      },
-    ],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/tuannghia2457' },
-      { label: 'Facebook', href: 'https://www.facebook.com/tuannghia2457/' },
-      { label: 'Email (HCMUT)', href: 'mailto:nghia.tran2457@hcmut.edu.vn' },
-      { label: 'Email (UTS)', href: 'mailto:tuannghia.tran@student.uts.edu.au' },
+      { title: 'Co-founder and Chief Product Officer', org: 'Odylytics', note: '2026 – Present' },
+      { title: 'Computer Vision Intern', org: 'Individual Systems (IVS)', note: '2026 – Present' },
+      { title: 'Research Assistant', org: 'IMACS', note: 'Present' },
+      AI_DEGREE,
     ],
     highlights: [
-      "Dean's List — UTS (2026): Recognized for outstanding academic performance.",
-      'Research Presenter — CTMIA 2026: Presented research on geometry-informed pothole surface reconstruction using depth functions and monotonic neural networks.',
+      {
+        title: 'Geometry-Informed Reconstruction of Pothole Surfaces via a Depth Function and Monotonic Neural Networks',
+        org: 'CTMIA, speaker',
+        note: '2026',
+      },
+      MOMO_PRIZE,
+      KTC_PRIZE,
+      DEANS_LIST,
     ],
+    links: {
+      LinkedIn: 'https://www.linkedin.com/in/tuannghia2457/',
+      GitHub: 'https://github.com/tuannghia2457',
+      Portfolio: 'https://tuannghia.odylytics.com/',
+      Facebook: 'https://www.facebook.com/tuannghia2457/',
+      Email: 'mailto:tuannghia.tran@student.uts.edu.au',
+    },
   },
   {
     name: 'Nguyễn Trường Sơn',
@@ -424,18 +448,20 @@ export const TEAM: TeamMember[] = [
     shortRole: 'CTO',
     bio: 'Leads our technology and shared AI core, designing the models that turn sensor and community data into timely predictions.',
     photo: '/assets/team/son.png',
-    linkedin: 'https://www.linkedin.com/in/shynnguyen/',
-    responsibilities: [
-      'Leads the technology strategy, system architecture, and engineering development at Odylytics.',
-      'Oversees the design and implementation of AI-powered products, integrating machine learning with scalable software systems.',
-      'Conducts research in Computer Vision, Robotics, and AI-based localization systems.',
-      'Develops and evaluates algorithms for autonomous navigation, visual perception, and GNSS-denied UAV localization.',
-      'Collaborates with researchers and multidisciplinary teams to translate experimental ideas into real-world solutions.',
+    about:
+      'Leads engineering at Odylytics and builds across web, iOS and machine learning, with work on AquaGuard, EnableCode and Includio. Research interests are computer vision, robotics and AI-based localisation.',
+    focus: [
+      'Sets technology strategy and system architecture',
+      'Takes AI features from model to production software',
+      'Researches visual perception and GNSS-denied drone localisation',
     ],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/shynnguyen1004' },
-      { label: 'Facebook', href: 'https://www.facebook.com/shyn.nguyen.07' },
-    ],
+    background: [{ title: 'Co-founder and Chief Technology Officer', org: 'Odylytics', note: '2026 – Present' }],
+    highlights: [EPICS_PRIZE, BACH_KHOA_PRIZE, OISP_PRIZE],
+    links: {
+      LinkedIn: 'https://www.linkedin.com/in/shynnguyen/',
+      GitHub: 'https://github.com/shynnguyen1004',
+      Facebook: 'https://www.facebook.com/shyn.nguyen.07',
+    },
   },
   {
     name: 'Nguyễn Minh Quân',
@@ -444,16 +470,20 @@ export const TEAM: TeamMember[] = [
     shortRole: 'Marketing',
     bio: 'Shapes how Odylytics reaches governments, partners and communities, and tells the stories behind our impact.',
     photo: '/assets/team/quan-b.png',
-    linkedin: 'https://www.linkedin.com/in/nguy%E1%BB%85n-qu%C3%A2n-25a33540a/',
-    responsibilities: [
-      'Owns brand, website and social channels',
+    about:
+      'Leads marketing at Odylytics and is part of the core team behind AquaGuard, whose content has reached more than one million people on social media.',
+    focus: [
+      'Owns the brand, website and social channels',
       'Pitches stories to press and manages the news page',
       'Prepares award entries and partner decks',
     ],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Qu4n66' },
-      { label: 'Facebook', href: 'https://www.facebook.com/Quan.nguyen.06' },
-    ],
+    background: [{ title: 'Co-founder and Head of Marketing', org: 'Odylytics', note: '2026 – Present' }],
+    highlights: [MOMO_PRIZE, EPICS_PRIZE, BACH_KHOA_PRIZE, OISP_PRIZE],
+    links: {
+      LinkedIn: 'https://www.linkedin.com/in/nguy%E1%BB%85n-qu%C3%A2n-25a33540a/',
+      GitHub: 'https://github.com/Qu4n66',
+      Facebook: 'https://www.facebook.com/Quan.nguyen.06',
+    },
   },
   {
     name: 'Trương Nguyễn Bảo Khang',
@@ -462,27 +492,22 @@ export const TEAM: TeamMember[] = [
     shortRole: 'Engineer',
     bio: 'Builds backend systems, researches algorithms and manages deployment for AquaGuard.',
     photo: '/assets/team/khang.png',
-    linkedin: 'https://www.linkedin.com/in/kevintruong0511/',
-    responsibilities: [
-      'Builds backend systems for AquaGuard, the web and iOS flood platform',
+    about:
+      'Second-year Artificial Intelligence student at UTS and HCMUT. He works on AquaGuard, the web and iOS platform that issues flood alerts, shares live SOS locations and coordinates the nearest rescue teams. He enjoys applying new technology to make everyday work more efficient.',
+    focus: [
+      'Builds the backend for AquaGuard on web and iOS',
       'Researches the algorithms behind flood alerts and rescue dispatch',
       'Manages deployment and infrastructure',
     ],
-    about: [
-      'Second-year Bachelor of Artificial Intelligence student at UTS and HCMUT, and Software and DevOps Engineer at Odylytics. He works on AquaGuard, a web and iOS platform that issues flood alerts, lets residents send SOS requests with their live location and coordinates the nearest rescue teams in real time. He loves exploring new technologies and applying AI to make real work more efficient and impactful.',
-    ],
-    background: [
-      { title: 'Bachelor of Artificial Intelligence', org: 'University of Technology Sydney (UTS) and Ho Chi Minh City University of Technology (HCMUT)', note: 'Second year' },
-      { title: 'Software and DevOps Engineer', org: 'Odylytics' },
-    ],
-    highlights: ['1st place, OISP Presentation Contest (with the AquaGuard team)', '1st place, EPICS 8th Competition (with the AquaGuard team)'],
-    links: [
-      { label: 'Portfolio', href: 'https://portfolio-khang.vercel.app' },
-      { label: 'GitHub', href: 'https://github.com/kevintruong0511' },
-      { label: 'Facebook', href: 'https://www.facebook.com/khangbido0511' },
-      { label: 'Email (HCMUT)', href: 'mailto:khang.truong05112007@hcmut.edu.vn' },
-      { label: 'Email (UTS)', href: 'mailto:NguyenBaoKhang.Truong@student.uts.edu.au' },
-    ],
+    background: [{ title: 'Co-founder, Software and DevOps Engineer', org: 'Odylytics', note: '2026 – Present' }, AI_DEGREE],
+    highlights: [EPICS_PRIZE, OISP_PRIZE],
+    links: {
+      LinkedIn: 'https://www.linkedin.com/in/kevintruong0511/',
+      GitHub: 'https://github.com/kevintruong0511',
+      Portfolio: 'https://portfolio-khang.vercel.app',
+      Facebook: 'https://www.facebook.com/khangbido0511',
+      Email: 'mailto:NguyenBaoKhang.Truong@student.uts.edu.au',
+    },
   },
 ]
 
@@ -512,10 +537,84 @@ export const POST_CATEGORIES: ('All' | PostCategory)[] = ['All', 'Awards', 'Pres
 // TODO(content): drafts based on known wins. Add dates, cover photos and article links (`href`), and correct any detail.
 export const POSTS: Post[] = [
   {
+    id: 'innate-momo-tech-contest',
+    title: 'Innate wins 2nd prize at MoMo Tech Contest 2026',
+    excerpt:
+      'Our wallet security project finished second among 542 student teams. Innate checks how a PIN is typed, not only whether it is correct, to tell the owner from a stranger or a bot.',
+    category: 'Awards',
+    date: 'December 2026',
+    image: '/assets/news/innate-momo-tech-contest.webp',
+    href: 'https://innate.odylytics.com',
+    cta: 'Try Innate',
+    body: [
+      {
+        text: [
+          'Odylytics has won 2nd prize at MoMo Tech Contest 2026, the student technology contest run by the Vietnamese e-wallet MoMo. The prize comes with 30 million VND.',
+          '542 student teams entered. Five reached the final on 11 December, held in Ho Chi Minh City during MoMo TechDay, where each team presented its product and answered the judges.',
+        ],
+      },
+      {
+        heading: 'What we entered',
+        text: [
+          'We entered Innate under cybersecurity and anti-fraud. A PIN tells a wallet whether six digits are right, not who typed them. Innate reads the rhythm of the entry, estimates whether it came from a person and from the owner, and recommends the next check when something looks wrong.',
+          'The contest team was Nguyễn Minh Quân (CEO), Nguyễn Minh Quân (Marketing) and Trần Tuấn Nghĩa (CPO).',
+        ],
+      },
+      {
+        heading: 'From entry to final',
+        text: ['We handed in a working product on 3 December, reached the top five on 8 December and pitched on stage three days later. The contest asked for something people could open and use, not only slides.'],
+      },
+      {
+        heading: 'What comes next',
+        text: ['Innate is still a prototype, measured on public data. Next we want to test it with consenting volunteers on their own phones, then with a pilot partner. If you run a wallet or a banking app, we would like to talk.'],
+      },
+    ],
+  },
+  {
+    id: 'innate-launch',
+    title: 'Meet Innate: a PIN check that notices who is typing',
+    excerpt: 'A correct PIN does not prove that the owner entered it. Innate listens to the rhythm of the entry and tells the wallet when to ask for more.',
+    category: 'Product',
+    date: 'December 2026',
+    image: '/assets/news/innate-home.webp',
+    href: 'https://innate.odylytics.com',
+    cta: 'Try Innate',
+    body: [
+      {
+        text: [
+          'Anyone who watches you enter a PIN can enter it too. So can malware that taps the screen for you. To the wallet, all three look the same: six correct digits. Innate is our newest project, and it looks at the part a PIN leaves out, which is how it was typed.',
+        ],
+      },
+      {
+        heading: 'How it works',
+        text: [
+          'Innate measures how long each key is held, the pause between keys and where the finger lands. From that it answers two questions before money moves. Is this a person or a machine? If it is a person, is it the owner?',
+          'The answer is a risk signal with a reason attached. Innate recommends the next check, such as a one-time code or a face scan, and the wallet keeps the final decision. The scoring uses small models and explicit rules, with no language model involved.',
+        ],
+      },
+      {
+        heading: 'What we have measured',
+        text: [
+          'On public data from real people, the rule running today lets the owner through without interruption 89% of the time. A stranger who knows the PIN gets through 27% of the time, compared with 100% when the PIN is the only check. The median time to score an entry is under 4 milliseconds on our machine.',
+        ],
+      },
+      {
+        heading: 'What it does not do yet',
+        text: [
+          'We have not measured Innate on our own users. Our simulated bots included one that already knew the owner’s typing profile, and it still got through most of the time. The native SDK for Android and iOS is not built, and there is no pilot partner yet.',
+        ],
+      },
+      {
+        heading: 'Try it',
+        text: ['Open Innate on your phone, choose Try it and set a throwaway PIN. Send some demo money, then hand the phone to a friend who knows the PIN and compare the scores.'],
+      },
+    ],
+  },
+  {
     id: 'movago-ktc-business-hackathon',
     title: 'Movago wins 1st place at KTC Business Hackathon 2026',
     excerpt:
-      'Our AI freight invoice verification platform took first place at K-College’s hackathon. Movago reads PDF invoices and quotations, matches every charge against shipment records and approved rate cards, and flags errors and duplicate invoices with traceable evidence, so finance teams can pay faster and with confidence.',
+      'Our AI freight invoice checker took first place at K-College’s hackathon. It matches every charge against shipment records and approved rate cards, and flags errors and duplicates with traceable evidence.',
     category: 'Awards',
     date: 'November 2026',
     image: '/assets/news/movago-ktc-hackathon.jpg',
@@ -588,7 +687,7 @@ export const POSTS: Post[] = [
   },
   {
     id: 'team-wins',
-    title: 'Our team brings home four prizes in a year',
+    title: 'Our team brings home six prizes in a year',
     excerpt: 'A look back at the competitions, late nights and mentors behind this year’s results.',
     category: 'Milestones',
     image: '/assets/news/mentor-session-3.webp',
@@ -605,7 +704,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What solutions do you build?',
-    a: 'Six so far: AquaGuard for flood rescue coordination, EnableCode for hands-free coding education, Includio for AI interview practice, and AirGuard, RooMie and HearWork, which are on the way.',
+    a: 'Eight so far: AquaGuard for flood rescue coordination, EnableCode for hands-free coding education, Includio for AI interview practice, Innate for wallet security, Movago for freight invoice checks, and AirGuard, RooMie and HearWork, which are on the way.',
   },
   {
     q: 'What is AquaGuard?',
