@@ -105,7 +105,7 @@ Only publish what we can show a source for: a figure, a prize or a partner needs
 | [`src/data/`](src/data) | All content |
 | [`src/lib/`](src/lib) | Theme, language, consent, login and editable content |
 | [`supabase/`](supabase) | Tables and access rules for the member login |
-| [`docs/`](docs) | How the member login works, and the images on this page |
+| [`docs/`](docs) | How the member login works, the law behind the policies, and the images on this page |
 | [`CLAUDE.md`](CLAUDE.md) | The architecture in detail, for people and for coding agents |
 
 `OdylyticsBrand/`, `New/`, `DarkMode/`, `PartnerLogoMonochrome/`, `LogoPartnerOdylytics/` and `partnerships/` hold original artwork. The site does not load them.

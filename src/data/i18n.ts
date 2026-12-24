@@ -159,9 +159,18 @@ export const DICTIONARY: Record<string, [string, string, string, string]> = {
 
   // Consent
   'Your privacy': ['Quyền riêng tư của bạn', 'Votre vie privée', '您的隐私', 'プライバシー'],
-  'We store your language choice so the site stays the way you left it. With your permission we also measure visits with Vercel Analytics. Read the': ['Chúng tôi lưu lựa chọn ngôn ngữ để trang giữ nguyên như bạn đã chọn. Nếu bạn đồng ý, chúng tôi cũng đo lượt truy cập bằng Vercel Analytics. Xem', 'Nous enregistrons votre langue pour retrouver le site tel que vous l’avez laissé. Avec votre accord, nous mesurons aussi les visites avec Vercel Analytics. Lisez la', '我们会保存您的语言选择,让网站保持您设定的样子。经您同意,我们还会使用 Vercel Analytics 统计访问。请阅读', '言語設定を保存して、前回の表示を再現します。ご同意いただければ Vercel Analytics で訪問数を計測します。詳細は'],
+  'We keep your theme, language and motion choices on your device. If you agree, we also count page visits with Vercel Analytics, without cookies. Read the': ['Lựa chọn giao diện, ngôn ngữ và chuyển động của bạn được lưu ngay trên thiết bị của bạn. Nếu bạn đồng ý, chúng tôi cũng đếm lượt xem trang bằng Vercel Analytics, không dùng cookie. Xem', 'Vos choix de thème, de langue et d’animation restent sur votre appareil. Avec votre accord, nous comptons aussi les pages vues avec Vercel Analytics, sans cookies. Lisez la', '您的主题、语言和动画选择保存在您的设备上。经您同意,我们还会使用 Vercel Analytics 统计页面访问量,不使用 Cookie。请阅读', 'テーマ、言語、アニメーションの設定はお使いの端末に保存されます。ご同意いただければ、Vercel Analytics でページの閲覧数を Cookie なしで計測します。詳細は'],
   'Accept all': ['Chấp nhận tất cả', 'Tout accepter', '全部接受', 'すべて許可'],
   'Reject non-essential': ['Từ chối không thiết yếu', 'Refuser les non essentiels', '拒绝非必要项', '必須以外を拒否'],
   Customise: ['Tùy chỉnh', 'Personnaliser', '自定义', 'カスタマイズ'],
   'Save choices': ['Lưu lựa chọn', 'Enregistrer', '保存选择', '選択を保存'],
+  'Choose what this site may store or measure. You can change this at any time from the footer.': ['Chọn những gì trang này được lưu hoặc đo. Bạn có thể thay đổi bất cứ lúc nào ở chân trang.', 'Choisissez ce que ce site peut enregistrer ou mesurer. Vous pouvez changer d’avis à tout moment depuis le pied de page.', '选择本网站可以保存或统计的内容。您可以随时在页脚更改。', 'このサイトが保存・計測してよいものを選んでください。フッターからいつでも変更できます。'],
+  'Strictly necessary': ['Thiết yếu', 'Strictement nécessaire', '必要项', '必須'],
+  'Remembers your theme, language, motion and cookie choices, and member sign-in. Stays on your device.': ['Ghi nhớ giao diện, ngôn ngữ, chuyển động, lựa chọn cookie và phiên đăng nhập thành viên. Chỉ nằm trên thiết bị của bạn.', 'Retient le thème, la langue, l’animation, vos choix de cookies et la connexion des membres. Reste sur votre appareil.', '记住主题、语言、动画和 Cookie 选择,以及成员登录状态。仅保存在您的设备上。', 'テーマ、言語、アニメーション、Cookie の選択とメンバーのログイン状態を記憶します。端末内にのみ保存されます。'],
+  'Always on': ['Luôn bật', 'Toujours actif', '始终开启', '常に有効'],
+  Analytics: ['Đo lượt truy cập', 'Mesure d’audience', '访问统计', 'アクセス計測'],
+  'Vercel Analytics counts which pages are read, from which country and on which kind of device. No cookies, no advertising.': ['Vercel Analytics đếm trang nào được đọc, từ quốc gia nào và trên loại thiết bị nào. Không cookie, không quảng cáo.', 'Vercel Analytics compte les pages lues, le pays et le type d’appareil. Sans cookies, sans publicité.', 'Vercel Analytics 统计哪些页面被阅读、来自哪个国家以及使用何种设备。不使用 Cookie,不做广告。', 'Vercel Analytics は、読まれたページ、国、端末の種類を集計します。Cookie も広告も使いません。'],
+  Marketing: ['Tiếp thị', 'Marketing', '营销', 'マーケティング'],
+  'We do not use marketing or advertising cookies.': ['Chúng tôi không dùng cookie tiếp thị hay quảng cáo.', 'Nous n’utilisons aucun cookie marketing ou publicitaire.', '我们不使用营销或广告 Cookie。', 'マーケティングや広告の Cookie は使用しません。'],
+  'Not used': ['Không dùng', 'Non utilisé', '未使用', '不使用'],
 }

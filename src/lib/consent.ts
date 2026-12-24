@@ -26,6 +26,9 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener)
 }
 
+/** The current choice, for code that runs outside React. */
+export const analyticsAllowed = () => Boolean(getSnapshot()?.analytics)
+
 /** Stored choice, or null until the visitor decides. Without a choice, nothing optional runs. */
 export function useConsent() {
   return useSyncExternalStore(subscribe, getSnapshot, () => null)

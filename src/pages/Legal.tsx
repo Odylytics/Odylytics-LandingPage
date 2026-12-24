@@ -95,7 +95,7 @@ export function Legal({ slug }: { slug: string }) {
               </div>
               <div>
                 <dt>Version</dt>
-                <dd>1.0</dd>
+                <dd>{doc.version}</dd>
               </div>
             </dl>
             <button type="button" className="btn btn--outline btn--sm" onClick={() => window.print()}>
