@@ -3,7 +3,7 @@ import { LogoLoop } from './LogoLoop'
 import { SOLUTIONS } from '../data/content'
 import { useBrandAssets } from '../hooks/useBrandAssets'
 
-/** The six Odylytics solutions as a looping logo strip, like the partner strip. */
+/** Every solution that has a logo, as a looping logo strip, like the partner strip. */
 export function SolutionLoop() {
   const { solutionLogo } = useBrandAssets()
   const logos = useMemo(() => SOLUTIONS.filter((solution) => solution.logo).map((solution) => ({ src: solutionLogo(solution.logo as string), alt: solution.name, title: solution.name, height: 64 })), [solutionLogo])

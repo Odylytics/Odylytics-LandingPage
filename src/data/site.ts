@@ -13,6 +13,7 @@ export const NAV: NavGroup[] = [
     items: [
       { label: 'Climate-tech', href: '#/product/climate-tech', description: 'AI for flood response and environmental monitoring.' },
       { label: 'Accessibility', href: '#/product/accessibility', description: 'Tools that open education and work to everyone.' },
+      { label: 'Fintech', href: '#/product/fintech', description: 'AI checks that run before money moves.' },
       { label: 'Incoming', href: '#/product/incoming', description: 'What we are building next.' },
     ],
   },
@@ -51,7 +52,7 @@ export const HOME_PILLARS = [
     index: '01',
     label: 'Product',
     title: 'Solutions people use when it matters',
-    text: 'Six solutions built on one shared AI core, from flood rescue coordination to inclusive education and hiring.',
+    text: 'Eight solutions built on one shared AI core, from flood rescue coordination to inclusive education and safer payments.',
     href: '#/product/climate-tech',
     cta: 'Explore products',
   },
@@ -67,7 +68,7 @@ export const HOME_PILLARS = [
     index: '03',
     label: 'Impact',
     title: 'Evidence over promises',
-    text: 'Four prizes, a growing partner network and communities already using AquaGuard in flood season.',
+    text: 'Six prizes, a growing partner network and communities already using AquaGuard in flood season.',
     href: '#/blog',
     cta: 'Read the latest news',
   },
@@ -93,7 +94,7 @@ export const HOME_WORK = {
 
 // ─── Product ────────────────────────────────────────────────────────────────
 
-export type ProductGroupId = 'climate-tech' | 'accessibility' | 'incoming'
+export type ProductGroupId = 'climate-tech' | 'accessibility' | 'fintech' | 'incoming'
 
 export type ProductGroup = {
   id: ProductGroupId
@@ -105,8 +106,8 @@ export type ProductGroup = {
   /** Solution ids whose card shows a 'status' other than live; the key is the solution id. */
   status: Record<string, string>
   problem: { label: string; title: string; text: string }[]
-  /** Looping demo reel shown in the home Product frame instead of solution logos. */
-  demo?: { video: string; poster: string }
+  /** Shown in the home Product frame: a looping demo reel, or the poster alone when there is no video. */
+  demo?: { video?: string; poster: string }
 }
 
 export const PRODUCT_GROUPS: Record<ProductGroupId, ProductGroup> = {
@@ -137,6 +138,20 @@ export const PRODUCT_GROUPS: Record<ProductGroupId, ProductGroup> = {
       { label: 'Evidence', title: 'Recognised by judges and educators.', text: 'EnableCode won 1st prize at Fessior DevCamp 2026 Prometheus, and Includio reached a working MVP at the RMIT ADC Hackathon 2026.' },
     ],
     demo: { video: '/assets/products/enablecode-demo.mp4', poster: '/assets/products/enablecode-cover.jpg' },
+  },
+  fintech: {
+    id: 'fintech',
+    label: 'Product · Fintech',
+    title: 'AI checks before money moves.',
+    lead: 'A stolen PIN or a wrong invoice is easiest to stop before the payment leaves. We build tools that check first, explain why and leave the final decision to people.',
+    solutions: ['innate', 'movago'],
+    status: { innate: 'Prototype', movago: 'Prototype' },
+    problem: [
+      { label: 'The problem', title: 'Correct is not the same as genuine.', text: 'A wallet can tell that six digits are right, not who typed them. A finance team can see an invoice total, not which line was overcharged.' },
+      { label: 'Our approach', title: 'Check first, then explain why.', text: 'Innate scores the rhythm of each PIN entry and recommends the next check. Movago matches every invoice line with the shipment file and the approved rate card, and shows its sources.' },
+      { label: 'Evidence', title: 'Recognised by judges, still in testing.', text: 'Innate won 2nd prize at MoMo Tech Contest 2026 and Movago won 1st prize at KTC Business Hackathon 2026. Innate has been measured on public data, and Movago runs on simulated invoices.' },
+    ],
+    demo: { poster: '/assets/news/innate-home.webp' },
   },
   incoming: {
     id: 'incoming',
@@ -197,7 +212,7 @@ export const TEAM_NOTES = [
   {
     title: 'Student-founded',
     meta: 'UTS × HCMUT · Ho Chi Minh City',
-    text: 'Five co-founders across product, engineering, design and marketing, building AI for flood response and accessibility while still at university.',
+    text: 'Five co-founders across product, engineering, design and marketing, building AI for flood response, accessibility and safer payments while still at university.',
   },
   {
     title: 'Research-grounded',
@@ -217,7 +232,7 @@ export const RESOURCES_PAGE = {
   title: 'Press kit and brand assets.',
   lead: 'Everything journalists, partners and organisers need to write about Odylytics accurately.',
   boilerplate:
-    'Odylytics is an AI firm that designs, builds and ships digital solutions. Founded by five students in Ho Chi Minh City, it builds research-grounded products for climate resilience and accessibility, including AquaGuard for flood rescue coordination, EnableCode for hands-free coding education and Includio for inclusive hiring.',
+    'Odylytics is an AI firm that designs, builds and ships digital solutions. Founded by five students in Ho Chi Minh City, it builds research-grounded products for climate resilience, accessibility and fintech, including AquaGuard for flood rescue coordination, EnableCode for hands-free coding education, Includio for inclusive hiring and Innate for wallet security.',
   assets: [
     { name: 'Wordmark, black', file: '/assets/brand/odylytics-wordmark.svg', note: 'For light backgrounds' },
     { name: 'Wordmark, white', file: '/assets/brand/odylytics-wordmark-dark.svg', note: 'For dark backgrounds' },
@@ -231,7 +246,7 @@ export const RESOURCES_PAGE = {
     { k: 'Founded', v: 'Updating soon' },
     { k: 'Headquarters', v: 'Ho Chi Minh City, Vietnam' },
     { k: 'Co-founders', v: '5' },
-    { k: 'Products', v: '6 (3 live or in pilot)' },
+    { k: 'Products', v: '8 (5 with a working version)' },
     { k: 'Press contact', v: 'odylytics@gmail.com' },
   ],
 }
@@ -277,6 +292,7 @@ export const FOOTER_COLUMNS: { heading: string; links: NavItem[] }[] = [
     links: [
       { label: 'Climate-tech', href: '#/product/climate-tech' },
       { label: 'Accessibility', href: '#/product/accessibility' },
+      { label: 'Fintech', href: '#/product/fintech' },
       { label: 'Incoming', href: '#/product/incoming' },
     ],
   },
@@ -320,4 +336,4 @@ export const FOOTER_COLUMNS: { heading: string; links: NavItem[] }[] = [
 ]
 
 export const FOOTER_STATEMENT =
-  'AquaGuard, EnableCode, AirGuard, Includio, RooMie and HearWork are products of Odylytics. Awards and press coverage are credited to their organisers and publishers. Some products are in pilot or prototype stage and features may change. AquaGuard supports decisions and does not replace official emergency services or warnings.'
+  'AquaGuard, EnableCode, Includio, Innate, Movago, AirGuard, RooMie and HearWork are products of Odylytics. Awards and press coverage are credited to their organisers and publishers. Some products are in pilot or prototype stage and features may change. AquaGuard supports decisions and does not replace official emergency services or warnings.'

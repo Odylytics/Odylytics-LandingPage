@@ -34,6 +34,10 @@ Everything is square: no border radius on cards, buttons, inputs, chips, dialogs
 
 Page head (label + large title + serif lead), section head (label + title + link), card grids, timeline, legal layout (sticky contents + body), dark closing panel. Reuse these; add a pattern here before inventing one.
 
+Member profile: portrait and links in a sticky 300px left column; label, name, one-sentence bio and four ruled sections (About, Focus, Background, Highlights) in the right column, on the full site container so the edges line up with the nav. List rows are title, organisation, right-aligned mono date.
+
+Blog post: one 760px reading column with label, title, lead, cover, body and one button, then three more posts.
+
 ## Lines
 
 The site uses thin rules to separate sections, lists and facts. The one exception is Research (overview, publications, ongoing and article pages): there, no lines between sections, list rows or facts; space and a tint on hover do the separating.

@@ -1,7 +1,10 @@
 import type { Post } from '../data/content'
 import { ArrowUpRightIcon } from './Icons'
 
+/** Opens the post's own page when it has a full article, otherwise the external link if there is one. */
 export function PostCard({ post, large = false }: { post: Post; large?: boolean }) {
+  const internal = Boolean(post.body?.length)
+  const href = internal ? `#/blog/${post.id}` : post.href
   const meta = [post.source, post.date].filter(Boolean).join(' · ')
   const body = (
     <>
@@ -17,9 +20,9 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
         </p>
         <h3 className="post-card__title">{post.title}</h3>
         <p className="post-card__excerpt">{post.excerpt}</p>
-        {post.href && (
+        {href && (
           <span className="post-card__read">
-            {post.cta ?? 'Read article'} <ArrowUpRightIcon />
+            {internal ? 'Read post' : (post.cta ?? 'Read article')} {internal ? <span aria-hidden="true">→</span> : <ArrowUpRightIcon />}
           </span>
         )}
       </div>
@@ -27,8 +30,8 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
   )
   const className = `post-card${large ? ' post-card--large' : ''}`
 
-  return post.href ? (
-    <a className={className} href={post.href} target="_blank" rel="noreferrer" data-reveal>
+  return href ? (
+    <a className={className} href={href} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noreferrer'} data-reveal>
       {body}
     </a>
   ) : (

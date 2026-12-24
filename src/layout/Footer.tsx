@@ -22,7 +22,7 @@ export function Footer() {
           <a className="footer__brand" href="#/" aria-label="Odylytics, home">
             <img src="/assets/brand/odylytics-wordmark-dark.svg" alt="" width="1826" height="565" />
           </a>
-          <p className="footer__tagline">{t('One AI firm. Six solutions.')}</p>
+          <p className="footer__tagline">{t('One AI firm. Eight solutions.')}</p>
           <ul className="footer__social">
             {SOCIALS.map((social) => (
               <li key={social.label}>
