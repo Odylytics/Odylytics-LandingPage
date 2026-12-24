@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Label, PageHead } from '../components/Section'
+import { LEGAL_DOCS } from '../data/legal.docs'
 import { LEGAL_ENTRIES, LEGAL_GROUPS } from '../data/site'
 import { openConsentSettings } from '../lib/consent'
 import { NotFound } from './NotFound'
@@ -58,8 +59,8 @@ export function Legal({ slug }: { slug: string }) {
       document.title = title
     }
   }, [entry])
-  if (!entry) return <NotFound />
-  const doc = entry.doc
+  const doc = LEGAL_DOCS[slug]
+  if (!entry || !doc) return <NotFound />
   const id = (index: number) => `s-${index + 1}`
 
   return (

@@ -121,7 +121,7 @@ export function CoFounders() {
 
       <section className="section section--tight">
         <div className="container">
-          <SectionHead label="Advisors" title="Mentors and experts who guide our work." />
+          <SectionHead label="Advisors" title="The people who advise us." />
           <ul className="advisors">
             {ADVISORS.map((advisor) => (
               <li key={advisor.name} className="advisor" data-reveal>
@@ -134,10 +134,10 @@ export function CoFounders() {
         </div>
       </section>
 
-      <section className="section section--tight">
-        <div className="container">
-          <SectionHead label="Members" title="Students and collaborators building with us." />
-          {MEMBERS.length ? (
+      {MEMBERS.length > 0 && (
+        <section className="section section--tight">
+          <div className="container">
+            <SectionHead label="Members" title="Students and collaborators building with us." />
             <ul className="advisors">
               {MEMBERS.map((member) => (
                 <li key={member.slug} className="advisor">
@@ -146,13 +146,9 @@ export function CoFounders() {
                 </li>
               ))}
             </ul>
-          ) : (
-            <div className="callout">
-              <p>Members will be listed here soon.</p>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </>
   )
 }
@@ -185,7 +181,7 @@ export function PartnersPage() {
         <div className="closing scope-dark">
           <Label>Partnerships</Label>
           <h2 className="closing__title">Become a partner.</h2>
-          <p>Offer a testbed, a lab, a stage or funding, and help us put AI where it is needed.</p>
+          <p>Offer a place to test, a lab, a stage or funding. We will tell you which product fits and what we need to run it.</p>
           <a className="btn btn--accent" href="#/contact">
             {t('Get in touch')}
           </a>
@@ -235,7 +231,7 @@ export function Resources() {
           <SectionHead label="Brand assets" title="Logos" />
           <ul className="assets">
             {RESOURCES_PAGE.assets.map((asset) => (
-              <li key={asset.file} className={`asset${asset.file.includes('dark') ? ' asset--dark' : ''}`} data-reveal>
+              <li key={asset.file} className={`asset ${asset.file.includes('dark') ? 'asset--dark' : 'asset--light'}`} data-reveal>
                 <div className="asset__preview">
                   <img src={asset.file} alt="" />
                 </div>
@@ -266,10 +262,6 @@ export function Resources() {
               </li>
             ))}
           </ul>
-          <div className="callout">
-            <Label>Reports</Label>
-            <p>Impact reports and public datasets will appear here. Press enquiries: <a href="mailto:odylytics@gmail.com">odylytics@gmail.com</a>.</p>
-          </div>
         </div>
       </section>
     </>

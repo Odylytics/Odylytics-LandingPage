@@ -10,7 +10,7 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
     <>
       {post.image && (
         <div className="post-card__media">
-          <img src={post.image} alt="" loading="lazy" />
+          <img src={post.image} alt="" loading={large ? 'eager' : 'lazy'} fetchPriority={large ? 'high' : 'auto'} decoding="async" />
         </div>
       )}
       <div className="post-card__body">

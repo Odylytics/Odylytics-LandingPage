@@ -4,7 +4,7 @@
  * - `status: 'Ongoing'` appears on Research > Ongoing, `status: 'Published'` on Research > Publications.
  * - `featured: true` puts it in the large cards at the top of Research.
  * - `date` is ISO ('2026-10-15' or '2026-10'); leave it out for undated projects.
- * - `sections` is the long-form article body; any section left out reads "Updating soon" on the page.
+ * - `sections` is the long-form article body, in the order given: Overview, Method and Findings, then anything else. Leave out what is not written yet.
  * - `code` is a unique, permanent ID (e.g. ODR-003); never renumber it when sorting.
  * - `fields` contains one or more AI field IDs from FIELDS below.
  * - `slug` becomes the page address: #/research/<slug>.
@@ -126,29 +126,6 @@ export const ENTRIES: ResearchEntry[] = [
     ],
   },
 ]
-
-/** Shown as a greyed-out sample until the first real publication exists. */
-export const EXAMPLE_ONGOING: ResearchEntry = {
-  slug: 'example-ongoing',
-  title: 'An open question we are working on',
-  kind: 'Project',
-  area: 'sensing',
-  status: 'Ongoing',
-  stage: 'Prototype',
-  summary: 'What we are trying to find out, in a sentence or two, and why it matters.',
-}
-
-export const EXAMPLE_ENTRY: ResearchEntry = {
-  slug: 'example',
-  title: 'Title of the paper, report or dataset goes here',
-  kind: 'Paper',
-  area: 'flood',
-  status: 'Published',
-  date: '2026-01',
-  summary: 'A one or two sentence summary appears here, written for a reader who has not seen the paper.',
-  authors: ['First Author', 'Second Author'],
-  venue: 'Journal, conference or report series',
-}
 
 export const areaOf = (id: string) => AREAS.find((area) => area.id === id)
 export const entryBySlug = (slug: string) => ENTRIES.find((entry) => entry.slug === slug)

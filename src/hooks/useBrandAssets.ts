@@ -1,14 +1,16 @@
 import { BRAND } from '../data/content'
+import { useTheme } from '../lib/theme'
 
-/**
- * Asset variants for the single fixed look (no theme switching): light-background
- * marks everywhere; the home nav crossfades both wordmarks itself via --zone-mix.
- * Dark-mode solution logo variants are kept in /assets/solutions/dark/ for later use.
- */
+const lightLogo = (path: string) => path
+/** /assets/solutions/aquaguard.webp → /assets/solutions/dark/aquaguard.webp */
+const darkLogo = (path: string) => path.replace('/solutions/', '/solutions/dark/')
+
+/** Logo variants for the theme in effect. */
 export function useBrandAssets() {
+  const dark = useTheme() === 'dark'
   return {
-    wordmark: BRAND.wordmark,
-    symbol: BRAND.symbol,
-    solutionLogo: (path: string) => path,
+    wordmark: dark ? BRAND.wordmarkDark : BRAND.wordmark,
+    symbol: dark ? BRAND.symbolDark : BRAND.symbol,
+    solutionLogo: dark ? darkLogo : lightLogo,
   }
 }

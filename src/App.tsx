@@ -1,3 +1,5 @@
+import { Suspense, lazy, useEffect, useState } from 'react'
+import type { ComponentType } from 'react'
 import './App.css'
 import { Consent } from './layout/Consent'
 import { ErrorBoundary } from './layout/ErrorBoundary'
@@ -8,18 +10,36 @@ import { PageTransition } from './layout/PageTransition'
 import { useRoute } from './hooks/useRoute'
 import { useReveal } from './hooks/useReveal'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { useZoneFade } from './hooks/useZoneFade'
-import { Admin } from './pages/Admin'
-import { Blog, BlogPost } from './pages/Blog'
-import { Contact } from './pages/Contact'
+import { CHUNKS, prefetchPages } from './pages/chunks'
+import type { Chunk } from './pages/chunks'
 import { Home } from './pages/Home'
-import { Legal, LegalHub } from './pages/Legal'
-import { Login } from './pages/Login'
 import { NotFound } from './pages/NotFound'
-import { Product } from './pages/Product'
-import { ResearchArticle, ResearchOngoing, ResearchOverview, ResearchPublications } from './pages/Research'
-import { CoFounders, PartnersPage, Resources } from './pages/Team'
-import { TeamProfile } from './pages/TeamProfile'
+
+/** A page from its chunk: rendered straight away when the chunk is already in, otherwise through Suspense. */
+function page<M, P extends object>(chunk: Chunk<M>, pick: (module: M) => ComponentType<P>) {
+  const Lazy = lazy(async () => ({ default: pick(await chunk.load()) })) as unknown as ComponentType<P>
+  return function LoadedPage(props: P) {
+    const [View] = useState<ComponentType<P>>(() => (chunk.module ? pick(chunk.module) : Lazy))
+    return <View {...props} />
+  }
+}
+
+const CoFounders = page(CHUNKS.team, (m) => m.CoFounders)
+const PartnersPage = page(CHUNKS.team, (m) => m.PartnersPage)
+const Resources = page(CHUNKS.team, (m) => m.Resources)
+const TeamProfile = page(CHUNKS.profile, (m) => m.TeamProfile)
+const Product = page(CHUNKS.product, (m) => m.Product)
+const Blog = page(CHUNKS.blog, (m) => m.Blog)
+const BlogPost = page(CHUNKS.blog, (m) => m.BlogPost)
+const ResearchOverview = page(CHUNKS.research, (m) => m.ResearchOverview)
+const ResearchOngoing = page(CHUNKS.research, (m) => m.ResearchOngoing)
+const ResearchPublications = page(CHUNKS.research, (m) => m.ResearchPublications)
+const ResearchArticle = page(CHUNKS.research, (m) => m.ResearchArticle)
+const Contact = page(CHUNKS.contact, (m) => m.Contact)
+const Legal = page(CHUNKS.legal, (m) => m.Legal)
+const LegalHub = page(CHUNKS.legal, (m) => m.LegalHub)
+const Login = page(CHUNKS.login, (m) => m.Login)
+const Admin = page(CHUNKS.admin, (m) => m.Admin)
 
 function Page({ route: fullRoute }: { route: string }) {
   const [route, query = ''] = fullRoute.split('?')
@@ -53,6 +73,10 @@ function Page({ route: fullRoute }: { route: string }) {
       return <Contact />
     case '/login':
       return <Login />
+    case '/login/forgot':
+      return <Login view="forgot" />
+    case '/login/new-password':
+      return <Login view="new-password" />
     case '/admin':
       return <Admin />
     case '/legal':
@@ -73,7 +97,10 @@ function App() {
   const route = useRoute()
   useReveal(route)
   useSmoothScroll()
-  useZoneFade(route)
+  useEffect(() => {
+    const id = setTimeout(prefetchPages, 4000)
+    return () => clearTimeout(id)
+  }, [])
 
   return (
     <>
@@ -83,7 +110,9 @@ function App() {
       <Nav route={route} />
       <main id="main">
         <ErrorBoundary key={route}>
-          <Page route={route} />
+          <Suspense fallback={<div className="pagewait" />}>
+            <Page route={route} />
+          </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />

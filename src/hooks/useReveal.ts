@@ -15,11 +15,16 @@ export function useReveal(route?: string) {
       return
     }
 
+    // What is already on screen when it renders shows at once; only what scrolls in later fades up.
+    const seen = new WeakSet<Element>()
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          const first = !seen.has(entry.target)
+          seen.add(entry.target)
           if (!entry.isIntersecting) continue
           entry.target.classList.add('is-visible')
+          if (first) entry.target.classList.add('is-instant')
           observer.unobserve(entry.target)
         }
       },

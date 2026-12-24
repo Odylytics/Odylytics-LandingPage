@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Button } from '../components/Button'
+import { Label } from '../components/Section'
 import { POST_CATEGORIES } from '../data/content'
 import type { Post, Testimonial } from '../data/content'
+import { can } from '../lib/access'
 import { signOut, useAuth } from '../lib/auth'
 import { postsStore, testimonialsStore } from '../lib/stores'
 
 type Tab = 'posts' | 'testimonials'
-type Field = { name: string; label: string; type?: 'text' | 'textarea' | 'url' | 'select' | 'checkbox'; options?: string[]; required?: boolean }
+type Field = { name: string; label: string; type?: 'text' | 'textarea' | 'url' | 'image' | 'select' | 'checkbox'; options?: string[]; required?: boolean }
 type Row = Record<string, unknown> & { id: string }
 
 const POST_FIELDS: Field[] = [
@@ -17,7 +19,7 @@ const POST_FIELDS: Field[] = [
   { name: 'date', label: 'Date (e.g. March 2026)' },
   { name: 'source', label: 'Source (e.g. Thanh Niên)' },
   { name: 'href', label: 'Article link', type: 'url' },
-  { name: 'image', label: 'Cover image URL', type: 'url' },
+  { name: 'image', label: 'Cover image', type: 'image' },
   { name: 'featured', label: 'Featured', type: 'checkbox' },
 ]
 
@@ -26,7 +28,7 @@ const TESTIMONIAL_FIELDS: Field[] = [
   { name: 'name', label: 'Name', required: true },
   { name: 'role', label: 'Role, organisation', required: true },
   { name: 'solution', label: 'Solution (e.g. AquaGuard)' },
-  { name: 'avatar', label: 'Photo URL', type: 'url' },
+  { name: 'avatar', label: 'Photo', type: 'image' },
 ]
 
 const newId = (label: string) =>
@@ -68,6 +70,8 @@ function Editor({ fields, value, onSave, onCancel }: { fields: Field[]; value: R
             </select>
           ) : field.type === 'checkbox' ? (
             <input name={field.name} type="checkbox" defaultChecked={Boolean(value[field.name])} />
+          ) : field.type === 'image' ? (
+            <input name={field.name} type="text" pattern="(/|https://).+" placeholder="/assets/news/photo.webp" title="A path that starts with / or a link that starts with https://" required={field.required} defaultValue={String(value[field.name] ?? '')} />
           ) : (
             <input name={field.name} type={field.type === 'url' ? 'url' : 'text'} required={field.required} defaultValue={String(value[field.name] ?? '')} />
           )}
@@ -91,7 +95,7 @@ function Editor({ fields, value, onSave, onCancel }: { fields: Field[]; value: R
 }
 
 export function Admin() {
-  const { member, ready } = useAuth()
+  const auth = useAuth()
   const [tab, setTab] = useState<Tab>('posts')
   const [editing, setEditing] = useState<Row | null>(null)
   const [message, setMessage] = useState<string | null>(null)
@@ -99,9 +103,11 @@ export function Admin() {
   const testimonials = testimonialsStore.useItems()
 
   useEffect(() => {
-    if (ready && !member) window.location.hash = '#/login'
-  }, [ready, member])
-  if (!ready || !member) return null
+    if (auth.status !== 'member' && auth.status !== 'loading') window.location.hash = '#/login'
+  }, [auth.status])
+  if (auth.status !== 'member') return <div className="pagewait" aria-busy="true" />
+  const { member } = auth
+  const mayDelete = can(member.role, 'content:delete')
 
   const isPosts = tab === 'posts'
   const store = (isPosts ? postsStore : testimonialsStore) as unknown as { save: (row: Row) => Promise<string | null>; remove: (id: string) => Promise<string | null>; importSeed: () => Promise<string | null>; isSeeded: () => boolean }
@@ -136,11 +142,13 @@ export function Admin() {
       <div className="container admin">
         <header className="admin__head">
           <div>
-            <p className="eyebrow">Members</p>
-            <h1 id="admin-title" className="h2-serif">
-              Manage <span className="em">content.</span>
+            <Label>Members</Label>
+            <h1 id="admin-title" className="admin__title">
+              Manage content
             </h1>
-            <p className="label">Signed in as {member.email}</p>
+            <p className="muted">
+              {member.email}, {member.role}
+            </p>
           </div>
           <Button variant="outline" size="sm" onClick={() => void signOut().then(() => (window.location.hash = '#/login'))}>
             Sign out
@@ -186,9 +194,11 @@ export function Admin() {
                     <Button variant="outline" size="sm" onClick={() => setEditing(row)}>
                       Edit
                     </Button>
-                    <Button variant="outline" size="sm" onClick={() => void remove(row)}>
-                      Delete
-                    </Button>
+                    {mayDelete && (
+                      <Button variant="outline" size="sm" onClick={() => void remove(row)}>
+                        Delete
+                      </Button>
+                    )}
                   </div>
                 </li>
               ))}

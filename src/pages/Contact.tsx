@@ -22,7 +22,7 @@ export function Contact() {
 
   return (
     <>
-      <PageHead label="Get in touch" title="Let’s build what matters, together." lead="Partnerships, pilots, research or press: tell us what you have in mind." />
+      <PageHead label="Get in touch" title="Tell us what you have in mind." lead="Partnerships, pilots, research or press. The form opens your email app with the message ready to send." />
       <section className="section section--tight">
         <div className="container contact">
           <form className="form" onSubmit={onSubmit}>
