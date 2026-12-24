@@ -567,6 +567,7 @@ a.bento__fill:hover .bento__icon { background: var(--accent); border-color: var(
 .profile__sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding-block: 32px; }
 .profile__h { padding-top: 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
 .profile__about { display: grid; gap: 18px; max-width: 78ch; font-size: 19px; line-height: 1.65; }
+.profile__text { display: grid; gap: 18px; }
 .profile__soon { color: var(--text-3); }
 @media (max-width: 900px) { .profile__sec { grid-template-columns: 1fr; gap: 12px; } }
 

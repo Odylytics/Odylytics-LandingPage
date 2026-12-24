@@ -329,7 +329,7 @@ export function ResearchArticle({ slug }: { slug: string }) {
             {['Overview', 'Method', 'Findings'].map((heading) => (
               <section key={heading} className="profile__sec">
                 <h2 className="profile__h">{heading}</h2>
-                {named(heading) ? named(heading)?.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>) : soon}
+                {named(heading) ? <div className="profile__text">{named(heading)?.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>)}</div> : soon}
               </section>
             ))}
             {sections
@@ -337,7 +337,7 @@ export function ResearchArticle({ slug }: { slug: string }) {
               .map((item) => (
                 <section key={item.heading} className="profile__sec">
                   <h2 className="profile__h">{item.heading}</h2>
-                  <div>{item.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>)}</div>
+                  <div className="profile__text">{item.body.map((paragraph) => <p key={paragraph} className="profile__about">{paragraph}</p>)}</div>
                 </section>
               ))}
             <section className="profile__sec">
