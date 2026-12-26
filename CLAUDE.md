@@ -8,7 +8,6 @@ Multi-page React 19 + TypeScript + Vite website for Odylytics, an AI firm (v4). 
 
 - `REDESIGN_BRIEF.md` — sitemap, nav, page content, footer and legal plan, open questions.
 - `DESIGN_GUIDELINES.md` — type, colour tokens, shape, patterns (v4).
-- `CONTENT_OUTLINE.md` — superseded v1 outline, history only.
 - `docs/MEMBER_LOGIN.md` — how the member login works, how to switch it on and extend it.
 - `docs/LEGAL_BASIS.md` — the law behind each promise on the legal pages, and what in the code keeps it true.
 
